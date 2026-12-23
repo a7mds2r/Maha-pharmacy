@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="emblemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A4434" />
+      <stop offset="100%" stop-color="#105B45" />
+    </linearGradient>
+    <linearGradient id="leafGradH" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D6ED73" />
+      <stop offset="100%" stop-color="#B9E7CB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Icon Emblem Box -->
+  <g transform="translate(40, 30)">
+    <rect width="180" height="180" rx="44" fill="url(#emblemBg)" />
+    <!-- Botanical Wings & Cross -->
+    <g transform="translate(90, 90)">
+      <path d="M-45,35 C-45,-5 -25,-32 0,-52 C-8,-25 -12,8 -28,35 Z" fill="url(#leafGradH)" />
+      <path d="M45,35 C45,-5 25,-32 0,-52 C8,-25 12,8 28,35 Z" fill="url(#leafGradH)" />
+      <rect x="-6" y="-22" width="12" height="44" rx="6" fill="#FFFFFF" />
+      <rect x="-22" y="-6" width="44" height="12" rx="6" fill="#FFFFFF" />
+      <circle cx="0" cy="0" r="4" fill="#D6ED73" />
+      <path d="M-36,38 C-18,52 18,52 36,38 C24,46 -24,46 -36,38 Z" fill="#D6ED73" />
+    </g>
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="260" y1="50" x2="260" y2="190" stroke="#E2E7E4" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Typography Right Column -->
+  <g transform="translate(295, 0)">
+    <!-- English Master Typography -->
+    <text x="0" y="85" 
+          fill="#0A4434" 
+          font-family="'IBM Plex Sans', 'Inter', system-ui, sans-serif" 
+          font-size="44" 
+          font-weight="800" 
+          letter-spacing="4">MAHA PHARMACY</text>
+
+    <!-- Arabic Localized Identity -->
+    <text x="0" y="132" 
+          fill="#105B45" 
+          font-family="'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif" 
+          font-size="28" 
+          font-weight="700">صيدلية د. مها أحمد سليمان</text>
+
+    <!-- Subtitle / Clinical Specialty -->
+    <text x="0" y="172" 
+          fill="#6B7770" 
+          font-family="'IBM Plex Sans', system-ui, sans-serif" 
+          font-size="14" 
+          font-weight="600" 
+          letter-spacing="5">CLINICAL BOTANICS &amp; MODERN WELLNESS</text>
+  </g>
+</svg>

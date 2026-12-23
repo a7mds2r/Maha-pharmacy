@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Maha Pharmacy</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;background-color:#f9faf6;}body{overscroll-behavior-y:none;font-family:'IBM Plex Sans Arabic',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;}[dir="ltr"] body{font-family:'IBM Plex Sans',sans-serif;}[dir="rtl"] .flip-rtl{transform:scaleX(-1);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-low": "#f3f4f0", "on-surface-variant": "#3f4944", "on-tertiary-container": "#b7cd57", "secondary": "#3d6751", "primary-fixed": "#abf1d4", "error-container": "#ffdad6", "surface-bright": "#f9faf6", "primary-container": "#105b45", "error": "#ba1a1a", "background": "#f9faf6", "secondary-fixed-dim": "#a4d1b6", "surface-container-high": "#e7e9e5", "surface-container-highest": "#e2e3df", "on-tertiary-fixed-variant": "#3f4c00", "on-primary-fixed": "#002116", "surface-container-lowest": "#ffffff", "surface-tint": "#246a53", "on-surface": "#1a1c1a", "on-secondary-fixed": "#002113", "on-tertiary-fixed": "#181e00", "on-primary": "#ffffff", "outline": "#6f7974", "outline-variant": "#bfc9c2", "primary": "#004230", "secondary-container": "#bceace", "inverse-primary": "#90d4b8", "on-primary-container": "#8cd1b4", "on-error-container": "#93000a", "surface": "#f9faf6", "on-error": "#ffffff", "tertiary-container": "#485600", "inverse-surface": "#2e312f", "tertiary-fixed-dim": "#bbd15a", "on-background": "#1a1c1a", "on-secondary-container": "#416b55", "tertiary": "#333e00", "primary-fixed-dim": "#90d4b8", "surface-dim": "#d9dad7", "tertiary-fixed": "#d6ed73", "on-secondary": "#ffffff", "on-tertiary": "#ffffff", "secondary-fixed": "#bfedd1", "surface-container": "#edeeea", "surface-variant": "#e2e3df", "inverse-on-surface": "#f0f1ed", "on-secondary-fixed-variant": "#254f3a", "on-primary-fixed-variant": "#00513c" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "margin-desktop": "3rem", "space-md": "1rem", "margin-tablet": "1.5rem", "gutter": "1rem", "margin": "1rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-xs": "0.25rem", "gutter-desktop": "2rem" }, fontFamily: { "display-lg-mobile": ["IBM Plex Sans"], "label-sm": ["IBM Plex Sans"], "body-sm": ["IBM Plex Sans"], "headline-md": ["IBM Plex Sans"], "label-lg": ["IBM Plex Sans"], "label-md": ["IBM Plex Sans"], "title-md": ["IBM Plex Sans"], "headline-lg": ["IBM Plex Sans"], "title-lg": ["IBM Plex Sans"], "body-md": ["IBM Plex Sans"], "display-lg": ["IBM Plex Sans"], "body-lg": ["IBM Plex Sans"] }, fontSize: { "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col selection:bg-secondary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(16,91,69,0.06)]"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Maha Pharmacy Minimalist Emblem" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDbJ5-lkZUK5fxBYTxIdMt1-LSM3FNg5S2-GLPIJ2fALo08hIb8-lVpyPpU6vNYif2tY_Bgzs3gTt_oTJilMYSXQgr3gup1SXw8fC3HzzVzg6FOnegkRyZS_2Dy0FZ-RUHnS_JqI39Bt83OzPjiY7ZmwwwGVQeVyF5Bl9G8rAiiZU85VO7JnSFENw_AEK8xkpyO-FFMht06hfEMS8jBW6Cfb-wgclvV5L8cO9XV6Lc"/><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-primary font-bold truncate leading-tight tracking-tight" data-i18n-ar="صيدلية د. مها" data-i18n-en="Maha Pharmacy">صيدلية د. مها</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate" data-i18n-ar="د. مها أحمد سليمان" data-i18n-en="Dr. Maha Ahmed Pharmacy">د. مها أحمد سليمان</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Switch Language" class="h-11 px-space-sm rounded-full bg-surface-container-high text-primary hover:bg-secondary-container transition-colors flex items-center gap-1 font-label-md text-label-md" id="lang-toggle-btn" onclick="toggleAppLanguage()"><span class="material-symbols-outlined text-[18px]">translate</span><span class="font-bold" id="lang-indicator">EN</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-20">
+<!-- Search & Barcode Scan Deck -->
+<section class="px-space-md pt-space-md flex flex-col gap-space-sm">
+<div class="relative flex items-center">
+<div class="absolute inset-y-0 start-0 flex items-center ps-space-md pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</div>
+<input class="w-full h-[52px] ps-12 pe-24 bg-surface-container-lowest rounded-xl text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none shadow-sm transition-all" data-i18n-ar="ابحث بالاسم التجاري، العلمي، أو رقم الباركود..." data-i18n-en="Search by brand name, active molecule, or barcode..." id="catalog-search" placeholder="ابحث بالاسم التجاري، العلمي، أو رقم الباركود..." type="search"/>
+<div class="absolute inset-y-0 end-0 flex items-center pe-space-sm gap-1">
+<button aria-label="Scan Medicine Box" class="w-10 h-10 rounded-lg flex items-center justify-center text-primary bg-secondary-container/40 active:scale-95 transition-transform" onclick="triggerScanFeedback()" type="button">
+<span class="material-symbols-outlined text-[20px]">barcode_scanner</span>
+</button>
+</div>
+</div>
+<!-- Category Pills Scrollable Row -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1 -mx-space-md px-space-md scroll-smooth" id="category-pills">
+<button class="cat-pill active flex-shrink-0 px-space-md h-9 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all" data-category="all">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span data-i18n-ar="الكل" data-i18n-en="All">الكل</span>
+</button>
+<button class="cat-pill flex-shrink-0 px-space-md h-9 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-category="chronic">
+<span class="material-symbols-outlined text-[16px] text-primary">pill</span>
+<span data-i18n-ar="أدوية مزمنة" data-i18n-en="Chronic Care">أدوية مزمنة</span>
+</button>
+<button class="cat-pill flex-shrink-0 px-space-md h-9 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-category="pain">
+<span class="material-symbols-outlined text-[16px] text-primary">healing</span>
+<span data-i18n-ar="مسكنات الألم" data-i18n-en="Pain Relief">مسكنات الألم</span>
+</button>
+<button class="cat-pill flex-shrink-0 px-space-md h-9 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-category="mom-baby">
+<span class="material-symbols-outlined text-[16px] text-primary">child_care</span>
+<span data-i18n-ar="الأمومة والطفل" data-i18n-en="Baby &amp; Mom">الأمومة والطفل</span>
+</button>
+<button class="cat-pill flex-shrink-0 px-space-md h-9 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-category="derma">
+<span class="material-symbols-outlined text-[16px] text-primary">sanitizer</span>
+<span data-i18n-ar="صحة البشرة" data-i18n-en="Skin Health">صحة البشرة</span>
+</button>
+<button class="cat-pill flex-shrink-0 px-space-md h-9 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 transition-all shadow-sm" data-category="devices">
+<span class="material-symbols-outlined text-[16px] text-primary">monitor_heart</span>
+<span data-i18n-ar="أجهزة طبية" data-i18n-en="Medical Equipment">أجهزة طبية</span>
+</button>
+</div>
+</section>
+<!-- Filter & Sorting Utility Strip -->
+<section class="px-space-md mt-space-sm flex items-center justify-between gap-space-sm py-2">
+<div class="flex items-center gap-space-xs min-w-0">
+<button class="h-9 px-space-sm bg-surface-container rounded-lg flex items-center gap-1.5 text-on-surface font-label-md text-label-md active:bg-surface-container-high transition-colors" id="sort-trigger-btn">
+<span class="material-symbols-outlined text-[18px] text-primary">swap_vert</span>
+<span class="truncate" data-i18n-ar="الترتيب: الأكثر تطابقاً" data-i18n-en="Sort: Relevance">الترتيب: الأكثر تطابقاً</span>
+</button>
+<button aria-label="Filter Medicines" class="w-9 h-9 bg-surface-container rounded-lg flex items-center justify-center text-primary active:bg-surface-container-high transition-colors" id="filter-modal-btn">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Toggle Rx Switch -->
+<label class="flex items-center gap-2 cursor-pointer select-none flex-shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium" data-i18n-ar="بوصفة فقط" data-i18n-en="Rx Only">بوصفة فقط</span>
+<div class="relative">
+<input class="sr-only peer" id="toggle-rx-filter" onchange="toggleRxFilter(this)" type="checkbox"/>
+<div class="w-10 h-6 bg-surface-container-high rounded-full peer peer-checked:bg-primary transition-colors"></div>
+<div class="dot absolute start-1 top-1 bg-surface-container-lowest w-4 h-4 rounded-full transition-transform peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4 shadow-sm"></div>
+</div>
+</label>
+</section>
+<!-- Clinical Assurance Micro-Banner -->
+<section class="px-space-md mt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-sm shadow-sm">
+<div class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5 text-primary">
+<span class="material-symbols-outlined text-[17px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-label-sm text-label-sm text-primary font-bold" data-i18n-ar="صيدلية مرخصة • إشراف صيدلي مباشر" data-i18n-en="Licensed Pharmacy • Direct Pharmacist Oversight">صيدلية مرخصة • إشراف صيدلي مباشر</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" data-i18n-ar="تخضع الأدوية للتدقيق السريري قبل التجهيز. لا يتم استبدال أي صنف دون موافقتكم." data-i18n-en="Prescriptions undergo clinical verification before dispatch. Zero substitutions without prior consent.">تخضع الأدوية للتدقيق السريري قبل التجهيز. لا يتم استبدال أي صنف دون موافقتكم.</p>
+</div>
+</div>
+</section>
+<!-- Product Catalog Grid -->
+<section class="px-space-md mt-space-md">
+<div class="grid grid-cols-2 gap-space-sm" id="medication-grid">
+<!-- Card 1: Lipitor 20mg -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="chronic" data-rx="true">
+<div class="flex flex-col">
+<!-- Top Badges -->
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">medical_services</span>
+<span data-i18n-ar="وصفة طبية" data-i18n-en="Rx Required">وصفة طبية</span>
+</span>
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+<span data-i18n-ar="متوفر" data-i18n-en="Verified Stock">متوفر</span>
+</span>
+</div>
+<!-- Product Image Container -->
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Lipitor 20mg" class="w-full h-full object-contain mix-blend-multiply" data-alt="Modern high-end pharmaceutical packaging box of Lipitor 20mg 30 film-coated tablets Pfizer, pristine apothecary lighting, clean green and white medical packaging studio product shot, soft realistic ambient shadow, luxury health retail aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy7NchIXey6bJ5ed5YTp06mEv2PEPY8Sz8x5N4RoZoh1HdziRzHRA3Y7vB8foqfCahtrBOAxroUMPTNMTYHLF_LkZjl4uM3cx0at4HZE9GT_VQr8BodmHyS2YMxPd2encn_bW9KXldiu1lEwEYoL3urmH5JyxhnbyYwJbAzRf0bY-FD_88foa1Y1a-X5gB6AXHt83TIgaanh0XFQ3HQNZjLP6NWgEl98ZVY3BqOQ"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">Pfizer</span>
+</div>
+<!-- Drug Details -->
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">ليبيتور 20 مجم</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Lipitor 20mg (30 Tab)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">أتورفاستاتين كالسيلسيوم</p>
+</div>
+</div>
+<!-- Price & Action Foot -->
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">58.20 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+<span class="font-label-sm text-[10px] text-outline line-through">64.00</span>
+</div>
+<!-- Tactile Stepper / Add -->
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'ليبيتور 20 مجم', 58.20)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Concor 5mg -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="chronic" data-rx="true">
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">autorenew</span>
+<span data-i18n-ar="دواء مزمن" data-i18n-en="Chronic Refill">دواء مزمن</span>
+</span>
+</div>
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Concor 5mg" class="w-full h-full object-contain mix-blend-multiply" data-alt="Pharmaceutical box of Concor 5mg Bisoprolol 30 heart-shaped film tablets Merck, clinical studio product lighting, white and soft blue pharmaceutical accents, clean herbal apothecary ambient backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCujHrfwzodfzZhg09mdyCybMFNY0YjdJuZjwmTgSJXjrcc3DkyD1QGiQCe-hm7aCbifyIxNlVQFihwLc-XxUxBLf-_6aaC005Xog_rtDhbXdvDbUFIZ92xlSEfRXDMBBfJK164tCY_VSQACMjR9_UdEheJY3MBgaVE8vFYv-blVO0ZVKvfWZjzpWz6UvPmbeMOuiGlUl4gyn_aJCWp8CTKIYiIZxBtzc5n11nUxQ"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">Merck</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">كونكور 5 مجم</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Concor 5mg (30 Tab)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">بيسوبرولول فومارات</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">24.50 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+</div>
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'كونكور 5 مجم', 24.50)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Nexium 40mg -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="chronic" data-rx="true">
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">medical_services</span>
+<span data-i18n-ar="وصفة طبية" data-i18n-en="Rx Required">وصفة طبية</span>
+</span>
+</div>
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Nexium 40mg" class="w-full h-full object-contain mix-blend-multiply" data-alt="Pack of Nexium 40mg gastro-resistant tablets by AstraZeneca, purple and gold accents packaging, luxury medical aesthetics, bright softbox clinical lighting, premium pharmacy catalog composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIXnY5-vyhaPQZN8AVy1WT6sW2y05e2FQHrr7EM45_FKack8XtYAmkT5UYhyA4MUAwSLx_YgPJS9NJWli-AmD1sMP4fAZTl7H-tfRkkL1V7UTiFBM9ruGzLt6Lvi1XYUQqcDg4I4RBYIrulmtVDkfltwK405QNHeHB6o877TBNYSX8IaElMwVGNnfr1Z866AcUxgLmTsiyycdKwPom8ZugDPCAjZaBbmdh7AHNZw"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">AstraZeneca</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">نيكسيوم 40 مجم</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Nexium 40mg (28 Tab)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">إيزوميبرازول ماغنسيوم</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">82.00 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+</div>
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'نيكسيوم 40 مجم', 82.00)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Panadol Migraine -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="pain" data-rx="false">
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+<span data-i18n-ar="بدون وصفة OTC" data-i18n-en="OTC Medicine">بدون وصفة OTC</span>
+</span>
+</div>
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Panadol Migraine" class="w-full h-full object-contain mix-blend-multiply" data-alt="Panadol Migraine packaging box with red and silver foil details 24 caplets, pristine studio product photography, natural alabaster surface, high resolution commercial pharmacy item visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYRkUYqWmxwwMK23_TNR52lOSc0FkCC68TiBJHkgxVfsUjnmETpFYhFuziggjBAZoIv5dWJaiQq49djUtDr6Zckbb3J4YTnfripE7AB_v_CRfUCV3o_jqx2q1xvhUPeUKF8fsc2IOn1-FYpDpxsZxvm9ZGcNyhcBEF6-SGmio3Zpm-08tgJF77WERitaLsq_A4xTCHt1XNozwRcldxMZeY6Ir6t7B18Y4vLFWHNw"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">Haleon</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">بنادول مايجرين</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Panadol Migraine (24 Cap)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">باراسيتامول + كافيين</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">16.50 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+</div>
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'بنادول مايجرين', 16.50)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+<!-- Card 5: Bioderma Sensibio H2O -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="derma" data-rx="false">
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">spa</span>
+<span data-i18n-ar="عناية جلدية" data-i18n-en="Derma Care">عناية جلدية</span>
+</span>
+</div>
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Bioderma Sensibio H2O" class="w-full h-full object-contain mix-blend-multiply" data-alt="Clear bottle of Bioderma Sensibio H2O Micellar Water 500ml with iconic pink cap, clean gentle luxury skincare product shot, dewy botanical water droplets, premium clinical dermatology composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5J2nY6xq9_FU94sVMhPCF1Dy4xR2fujBGoXIjmkrRI2Kurc8Cv8WbAT_cmjI8pqybsWK2s4ABgHLs5XblJ4e4rDT09aGvVQiMO41c2MobV349nMqCoIkq--en7cKzmzy2VpxR3md0k4xOy7nO7Sq71hUcUUbKvZWkS8okJ8jxZiuf3BrG3dhCUbWD_mc78OyNMYVM601P_Kj0qAPDvfdhbCwbHdRt_xu7I4MwXg"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">Bioderma</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">بيوديرما ميسيلار H2O</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Sensibio H2O (500ml)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">ماء ميسيلار مهدئ للبشرة</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">98.00 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+</div>
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'بيوديرما ميسيلار', 98.00)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+<!-- Card 6: Accu-Chek Instant Strips -->
+<article class="med-card bg-surface-container-lowest rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative transition-all" data-category="devices" data-rx="false">
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-1 mb-space-xs">
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">biotech</span>
+<span data-i18n-ar="جهاز/شرائط" data-i18n-en="Diagnostic">جهاز/شرائط</span>
+</span>
+</div>
+<div class="w-full aspect-square rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs relative overflow-hidden mb-space-xs">
+<img alt="Accu-Chek Instant Strips" class="w-full h-full object-contain mix-blend-multiply" data-alt="Pack of Accu-Chek Instant 50 blood glucose test strips Roche Diabetes Care, medical tech box on serene alabaster studio table, professional pharmacy diagnostic kit shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSK9l1Xe7HWeCWINpSZdAWnfIrGFFRhN49MlH4u2nj6LYfmaNzzaUJvbZwwU7bMsEDsgfYUEw7WpXTKmRaKFbWvX06bI48wAKsqa8tNcFTUMFd_7nIiOeIYLjMzO7W2QAY7WmcqQJaNyjwjVfOIqIjc_MvM4MLNfRvGcNpb2ksqblnov8XQ3vJXIcah0J5N9Ibf3HvBSEY4mkJR7xyDijEUzfqdZX6Uzu5jN-ttA"/>
+<span class="absolute bottom-1 end-1 px-1.5 py-0.5 rounded bg-surface/90 text-on-surface-variant font-label-sm text-[10px]">Roche</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface font-bold leading-tight truncate">شرائط أكيو-تشيك</h3>
+<span class="font-label-sm text-label-sm text-outline truncate">Accu-Chek Instant (50 Strips)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 truncate">شرائط قياس السكر بالدم</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t-0">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-title-md text-title-md text-primary font-bold">135.00 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span></span>
+</div>
+<div class="w-full flex items-center justify-between bg-surface-container-low rounded-xl p-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center active:scale-90 transition-transform" onclick="adjustCount(this, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="item-qty font-label-md text-label-md text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shadow-xs" onclick="adjustCount(this, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="w-full mt-1.5 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 active:scale-98 transition-all" onclick="addToOrder(this, 'شرائط أكيو-تشيك', 135.00)" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span data-i18n-ar="إضافة للطلب" data-i18n-en="Add to Order">إضافة للطلب</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Rx Verification Guarantee Callout -->
+<section class="px-space-md mt-space-lg mb-space-md">
+<div class="p-space-md rounded-2xl bg-surface-container-high/60 flex flex-col gap-space-sm shadow-sm relative overflow-hidden">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[22px]">health_and_safety</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-title-md text-title-md text-primary font-bold" data-i18n-ar="بروتوكول السلامة الصيدلانية" data-i18n-en="Pharmaceutical Safety Protocol">بروتوكول السلامة الصيدلانية</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant" data-i18n-ar="إشراف د. مها أحمد سليمان وفريق الصيادلة" data-i18n-en="Under Supervision of Dr. Maha &amp; Clinical Staff">إشراف د. مها أحمد سليمان وفريق الصيادلة</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed" data-i18n-ar="تنبيه نظامي: لا يتم تأكيد خصم أو إرسال الأدوية المقيدة إلا بعد مراجعة الروشتة المرفقة ومطابقتها لملف المريض. نحن نلتزم بالجرعة والشركة الموصوفة بنسبة 100%." data-i18n-en="Regulatory Notice: Prescription medicines are only charged and dispatched following a certified review of your uploaded Rx. 100% adherence to prescribed active brands.">
+        تنبيه نظامي: لا يتم تأكيد خصم أو إرسال الأدوية المقيدة إلا بعد مراجعة الروشتة المرفقة ومطابقتها لملف المريض. نحن نلتزم بالجرعة والشركة الموصوفة بنسبة 100%.
+      </p>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="font-label-sm text-label-sm text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span data-i18n-ar="فحص التفاعلات الدوائية" data-i18n-en="Drug-Interaction Checked">فحص التفاعلات الدوائية</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span data-i18n-ar="سلسلة تبريد معتمدة" data-i18n-en="Cold-Chain Certified">سلسلة تبريد معتمدة</span>
+</span>
+</div>
+</div>
+</section>
+<!-- Floating Active Order Pill (Delight Bar) -->
+<aside class="sticky bottom-3 z-40 mx-space-md mt-space-sm" id="floating-order-sheet">
+<div class="w-full bg-primary text-on-primary rounded-2xl p-space-sm px-space-md shadow-xl flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-tertiary-fixed">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute -top-1 -end-1 w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-[11px] font-bold flex items-center justify-center" id="order-count-badge">3</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-baseline gap-1">
+<span class="font-title-md text-title-md font-bold" id="total-price-display">181.70</span>
+<span class="font-label-sm text-label-sm text-primary-fixed" data-i18n-ar="ر.س" data-i18n-en="SAR">ر.س</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed/80 truncate" data-i18n-ar="3 منتجات • تشمل 2 دواء بوصفة" data-i18n-en="3 items • includes 2 Rx items">3 منتجات • تشمل 2 دواء بوصفة</span>
+</div>
+</div>
+<button class="h-10 px-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed font-title-md text-title-md font-bold flex items-center gap-1 shadow-sm flex-shrink-0 hover:bg-tertiary-fixed-dim transition-colors" type="button">
+<span data-i18n-ar="عرض الطلب" data-i18n-en="View Order">عرض الطلب</span>
+<span class="material-symbols-outlined text-[18px] flip-rtl">arrow_forward</span>
+</button>
+</div>
+</aside>
+<!-- Interactive Filter Modal / Sheet -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden flex-col justify-end" id="filter-modal">
+<div class="w-full bg-surface-container-lowest rounded-t-3xl p-space-lg flex flex-col gap-space-md shadow-2xl max-h-[751px] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold" data-i18n-ar="تصفية الأدوية والمنتجات" data-i18n-en="Filter Medications">تصفية الأدوية والمنتجات</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" onclick="closeFilterModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Filter Options -->
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold block mb-space-xs" data-i18n-ar="نوع الصرف" data-i18n-en="Dispensation Type">نوع الصرف</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-10 rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center justify-center gap-1.5" data-filter-type="rx-all">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span data-i18n-ar="جميع المستحضرات" data-i18n-en="All Types">جميع المستحضرات</span>
+</button>
+<button class="h-10 rounded-xl bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-1.5" data-filter-type="rx-only">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span data-i18n-ar="أدوية بوصفة فقط" data-i18n-en="Prescription Only">أدوية بوصفة فقط</span>
+</button>
+</div>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold block mb-space-xs" data-i18n-ar="الشكل الصيدلاني" data-i18n-en="Dosage Form">الشكل الصيدلاني</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer" onclick="toggleFormChip(this)">أقراص / كبسولات (Tablets)</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer" onclick="toggleFormChip(this)">شراب / معلق (Syrup)</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer" onclick="toggleFormChip(this)">موضعي / كريمات (Topical)</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer" onclick="toggleFormChip(this)">أجهزة قياس (Diagnostics)</span>
+</div>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface font-bold block mb-space-xs" data-i18n-ar="الشركة المصنعة" data-i18n-en="Manufacturer">الشركة المصنعة</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">Pfizer</button>
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">Merck</button>
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">AstraZeneca</button>
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">Roche</button>
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">Bioderma</button>
+<button class="h-9 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm truncate">Haleon</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm mt-space-sm border-t-0">
+<button class="w-1/3 h-12 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg" data-i18n-ar="إعادة ضبط" data-i18n-en="Reset" onclick="closeFilterModal()" type="button">إعادة ضبط</button>
+<button class="w-2/3 h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold" data-i18n-ar="تطبيق التصفية" data-i18n-en="Apply Filters" onclick="closeFilterModal()" type="button">تطبيق التصفية</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let orderTotal = 181.70;
+  let orderCount = 3;
+
+  function adjustCount(btn, delta) {
+    const parent = btn.parentElement;
+    const qtySpan = parent.querySelector('.item-qty');
+    let current = parseInt(qtySpan.innerText, 10) || 1;
+    current = Math.max(1, current + delta);
+    qtySpan.innerText = current;
+  }
+
+  function addToOrder(btn, name, unitPrice) {
+    const card = btn.closest('.med-card');
+    const qty = parseInt(card.querySelector('.item-qty').innerText, 10) || 1;
+    orderCount += qty;
+    orderTotal += unitPrice * qty;
+
+    const countBadge = document.getElementById('order-count-badge');
+    const priceDisplay = document.getElementById('total-price-display');
+    if (countBadge) countBadge.innerText = orderCount;
+    if (priceDisplay) priceDisplay.innerText = orderTotal.toFixed(2);
+
+    // Micro-interaction bounce
+    const orderSheet = document.getElementById('floating-order-sheet');
+    if (orderSheet) {
+      orderSheet.classList.add('scale-[1.03]');
+      setTimeout(() => orderSheet.classList.remove('scale-[1.03]'), 180);
+    }
+
+    // Temporary button state
+    const originalContent = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span><span data-i18n-ar="تمت الإضافة" data-i18n-en="Added">تمت الإضافة</span>`;
+    btn.classList.replace('bg-primary-container', 'bg-tertiary');
+    setTimeout(() => {
+      btn.innerHTML = originalContent;
+      btn.classList.replace('bg-tertiary', 'bg-primary-container');
+    }, 1200);
+  }
+
+  function triggerScanFeedback() {
+    const input = document.getElementById('catalog-search');
+    if (input) {
+      input.value = "628100123984";
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    }
+  }
+
+  function toggleRxFilter(checkbox) {
+    const isChecked = checkbox.checked;
+    const cards = document.querySelectorAll('.med-card');
+    cards.forEach(card => {
+      const isRx = card.getAttribute('data-rx') === 'true';
+      if (isChecked && !isRx) {
+        card.style.display = 'none';
+      } else {
+        card.style.display = 'flex';
+      }
+    });
+  }
+
+  // Category Pills Filtering
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary', 'active');
+        p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+      pill.classList.add('bg-primary', 'text-on-primary', 'active');
+
+      const cat = pill.getAttribute('data-category');
+      const cards = document.querySelectorAll('.med-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Search filter
+  const searchInput = document.getElementById('catalog-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.med-card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (text.includes(query) || query === '') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  // Modal open / close
+  const filterBtn = document.getElementById('filter-modal-btn');
+  const filterModal = document.getElementById('filter-modal');
+  if (filterBtn && filterModal) {
+    filterBtn.addEventListener('click', () => {
+      filterModal.classList.remove('hidden');
+      filterModal.classList.add('flex');
+    });
+  }
+
+  function closeFilterModal() {
+    if (filterModal) {
+      filterModal.classList.add('hidden');
+      filterModal.classList.remove('flex');
+    }
+  }
+
+  function toggleFormChip(chip) {
+    if (chip.classList.contains('bg-primary')) {
+      chip.classList.remove('bg-primary', 'text-on-primary');
+      chip.classList.add('bg-surface-container', 'text-on-surface');
+    } else {
+      chip.classList.remove('bg-surface-container', 'text-on-surface');
+      chip.classList.add('bg-primary', 'text-on-primary');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(16,91,69,0.08)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-on-surface-variant hover:text-primary transition-all group" data-path="home" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">home</span><span class="font-label-sm text-label-sm mt-0.5" data-i18n-ar="الرئيسية" data-i18n-en="Home">الرئيسية</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] transition-all group text-primary font-bold" data-path="catalog" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">medication</span><span class="font-label-sm text-label-sm mt-0.5" data-i18n-ar="المنتجات" data-i18n-en="Catalog">المنتجات</span></a><a class="relative -top-2 flex flex-col items-center justify-center min-h-[52px] px-space-sm text-on-primary group" data-path="prescription-upload" href="#"><div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-[0_8px_16px_rgba(0,66,48,0.3)] group-hover:bg-primary-container transition-all"><span class="material-symbols-outlined text-[24px] text-tertiary-fixed">document_scanner</span></div><span class="font-label-sm text-label-sm font-semibold text-primary mt-1" data-i18n-ar="روشتة" data-i18n-en="Rx Upload">روشتة</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-on-surface-variant hover:text-primary transition-all group" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5" data-i18n-ar="طلباتي" data-i18n-en="Orders">طلباتي</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-on-surface-variant hover:text-primary transition-all group" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">account_circle</span><span class="font-label-sm text-label-sm mt-0.5" data-i18n-ar="حسابي" data-i18n-en="Profile">حسابي</span></a></div></nav><script>function toggleAppLanguage(){const html=document.documentElement;const cur=html.getAttribute('lang')==='ar'?'ar':'en';const next=cur==='ar'?'en':'ar';html.setAttribute('lang',next);html.setAttribute('dir',next==='ar'?'rtl':'ltr');const ind=document.getElementById('lang-indicator');if(ind)ind.innerText=next==='ar'?'EN':'AR';document.querySelectorAll('[data-i18n-ar]').forEach(el=>{el.innerText=next==='ar'?el.getAttribute('data-i18n-ar'):el.getAttribute('data-i18n-en');});}</script></body></html>

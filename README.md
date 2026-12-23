@@ -62,3 +62,11 @@ Keep service role keys and Telegram bot tokens on the server.
 ```bash
 flutter test
 ```
+
+## Design previews
+
+The `design-previews/` folder contains the original HTML designs, screenshots, and pharmacy brand assets.
+
+## Diagnostic scripts
+
+The Python scripts in `tools/` may submit requests to the configured backend and send notifications. Review them before running against a live project. Set `SUPABASE_ANON_KEY` in your environment when needed.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Decorative pharmacy project cover">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1630"/><stop offset="1" stop-color="#163e56"/></linearGradient><linearGradient id="a" x2="1" y2="1"><stop stop-color="#32c9ff"/><stop offset="1" stop-color="#7c6bff"/></linearGradient></defs>
+<rect width="800" height="450" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#4fa6c9" opacity=".18"><circle cx="400" cy="225" r="175"/><circle cx="400" cy="225" r="140"/><circle cx="400" cy="225" r="105"/></g>
+<g transform="translate(400 225) rotate(-35)" fill="none" stroke="url(#a)" stroke-width="14"><rect x="-108" y="-43" width="216" height="86" rx="43"/><path d="M0 -43 V43"/></g>
+</svg>

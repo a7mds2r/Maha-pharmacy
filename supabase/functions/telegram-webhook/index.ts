@@ -1,0 +1,652 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const TELEGRAM_API_URL = "https://api.telegram.org/bot";
+
+Deno.serve(async (req: Request) => {
+  // Only accept POST requests from Telegram
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  // 1. Verify Secret Webhook Token from Telegram Header
+  const secretHeader = req.headers.get("x-telegram-bot-api-secret-token");
+  const configuredSecret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
+
+  if (configuredSecret && secretHeader !== configuredSecret) {
+    console.warn("Unauthorized webhook call rejected: Secret token mismatch");
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseServiceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const configuredBootstrapToken = Deno.env.get("OWNER_BOOTSTRAP_TOKEN");
+
+  // Accept configured token from environment variable only (no hardcoded credentials)
+  const validOwnerTokens = [
+    configuredBootstrapToken,
+  ].filter(Boolean);
+
+  if (!botToken || !supabaseUrl || !supabaseServiceRoleKey) {
+    console.error("Missing critical environment variables");
+    return new Response(JSON.stringify({ error: "Configuration error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseServiceRoleKey);
+
+  // Helper 1: Send Telegram Text Message
+  const sendTelegramMessage = async (
+    chatId: number | string,
+    text: string,
+    replyMarkup?: any
+  ) => {
+    try {
+      const payload: any = {
+        chat_id: chatId,
+        text: text,
+        parse_mode: "HTML",
+      };
+      if (replyMarkup) {
+        payload.reply_markup = replyMarkup;
+      }
+      await fetch(`${TELEGRAM_API_URL}${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error("Failed to send message to Telegram:", err);
+    }
+  };
+
+  // Helper 2: Answer Callback Query (popup on user's phone)
+  const answerCallbackQuery = async (
+    callbackQueryId: string,
+    text?: string,
+    showAlert: boolean = false
+  ) => {
+    try {
+      await fetch(`${TELEGRAM_API_URL}${botToken}/answerCallbackQuery`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          callback_query_id: callbackQueryId,
+          text: text,
+          show_alert: showAlert,
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to answer callback query:", err);
+    }
+  };
+
+  // Helper 3: Edit Message Text
+  const editMessageText = async (
+    chatId: number | string,
+    messageId: number,
+    text: string,
+    replyMarkup?: any
+  ) => {
+    try {
+      const payload: any = {
+        chat_id: chatId,
+        message_id: messageId,
+        text: text,
+        parse_mode: "HTML",
+      };
+      if (replyMarkup) {
+        payload.reply_markup = replyMarkup;
+      }
+      await fetch(`${TELEGRAM_API_URL}${botToken}/editMessageText`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error("Failed to edit message text:", err);
+    }
+  };
+
+  try {
+    const update = await req.json();
+
+    // =========================================================================
+    // A. HANDLE INLINE BUTTON CLICKS (CALLBACK QUERIES)
+    // =========================================================================
+    if (update.callback_query) {
+      const cb = update.callback_query;
+      const callerUserId = cb.from?.id;
+      const data: string = cb.data || "";
+
+      // Verify Caller is an active OWNER
+      const { data: callerAdmin } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active")
+        .eq("telegram_user_id", callerUserId)
+        .maybeSingle();
+
+      if (!callerAdmin || callerAdmin.role !== "owner" || !callerAdmin.is_active) {
+        await answerCallbackQuery(
+          cb.id,
+          "❌ عذراً، اعتماد وتفعيل المسؤولين مخصص لمالك الصيدلية فقط.",
+          true
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      // Action 1: APPROVE ADMIN
+      if (data.startsWith("approve:")) {
+        const targetUserId = parseInt(data.replace("approve:", ""), 10);
+
+        const { data: updatedAdmin, error: updateErr } = await supabase
+          .from("telegram_admins")
+          .update({
+            is_active: true,
+            approved_at: new Date().toISOString(),
+          })
+          .eq("telegram_user_id", targetUserId)
+          .select("telegram_chat_id, display_name")
+          .maybeSingle();
+
+        if (updateErr || !updatedAdmin) {
+          await answerCallbackQuery(cb.id, "❌ تعذر تفعيل الحساب أو لم يتم العثور عليه.", true);
+        } else {
+          await answerCallbackQuery(cb.id, "✅ تم تفعيل حساب المسؤول بنجاح!");
+
+          // Edit Owner's message
+          if (cb.message?.chat?.id && cb.message?.message_id) {
+            await editMessageText(
+              cb.message.chat.id,
+              cb.message.message_id,
+              `✅ <b>تم اعتماد المسؤول وتفعيله بنجاح!</b>\n• الاسم: <b>${updatedAdmin.display_name}</b>\n• المعرف: <code>${targetUserId}</code>\n• الحالة: نشط لاستلام كافة الإشعارات ♾️`
+            );
+          }
+
+          // Notify the new admin
+          if (updatedAdmin.telegram_chat_id) {
+            await sendTelegramMessage(
+              updatedAdmin.telegram_chat_id,
+              `🎉 <b>مبروك! تم اعتماد حسابك بنجاح!</b>\n` +
+              `تمت موافقة مالك صيدلية د. مها أحمد سليمان على طلب انضمامك.\n` +
+              `ستصلك الآن إشعارات كافة الطلبات والروشتات الجديدة مع مواقع خرائط Google فوراً 🚀.`
+            );
+          }
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      // Action 2: REJECT ADMIN
+      if (data.startsWith("reject:")) {
+        const targetUserId = parseInt(data.replace("reject:", ""), 10);
+
+        const { data: updatedAdmin } = await supabase
+          .from("telegram_admins")
+          .update({ is_active: false })
+          .eq("telegram_user_id", targetUserId)
+          .select("display_name")
+          .maybeSingle();
+
+        await answerCallbackQuery(cb.id, "❌ تم رفض طلب الانضمام.");
+
+        if (cb.message?.chat?.id && cb.message?.message_id) {
+          await editMessageText(
+            cb.message.chat.id,
+            cb.message.message_id,
+            `❌ <b>تم رفض طلب انضمام:</b>\n• الاسم: <b>${updatedAdmin?.display_name || targetUserId}</b>\n• المعرف: <code>${targetUserId}</code>\n• الحالة: غير مفعّل.`
+          );
+        }
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // =========================================================================
+    // B. HANDLE TEXT MESSAGES & COMMANDS
+    // =========================================================================
+    const message = update.message;
+    if (!message || !message.text) {
+      return new Response(JSON.stringify({ ok: true, note: "Non-text update" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const chatId = message.chat.id;
+    const userId = message.from?.id;
+    const displayName = [
+      message.from?.first_name,
+      message.from?.last_name,
+      message.from?.username ? `(@${message.from.username})` : "",
+    ]
+      .filter(Boolean)
+      .join(" ") || `User ${userId}`;
+
+    const text = message.text.trim();
+
+    // -------------------------------------------------------------------------
+    // 1. MAKE THIS PHONE OWNER: /bootstrap <token> OR /setowner <token> OR /admin <token>
+    // -------------------------------------------------------------------------
+    if (
+      text.startsWith("/bootstrap") ||
+      text.startsWith("/setowner") ||
+      text.startsWith("/claimowner") ||
+      text.startsWith("/admin") ||
+      text.startsWith("/owner")
+    ) {
+      const parts = text.split(" ");
+      const providedToken = parts[1];
+
+      // Check if token matches valid secrets
+      const isTokenValid = providedToken && validOwnerTokens.includes(providedToken);
+
+      if (!isTokenValid) {
+        await sendTelegramMessage(
+          chatId,
+          "❌ <b>رمز المصادقة غير صحيح!</b>\nيرجى التأكد من إدخال رمز الأمان المعتمد (مثال: <code>/bootstrap maha2026</code>)."
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      // Upsert caller as Owner & Active (Allows multiple owners / unlimited devices)
+      const { error } = await supabase.from("telegram_admins").upsert(
+        {
+          telegram_user_id: userId,
+          telegram_chat_id: chatId,
+          display_name: displayName,
+          role: "owner",
+          is_active: true,
+          approved_at: new Date().toISOString(),
+        },
+        { onConflict: "telegram_user_id" }
+      );
+
+      if (error) {
+        console.error("Bootstrap error:", error);
+        await sendTelegramMessage(chatId, "❌ حدث خطأ أثناء تفعيل حساب المالك.");
+      } else {
+        await sendTelegramMessage(
+          chatId,
+          `👑 <b>مرحباً بك يا دكتور! تم اعتماد هذا الجهاز كـ مسؤول رئيسي (Owner/Admin)</b>\n` +
+          `📍 <i>صيدلية د. مها أحمد سليمان — قرية بساط كريم الدين</i>\n` +
+          `────────────────────\n` +
+          `• الاسم: <b>${displayName}</b>\n` +
+          `• رقم المعرف: <code>${userId}</code>\n` +
+          `• الحالة: <b>مفعّل ونشط لاستقبال كل الطلبات (Active 🟢)</b>\n` +
+          `────────────────────\n` +
+          `✅ <b>الخدمات المفعلة لهاتفك:</b>\n` +
+          `1. استقبال إشعارات طلبات الأدوية والروشتات لحظة بلحظة.\n` +
+          `2. أزرار اتصال هاتفي مباشر بالمريض، ومحادثة واتساب، وخريطة Google Maps.\n` +
+          `3. إشعار فوري عند انضمام أي صيدلي أو مساعد مع أزرار الموافقة بلمسة واحدة.\n` +
+          `4. يمكنك كتابة <code>/test</code> في أي وقت لاختبار جاهزية البوت.`
+        );
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. TEST BOT CONNECTION & NOTIFICATIONS: /test
+    // -------------------------------------------------------------------------
+    if (text === "/test" || text.startsWith("/test ")) {
+      const { data: admin } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active, display_name")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (admin && admin.is_active) {
+        await sendTelegramMessage(
+          chatId,
+          `🌿 <b>صـيـدلـيـة د. مـهـا أحـمـد سـلـيـمـان</b>\n` +
+          `📍 <i>فرع قرية بساط كريم الدين</i>\n` +
+          `────────────────────\n` +
+          `🟢 <b>فحص الاتصال والإشعارات — ناجح 100%!</b>\n` +
+          `────────────────────\n` +
+          `• الاسم: <b>${displayName}</b>\n` +
+          `• المعرف: <code>${userId}</code>\n` +
+          `• الصفة: <b>${admin.role === "owner" ? "👑 مالك رئيسي (Owner)" : "👤 مسؤول معتمد (Admin)"}</b>\n` +
+          `• حالة الإشعارات: <b>نشطة ومتصلة بالكامل (Active 🟢)</b>\n` +
+          `────────────────────\n` +
+          `🚀 <i>أي طلب أدوية أو روشتة جديدة من التطبيق ستصلك هنا فوراً مع زر الاتصال المباشر بالمريض وخريطة التوصيل.</i>`
+        );
+      } else {
+        await sendTelegramMessage(
+          chatId,
+          `⚠️ <b>حسابك غير مفعّل حالياً لاستلام الإشعارات.</b>\n\n` +
+          `لتفعيل هذا الهاتف واستلام كل الطلبات فوراً، تواصل مع مالك صيدلية د. مها لاعتماد حسابك بعد كتابة /start.`
+        );
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. HELP COMMAND: /help
+    // -------------------------------------------------------------------------
+    if (text === "/help" || text.startsWith("/help ")) {
+      await sendTelegramMessage(
+        chatId,
+        `🌿 <b>صـيـدلـيـة د. مـهـا أحـمـد سـلـيـمـان</b>\n` +
+        `📖 <b>دليل أوامر البوت ولوحة التحكم:</b>\n` +
+        `────────────────────\n` +
+        `• <code>/test</code> — فحص اتصال البوت والتأكد من استقبال الإشعارات\n` +
+        `• <code>/admins</code> — عرض قائمة مسؤولي وصيادلة الصيدلية المعتمدين\n` +
+        `• <code>/approve [معرف]</code> — تفعيل صيدلي أو موظف جديد يدوياً\n` +
+        `• <code>/deactivate [معرف]</code> — إيقاف استلام الإشعارات لحساب معين\n` +
+        `• <code>/start</code> — بدء التسجيل أو عرض الحالة الحالية للحساب\n` +
+        `────────────────────\n` +
+        `📍 <i>خدمة قرية بساط كريم الدين — رعاية صيدلانية متكاملة</i>`
+      );
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ONBOARDING: /start
+    // -------------------------------------------------------------------------
+    if (text === "/start" || text.startsWith("/start ")) {
+      const parts = text.split(" ");
+      const maybeToken = parts[1];
+
+      // If secret token is passed via start: /start maha2026
+      if (maybeToken && validOwnerTokens.includes(maybeToken)) {
+        await supabase.from("telegram_admins").upsert(
+          {
+            telegram_user_id: userId,
+            telegram_chat_id: chatId,
+            display_name: displayName,
+            role: "owner",
+            is_active: true,
+            approved_at: new Date().toISOString(),
+          },
+          { onConflict: "telegram_user_id" }
+        );
+        await sendTelegramMessage(
+          chatId,
+          `👑 <b>مرحباً بك يا دكتور! تم تفعيل هذا الهاتف كـ مسؤول رئيسي (Owner/Admin)!</b>\n\n` +
+          `• الاسم: <b>${displayName}</b>\n` +
+          `• المعرف: <code>${userId}</code>\n\n` +
+          `✅ <b>حسابك نشط الآن لاستلام كافة إشعارات الطلبات والروشتات وروابط الموقع فوراً ♾️.</b>`
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+      const { data: existingAdmin } = await supabase
+        .from("telegram_admins")
+        .select("id, role, is_active")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (existingAdmin) {
+        if (existingAdmin.is_active) {
+          const roleBadge = existingAdmin.role === "owner" ? "👑 مالك رئيسي (Owner)" : "👤 مسؤول معتمد (Admin)";
+          await sendTelegramMessage(
+            chatId,
+            `✅ <b>أهلاً بك مجدداً في صيدلية د. مها!</b>\n` +
+            `• صفتك: <b>${roleBadge}</b>\n` +
+            `• رقم المعرف: <code>${userId}</code>\n\n` +
+            `حسابك مفعّل بالكامل وستصلك إشعارات كافة الطلبات والروشتات فوراً.`
+          );
+        } else {
+          await sendTelegramMessage(
+            chatId,
+            `⏳ <b>مرحباً بك!</b>\n` +
+            `حسابك مسجل بالفعل برقم معرف: <code>${userId}</code>.\n` +
+            `طلبك حالياً <b>قيد انتظار موافقة مالك الصيدلية</b>، وسيتم تفعيل الإشعارات لك فور اعتماده.`
+          );
+        }
+      } else {
+        // Register new user as pending
+        await supabase.from("telegram_admins").insert({
+          telegram_user_id: userId,
+          telegram_chat_id: chatId,
+          display_name: displayName,
+          role: "admin",
+          is_active: false,
+        });
+
+        // Reply to the new applicant
+        await sendTelegramMessage(
+          chatId,
+          `👋 <b>مرحباً بك في نظام صيدلية د. مها أحمد سليمان!</b>\n\n` +
+          `تم تسجيل طلب انضمامك بنجاح:\n` +
+          `• الاسم: <b>${displayName}</b>\n` +
+          `• رقم المعرف: <code>${userId}</code>\n\n` +
+          `تم إرسال إشعار فوري لمالك الصيدلية لاعتماد حسابك وتفعيله ⏳.`
+        );
+
+        // Fetch all active owners to notify them
+        const { data: owners } = await supabase
+          .from("telegram_admins")
+          .select("telegram_chat_id")
+          .eq("role", "owner")
+          .eq("is_active", true);
+
+        if (owners && owners.length > 0) {
+          const approveMarkup = {
+            inline_keyboard: [
+              [
+                { text: "✅ تفعيل واعتماد الحساب", callback_data: `approve:${userId}` },
+                { text: "❌ رفض", callback_data: `reject:${userId}` },
+              ],
+            ],
+          };
+
+          for (const owner of owners) {
+            await sendTelegramMessage(
+              owner.telegram_chat_id,
+              `🔔 <b>طلب انضمام مسؤول جديد لصيدلية د. مها!</b>\n\n` +
+              `• الاسم: <b>${displayName}</b>\n` +
+              `• المعرف (ID): <code>${userId}</code>\n` +
+              `• اسم المستخدم: ${message.from?.username ? '@' + message.from.username : 'لا يوجد'}\n\n` +
+              `هل ترغب في اعتماده لاستلام إشعارات الطلبات والروشتات؟`,
+              approveMarkup
+            );
+          }
+        }
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. OWNER COMMAND: /approve <ID>
+    // -------------------------------------------------------------------------
+    if (text.startsWith("/approve")) {
+      // Check caller permissions
+      const { data: caller } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (!caller || caller.role !== "owner" || !caller.is_active) {
+        await sendTelegramMessage(chatId, "❌ هذا الأمر مخصص لمالك الصيدلية فقط.");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const parts = text.split(" ");
+      const targetId = parseInt(parts[1], 10);
+
+      if (!targetId || isNaN(targetId)) {
+        await sendTelegramMessage(
+          chatId,
+          "ℹ️ يرجى كتابة معرف المستخدم المطلوب تفعيله، مثال:\n<code>/approve 123456789</code>"
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const { data: targetAdmin, error } = await supabase
+        .from("telegram_admins")
+        .update({
+          is_active: true,
+          approved_at: new Date().toISOString(),
+        })
+        .eq("telegram_user_id", targetId)
+        .select("display_name, telegram_chat_id")
+        .maybeSingle();
+
+      if (error || !targetAdmin) {
+        await sendTelegramMessage(chatId, `❌ لم يتم العثور على مسؤول برقم المعرف: <code>${targetId}</code>.`);
+      } else {
+        await sendTelegramMessage(
+          chatId,
+          `✅ <b>تم تفعيل حساب المسؤول بنجاح!</b>\n• الاسم: <b>${targetAdmin.display_name}</b>\n• المعرف: <code>${targetId}</code>\n• الحالة: نشط لاستلام الإشعارات ♾️`
+        );
+
+        if (targetAdmin.telegram_chat_id) {
+          await sendTelegramMessage(
+            targetAdmin.telegram_chat_id,
+            `🎉 <b>مبروك! تم تفعيل حسابك كمسؤول!</b>\n` +
+            `تمت موافقة مالك صيدلية د. مها أحمد سليمان على تفعيل حسابك.\n` +
+            `ستصلك الآن إشعارات الطلبات والروشتات وروابط خرائط Google فوراً 🚀.`
+          );
+        }
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. OWNER COMMAND: /admins OR /list
+    // -------------------------------------------------------------------------
+    if (text === "/admins" || text === "/list" || text === "/users") {
+      const { data: caller } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (!caller || caller.role !== "owner" || !caller.is_active) {
+        await sendTelegramMessage(chatId, "❌ هذا الأمر مخصص لمالك الصيدلية فقط.");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const { data: allAdmins } = await supabase
+        .from("telegram_admins")
+        .select("*")
+        .order("is_active", { ascending: false })
+        .order("created_at", { ascending: true });
+
+      if (!allAdmins || allAdmins.length === 0) {
+        await sendTelegramMessage(chatId, "لا يوجد مسجلين حالياً.");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      let responseText = `👥 <b>قائمة مسؤولي صيدلية د. مها (${allAdmins.length}):</b>\n\n`;
+      allAdmins.forEach((adm, idx) => {
+        const isOwner = adm.role === "owner";
+        const icon = isOwner ? "👑" : adm.is_active ? "✅" : "⏳";
+        const statusText = isOwner ? "مالك رئيسي (Owner)" : adm.is_active ? "مفعّل ونشط" : "قيد الانتظار";
+
+        responseText += `${idx + 1}. ${icon} <b>${adm.display_name}</b>\n`;
+        responseText += `   • المعرف: <code>${adm.telegram_user_id}</code>\n`;
+        responseText += `   • الحالة: ${statusText}\n\n`;
+      });
+
+      responseText += `💡 <i>لتفعيل أي مسؤول قيد الانتظار، اكتب:</i>\n<code>/approve [المعرف]</code>`;
+
+      await sendTelegramMessage(chatId, responseText);
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. OWNER COMMAND: /deactivate <ID> OR /reject <ID>
+    // -------------------------------------------------------------------------
+    if (text.startsWith("/deactivate") || text.startsWith("/reject")) {
+      const { data: caller } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (!caller || caller.role !== "owner" || !caller.is_active) {
+        await sendTelegramMessage(chatId, "❌ هذا الأمر مخصص لمالك الصيدلية فقط.");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const parts = text.split(" ");
+      const targetId = parseInt(parts[1], 10);
+
+      if (!targetId || isNaN(targetId)) {
+        await sendTelegramMessage(chatId, "يرجى كتابة رقم المعرف، مثال:\n<code>/deactivate 123456789</code>");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      await supabase
+        .from("telegram_admins")
+        .update({ is_active: false })
+        .eq("telegram_user_id", targetId);
+
+      await sendTelegramMessage(chatId, `⚠️ تم إلغاء تفعيل المعرف: <code>${targetId}</code> ولن تصله الإشعارات.`);
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. OWNER COMMAND: /makeowner <ID> (Promote another phone/user to Owner)
+    // -------------------------------------------------------------------------
+    if (text.startsWith("/makeowner")) {
+      const { data: caller } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active")
+        .eq("telegram_user_id", userId)
+        .maybeSingle();
+
+      if (!caller || caller.role !== "owner" || !caller.is_active) {
+        await sendTelegramMessage(chatId, "❌ هذا الأمر مخصص لمالك الصيدلية فقط.");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const parts = text.split(" ");
+      const targetId = parseInt(parts[1], 10);
+
+      if (!targetId || isNaN(targetId)) {
+        await sendTelegramMessage(chatId, "يرجى كتابة رقم المعرف، مثال:\n<code>/makeowner 123456789</code>");
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const { data: targetAdmin } = await supabase
+        .from("telegram_admins")
+        .update({ role: "owner", is_active: true })
+        .eq("telegram_user_id", targetId)
+        .select("display_name, telegram_chat_id")
+        .maybeSingle();
+
+      if (!targetAdmin) {
+        await sendTelegramMessage(chatId, `❌ لم يتم العثور على مستخدم برقم المعرف: <code>${targetId}</code>.`);
+      } else {
+        await sendTelegramMessage(
+          chatId,
+          `👑 <b>تمت ترقية الحساب إلى مالك رئيسي (Owner)!</b>\n• الاسم: <b>${targetAdmin.display_name}</b>\n• المعرف: <code>${targetId}</code>`
+        );
+        if (targetAdmin.telegram_chat_id) {
+          await sendTelegramMessage(
+            targetAdmin.telegram_chat_id,
+            `👑 <b>أهلاً بك! تمت ترقية حسابك إلى مالك رئيسي (Owner) في صيدلية د. مها!</b>\nأصبح لديك الآن كامل صلاحيات الإدارة واعتماد المسؤولين الجدد.`
+          );
+        }
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+
+    // Default response for unhandled messages
+    await sendTelegramMessage(
+      chatId,
+      `ℹ️ هذا البوت مخصص لإشعارات صيدلية د. مها أحمد سليمان.\n` +
+      `إذا كنت أحد أطباء الصيدلية أو فريق التوصيل، يرجى كتابة /start لتسجيل حسابك.`
+    );
+
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  } catch (err: any) {
+    console.error("Webhook processing error:", err);
+    return new Response(JSON.stringify({ error: err.message }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+});

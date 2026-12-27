@@ -947,7 +947,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Widget _buildCustomerRecords(BuildContext context, bool isArabic) {
     final patients = [
       {
-        'name': 'سارة الغامدي',
+        'name': 'أحمد متولي',
         'phone': '01099238914',
         'orders': '5',
         'tag': 'Chronic Rx'

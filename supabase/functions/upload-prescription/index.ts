@@ -10,6 +10,32 @@ const corsHeaders = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
+// Identify the image from its own bytes. The declared content type and the
+// filename come from the client and prove nothing, and the prescriptions bucket
+// only accepts JPEG, PNG and WebP, so these are the only three we store.
+function sniffImageType(
+  bytes: Uint8Array,
+): { mimeType: string; extension: string } | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return { mimeType: "image/jpeg", extension: "jpg" };
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+  ) {
+    return { mimeType: "image/png", extension: "png" };
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    return { mimeType: "image/webp", extension: "webp" };
+  }
+  return null;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -76,41 +102,26 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    // 3. Robust Universal Image Format Handling (Accept ANY image: JPG, PNG, WEBP, HEIC, HEIF, GIF, BMP, etc.)
-    const rawMime = (file.type || "").toLowerCase().trim();
-    const origFilename = (file.name || "prescription.jpg").toLowerCase().trim();
+    // 3. Read the bytes once and identify the image from them.
+    const fileBytes = await file.arrayBuffer();
+    const detected = sniffImageType(new Uint8Array(fileBytes));
 
-    let extension = "jpg";
-    let contentType = "image/jpeg";
-
-    if (rawMime.includes("png") || origFilename.endsWith(".png")) {
-      extension = "png";
-      contentType = "image/png";
-    } else if (rawMime.includes("webp") || origFilename.endsWith(".webp")) {
-      extension = "webp";
-      contentType = "image/webp";
-    } else if (rawMime.includes("heic") || origFilename.endsWith(".heic")) {
-      extension = "heic";
-      contentType = "image/heic";
-    } else if (rawMime.includes("heif") || origFilename.endsWith(".heif")) {
-      extension = "heif";
-      contentType = "image/heif";
-    } else if (rawMime.includes("gif") || origFilename.endsWith(".gif")) {
-      extension = "gif";
-      contentType = "image/gif";
-    } else if (rawMime.includes("bmp") || origFilename.endsWith(".bmp")) {
-      extension = "bmp";
-      contentType = "image/bmp";
-    } else {
-      extension = "jpg";
-      contentType = "image/jpeg";
+    if (!detected) {
+      return new Response(
+        JSON.stringify({
+          error: "الملف مش صورة مدعومة. ارفع صورة JPG أو PNG أو WebP.",
+        }),
+        { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     }
+
+    const extension = detected.extension;
+    const contentType = detected.mimeType;
 
     // 4. Generate Unique Non-guessable Storage Path
     const storagePath = `${orderId}/rx_${Date.now()}_${crypto.randomUUID().slice(0, 8)}.${extension}`;
 
     // 5. Upload to Private 'prescriptions' Bucket
-    const fileBytes = await file.arrayBuffer();
     const { error: uploadErr } = await supabase.storage
       .from("prescriptions")
       .upload(storagePath, fileBytes, {

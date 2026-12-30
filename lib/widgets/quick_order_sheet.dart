@@ -425,11 +425,16 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
         try {
           await OrderService.uploadPrescriptionImages(
             orderId: result.orderId!,
+            orderNumber: result.orderNumber!,
+            phone: phone,
             imageFiles: imagesToUpload,
           );
         } catch (uploadErr) {
           debugPrint('Background prescription upload exception: $uploadErr');
-          await OrderService.triggerNotifyAdmins(result.orderId!);
+          await OrderService.requestOrderAlert(
+            orderNumber: result.orderNumber!,
+            phone: phone,
+          );
         }
       }
     } catch (e) {

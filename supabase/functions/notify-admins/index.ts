@@ -87,11 +87,32 @@ Deno.serve(async (req: Request) => {
     });
   }
 
+  // Authentication: this endpoint holds the service role key, can update orders
+  // and can message the pharmacy staff, so only our own server-side code may
+  // call it. The anon key ships inside the app and is public, so it proves
+  // nothing; the client reaches this endpoint through order-event instead.
+  const authHeader = req.headers.get("authorization") || "";
+  if (authHeader !== `Bearer ${supabaseServiceRoleKey}`) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   const supabase = createClient(supabaseUrl, supabaseServiceRoleKey);
 
   try {
     const body = await req.json();
     const order_id = body.order_id;
+    const uuidPattern =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    if (!order_id || typeof order_id !== "string" || !uuidPattern.test(order_id)) {
+      return new Response(
+        JSON.stringify({ error: "order_id must be the UUID of a real order" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
     const event_type = body.event_type || "order_created";
     const isDeliveredEvent = event_type === "delivered";
 
@@ -138,31 +159,13 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // 2. Fallback if order wasn't found by DB UUID (e.g. sample order or local ID):
+    // 2. No fallback order. Building one from the request body let any caller
+    //    put words in the pharmacy's mouth inside the staff Telegram chat.
     if (!order) {
-      if (!body.order_number && !order_id) {
-        return new Response(JSON.stringify({ error: "order_id or order_number is required" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      order = {
-        id: order_id || "sample_" + Date.now(),
-        order_number: body.order_number || "MH-DIRECT",
-        customer_name: body.customer_name || "عميل صيدلية د. مها",
-        customer_phone: body.customer_phone || "01034677545",
-        order_type: body.order_type || "delivery",
-        delivery_address: body.delivery_address || "قرية بساط كريم الدين",
-        customer_notes: body.customer_notes || null,
-        created_at: new Date().toISOString(),
-      };
-      if (body.items && Array.isArray(body.items)) {
-        items = body.items.map((it: any) => ({
-          medicine_name: typeof it === "string" ? it : it.medicine_name || it.name,
-          quantity: it.quantity || 1,
-          customer_notes: it.notes || null,
-        }));
-      }
+      return new Response(JSON.stringify({ error: "Order not found" }), {
+        status: 404,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
     // 3. Fetch All Active Approved Administrators (Unlimited)
@@ -529,7 +532,6 @@ ${
 
       results.push({
         admin: admin.display_name,
-        chat_id: admin.telegram_chat_id,
         status: isSuccess ? "delivered" : "failed",
         error: errMsg,
       });

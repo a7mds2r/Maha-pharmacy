@@ -83,16 +83,13 @@ class OrderState extends ChangeNotifier {
     final lastIndex = _activeOrder!.stages.length - 1;
     updateOrderStage(lastIndex, note: 'تم استلام الأدوية بنجاح');
 
-    // Automatically notify Owner & Dr. Maha on Telegram
+    // Automatically notify Owner & Dr. Maha on Telegram.
+    // The server re-reads the order from the database after checking the
+    // order number and the customer phone, so nothing here can be forged.
     final order = _activeOrder!;
-    final itemNames = order.items.map((i) => i.medicine.nameAr).toList();
     await OrderService.notifyOrderDelivered(
-      orderId: order.id,
       orderNumber: order.orderNumber,
-      customerName: order.patientName,
-      customerPhone: order.patientPhone,
-      deliveryAddress: order.deliveryAddress,
-      deliveredItemNames: itemNames,
+      phone: order.patientPhone,
     );
   }
 

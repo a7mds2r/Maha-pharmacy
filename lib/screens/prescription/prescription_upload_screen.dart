@@ -468,11 +468,16 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
         try {
           await OrderService.uploadPrescriptionImages(
             orderId: orderResult.orderId!,
+            orderNumber: orderResult.orderNumber!,
+            phone: phone,
             imageFiles: imagesToUpload,
           );
         } catch (err) {
           debugPrint('Prescription background upload error: $err');
-          await OrderService.triggerNotifyAdmins(orderResult.orderId!);
+          await OrderService.requestOrderAlert(
+            orderNumber: orderResult.orderNumber!,
+            phone: phone,
+          );
         }
       }
     } catch (e) {

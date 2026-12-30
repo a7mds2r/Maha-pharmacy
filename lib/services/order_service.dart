@@ -104,6 +104,8 @@ class OrderService {
   /// Upload multiple prescription and medicine box images for a single order
   static Future<List<PrescriptionUploadResult>> uploadPrescriptionImages({
     required String orderId,
+    required String orderNumber,
+    required String phone,
     required List<File> imageFiles,
   }) async {
     final results = <PrescriptionUploadResult>[];
@@ -111,8 +113,9 @@ class OrderService {
       final res = await uploadPrescriptionImage(orderId: orderId, imageFile: file);
       results.add(res);
     }
-    // Explicitly trigger admin notification once all images are stored
-    await triggerNotifyAdmins(orderId);
+    // Ask the server to alert the pharmacy once the images are stored.
+    // The server checks order number + phone before sending anything.
+    await requestOrderAlert(orderNumber: orderNumber, phone: phone);
     return results;
   }
 
@@ -213,67 +216,58 @@ class OrderService {
     );
   }
 
-  /// Notify owner & admins on Telegram that order has been delivered
-  static Future<bool> notifyOrderDelivered({
-    required String orderId,
+  /// Ask the backend to alert the pharmacy about an existing order.
+  /// The server verifies order number + phone, so the app never chooses
+  /// what the staff chat receives.
+  static Future<bool> requestOrderAlert({
     required String orderNumber,
-    String? customerName,
-    String? customerPhone,
-    String? deliveryAddress,
-    List<String>? deliveredItemNames,
-  }) async {
-    try {
-      final payload = {
-        'order_id': orderId,
-        'order_number': orderNumber,
-        'customer_name': customerName,
-        'customer_phone': customerPhone,
-        'delivery_address': deliveryAddress,
-        'event_type': 'delivered',
-        if (deliveredItemNames != null)
-          'items': deliveredItemNames
-              .map((name) => {'medicine_name': name, 'quantity': 1})
-              .toList(),
-      };
-
-      final response = await http.post(
-        Uri.parse(SupabaseConfig.notifyAdminsFunctionUrl),
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'apikey': SupabaseConfig.anonKey,
-          'Authorization': 'Bearer ${SupabaseConfig.anonKey}',
-        },
-        body: jsonEncode(payload),
-      );
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        debugPrint('Order delivery notification sent to Telegram successfully');
-        return true;
-      } else {
-        debugPrint('notifyOrderDelivered response error: ${response.body}');
-        return false;
-      }
-    } catch (e) {
-      debugPrint('Error sending delivery notification to Telegram: $e');
-      return false;
-    }
+    required String phone,
+  }) {
+    return _sendOrderEvent(
+      orderNumber: orderNumber,
+      phone: phone,
+      eventType: 'new_order',
+    );
   }
 
-  /// Explicitly trigger notify-admins (used as fallback if upload was skipped or errored)
-  static Future<bool> triggerNotifyAdmins(String orderId) async {
+  /// Notify owner & admins on Telegram that the customer received the order
+  static Future<bool> notifyOrderDelivered({
+    required String orderNumber,
+    required String phone,
+  }) {
+    return _sendOrderEvent(
+      orderNumber: orderNumber,
+      phone: phone,
+      eventType: 'delivered',
+    );
+  }
+
+  static Future<bool> _sendOrderEvent({
+    required String orderNumber,
+    required String phone,
+    required String eventType,
+  }) async {
     try {
       final response = await http.post(
-        Uri.parse(SupabaseConfig.notifyAdminsFunctionUrl),
+        Uri.parse(SupabaseConfig.orderEventFunctionUrl),
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'apikey': SupabaseConfig.anonKey,
           'Authorization': 'Bearer ${SupabaseConfig.anonKey}',
         },
-        body: jsonEncode({'order_id': orderId}),
+        body: jsonEncode({
+          'order_number': orderNumber,
+          'phone': phone,
+          'event_type': eventType,
+        }),
       );
-      return response.statusCode >= 200 && response.statusCode < 300;
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return true;
+      }
+      debugPrint('Order event rejected with status ${response.statusCode}');
+      return false;
     } catch (e) {
-      debugPrint('Error triggering notifyAdmins: $e');
+      debugPrint('Order event failed: $e');
       return false;
     }
   }

@@ -14,6 +14,14 @@ import '../onboarding/onboarding_screen.dart';
 class ProfileSettingsScreen extends StatelessWidget {
   const ProfileSettingsScreen({super.key});
 
+  // PIN for the local pharmacist-dashboard preview, set at build time:
+  //   flutter run --dart-define=ADMIN_PREVIEW_PIN=your-pin
+  // This is NOT a security control. The value ships inside the app, so anyone
+  // holding a build can read it. The dashboard behind it renders demo data
+  // only; real orders reach the pharmacy through Telegram.
+  static const String _adminPreviewPin =
+      String.fromEnvironment('ADMIN_PREVIEW_PIN');
+
   void _showAdminPinDialog(BuildContext context, AppState appState) {
     final pinController = TextEditingController();
     final isArabic = appState.isArabic;
@@ -29,7 +37,9 @@ class ProfileSettingsScreen extends StatelessWidget {
                 color: AppColors.primary, size: 24),
             const SizedBox(width: 8),
             Text(
-              isArabic ? 'بوابة إدارة الصيدلي' : 'Pharmacist Portal',
+              isArabic
+                  ? 'معاينة لوحة الصيدلي (بيانات تجريبية)'
+                  : 'Pharmacist dashboard preview (demo data)',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ],
@@ -40,8 +50,8 @@ class ProfileSettingsScreen extends StatelessWidget {
           children: [
             Text(
               isArabic
-                  ? 'يرجى إدخال رمز الأمان المصرح به للدخول إلى لوحة تحكم صيدلية د. مها (الرمز الافتراضي: 2026):'
-                  : 'Please enter authorized PIN to access Dr. Maha Pharmacy Admin Dashboard (Default PIN: 2026):',
+                  ? 'دي معاينة محلية للوحة الصيدلي، مش بوابة آمنة: اللي جواها بيانات تجريبية، والطلبات الحقيقية بتوصل على تليجرام. الرمز بيتحدد وقت البناء (ADMIN_PREVIEW_PIN).'
+                  : 'Local preview of the pharmacist dashboard, not a security gate: it shows demo data and real orders arrive in Telegram. The PIN is set at build time (ADMIN_PREVIEW_PIN).',
               style: const TextStyle(
                   fontSize: 12, color: AppColors.onSurfaceVariant),
             ),
@@ -71,8 +81,21 @@ class ProfileSettingsScreen extends StatelessWidget {
               foregroundColor: Colors.white,
             ),
             onPressed: () {
-              if (pinController.text.trim() == '2026' ||
-                  pinController.text.trim() == '1234') {
+              if (_adminPreviewPin.isEmpty) {
+                Navigator.pop(dialogCtx);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    backgroundColor: AppColors.error,
+                    content: Text(
+                      isArabic
+                          ? 'المعاينة مش مفعّلة في البناء ده. ابنِ التطبيق بـ --dart-define=ADMIN_PREVIEW_PIN=الرمز.'
+                          : 'Preview is not enabled in this build. Build with --dart-define=ADMIN_PREVIEW_PIN=your-pin.',
+                    ),
+                  ),
+                );
+                return;
+              }
+              if (pinController.text.trim() == _adminPreviewPin) {
                 Navigator.pop(dialogCtx);
                 Navigator.of(context).push(
                   MaterialPageRoute(
@@ -84,8 +107,8 @@ class ProfileSettingsScreen extends StatelessWidget {
                     backgroundColor: AppColors.error,
                     content: Text(
                       isArabic
-                          ? 'رمز الأمان غير صحيح! حاول مجدداً.'
-                          : 'Invalid PIN Code!',
+                          ? 'الرمز غير صحيح! حاول مجدداً.'
+                          : 'Invalid PIN!',
                     ),
                   ),
                 );
@@ -707,8 +730,8 @@ class ProfileSettingsScreen extends StatelessWidget {
                             ),
                             Text(
                               isArabic
-                                  ? 'إدارة المخزون، مراجعة الروشتات، واعتماد الطلبات'
-                                  : 'Inventory, prescription review & pricing',
+                                  ? 'معاينة محلية ببيانات تجريبية (وضع التطوير فقط)'
+                                  : 'Local preview with demo data (development builds only)',
                               style: const TextStyle(
                                   fontSize: 11,
                                   color: AppColors.onSurfaceVariant),

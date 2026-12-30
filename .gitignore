@@ -45,6 +45,8 @@ app.*.map.json
 /android/app/release
 
 # Security & Environment Variables
+android/key.properties
+key.properties
 .env
 .env.*
 *.key

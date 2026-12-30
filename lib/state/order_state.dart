@@ -93,6 +93,28 @@ class OrderState extends ChangeNotifier {
     );
   }
 
+  /// Replace the locally invented id and order number with the ones the server
+  /// assigned, so the tracking screen and later events refer to the order the
+  /// pharmacy actually holds.
+  void attachServerOrder({
+    required String localOrderId,
+    required String serverOrderId,
+    required String serverOrderNumber,
+  }) {
+    PharmacyOrder patched(PharmacyOrder order) =>
+        order.copyWith(id: serverOrderId, orderNumber: serverOrderNumber);
+
+    if (_activeOrder != null && _activeOrder!.id == localOrderId) {
+      _activeOrder = patched(_activeOrder!);
+    }
+    for (var i = 0; i < _orderHistory.length; i++) {
+      if (_orderHistory[i].id == localOrderId) {
+        _orderHistory[i] = patched(_orderHistory[i]);
+      }
+    }
+    notifyListeners();
+  }
+
   void placeNewOrder(PharmacyOrder order) {
     if (_activeOrder != null) {
       _orderHistory.insert(0, _activeOrder!);

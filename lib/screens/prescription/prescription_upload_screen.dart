@@ -389,6 +389,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
 
     // 3. Dispatch Background Submission (Edge Function + Image Upload + Telegram)
     _dispatchBackgroundRxSubmission(
+      orderState: orderState,
       name: name,
       phone: phone,
       fulfillmentType: _fulfillmentType,
@@ -441,6 +442,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
   }
 
   void _dispatchBackgroundRxSubmission({
+    required OrderState orderState,
     required String name,
     required String phone,
     required String fulfillmentType,
@@ -463,6 +465,14 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
             'rx_${localOrder.createdAt.millisecondsSinceEpoch}_$phone',
         hasPrescription: hasImage,
       );
+
+      if (orderResult.success && orderResult.orderId != null) {
+        orderState.attachServerOrder(
+          localOrderId: localOrder.id,
+          serverOrderId: orderResult.orderId!,
+          serverOrderNumber: orderResult.orderNumber ?? localOrder.orderNumber,
+        );
+      }
 
       if (orderResult.success && orderResult.orderId != null && hasImage && imagesToUpload.isNotEmpty) {
         try {

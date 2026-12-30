@@ -212,6 +212,7 @@ class _CartScreenState extends State<CartScreen> {
 
     // 2. Dispatch Background Network Call to Supabase & Telegram
     _dispatchBackgroundCartOrder(
+      orderState: orderState,
       name: name,
       phone: phone,
       fulfillmentType: _fulfillmentType,
@@ -261,6 +262,7 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   void _dispatchBackgroundCartOrder({
+    required OrderState orderState,
     required String name,
     required String phone,
     required String fulfillmentType,
@@ -270,7 +272,7 @@ class _CartScreenState extends State<CartScreen> {
     required PharmacyOrder localOrder,
   }) async {
     try {
-      await OrderService.submitOrder(
+      final result = await OrderService.submitOrder(
         customerName: name,
         customerPhone: phone,
         orderType: fulfillmentType,
@@ -280,6 +282,14 @@ class _CartScreenState extends State<CartScreen> {
         idempotencyKey:
             'cart_${localOrder.createdAt.millisecondsSinceEpoch}_$phone',
       );
+
+      if (result.success && result.orderId != null) {
+        orderState.attachServerOrder(
+          localOrderId: localOrder.id,
+          serverOrderId: result.orderId!,
+          serverOrderNumber: result.orderNumber ?? localOrder.orderNumber,
+        );
+      }
       // Order creation on backend automatically triggers notify-admins.
       // No duplicate client trigger needed.
     } catch (e) {

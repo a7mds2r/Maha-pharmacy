@@ -344,6 +344,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
 
     // 3. Dispatch Background Async Network Work (Order + Prescription + Telegram)
     _dispatchBackgroundSubmission(
+      orderState: orderState,
       name: name,
       phone: phone,
       fulfillmentType: _fulfillmentType,
@@ -398,6 +399,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
   }
 
   void _dispatchBackgroundSubmission({
+    required OrderState orderState,
     required String name,
     required String phone,
     required String fulfillmentType,
@@ -420,6 +422,14 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
             'quick_${localOrder.createdAt.millisecondsSinceEpoch}_$phone',
         hasPrescription: hasImages,
       );
+
+      if (result.success && result.orderId != null) {
+        orderState.attachServerOrder(
+          localOrderId: localOrder.id,
+          serverOrderId: result.orderId!,
+          serverOrderNumber: result.orderNumber ?? localOrder.orderNumber,
+        );
+      }
 
       if (result.success && result.orderId != null && hasImages && imagesToUpload.isNotEmpty) {
         try {

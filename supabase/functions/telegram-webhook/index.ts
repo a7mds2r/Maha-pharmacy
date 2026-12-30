@@ -16,7 +16,17 @@ Deno.serve(async (req: Request) => {
   const secretHeader = req.headers.get("x-telegram-bot-api-secret-token");
   const configuredSecret = Deno.env.get("TELEGRAM_WEBHOOK_SECRET");
 
-  if (configuredSecret && secretHeader !== configuredSecret) {
+  if (!configuredSecret) {
+    console.error(
+      "TELEGRAM_WEBHOOK_SECRET is not set: refusing every update. Set the secret and re-register the webhook with the same secret_token.",
+    );
+    return new Response(JSON.stringify({ error: "Webhook secret is not configured" }), {
+      status: 503,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  if (secretHeader !== configuredSecret) {
     console.warn("Unauthorized webhook call rejected: Secret token mismatch");
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
@@ -253,7 +263,7 @@ Deno.serve(async (req: Request) => {
       if (!isTokenValid) {
         await sendTelegramMessage(
           chatId,
-          "❌ <b>رمز المصادقة غير صحيح!</b>\nيرجى التأكد من إدخال رمز الأمان المعتمد (مثال: <code>/bootstrap maha2026</code>)."
+          "❌ <b>رمز المصادقة غير صحيح!</b>\nيرجى التأكد من إدخال رمز الأمان المعتمد (مثال: <code>/bootstrap &lt;الرمز&gt;</code>)."
         );
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
@@ -356,7 +366,7 @@ Deno.serve(async (req: Request) => {
       const parts = text.split(" ");
       const maybeToken = parts[1];
 
-      // If secret token is passed via start: /start maha2026
+      // If the owner token is passed via start: /start <token>
       if (maybeToken && validOwnerTokens.includes(maybeToken)) {
         await supabase.from("telegram_admins").upsert(
           {

@@ -3,6 +3,20 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const TELEGRAM_API_URL = "https://api.telegram.org/bot";
 
+// Sent when someone sends the bot something that is not a command: a photo,
+// voice note, sticker, document, location or contact. The bot only runs
+// commands, so say that and list them instead of staying silent.
+const NON_TEXT_REPLY =
+  `📎 <b>البوت بيستقبل أوامر مكتوبة بس.</b>\n` +
+  `────────────────────\n` +
+  `• <code>/test</code> — فحص اتصال البوت والإشعارات\n` +
+  `• <code>/help</code> — دليل الأوامر\n` +
+  `• <code>/start</code> — تسجيل الحساب أو عرض حالته\n` +
+  `• <code>/admins</code> — قائمة المسؤولين المعتمدين\n` +
+  `• <code>/approve</code> و <code>/deactivate</code> — إدارة المسؤولين (للمالك)\n` +
+  `────────────────────\n` +
+  `📷 <i>صور الروشتات بترفع من التطبيق نفسه، مش من هنا.</i>`;
+
 Deno.serve(async (req: Request) => {
   // Only accept POST requests from Telegram
   if (req.method !== "POST") {
@@ -225,7 +239,41 @@ Deno.serve(async (req: Request) => {
     // B. HANDLE TEXT MESSAGES & COMMANDS
     // =========================================================================
     const message = update.message;
-    if (!message || !message.text) {
+    if (!message) {
+      return new Response(JSON.stringify({ ok: true, note: "Non-message update" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // A message with no text: a photo, voice note, sticker, document, location
+    // or contact. Answer it instead of staying silent. This must never throw:
+    // a failed reply is logged and the webhook still returns 200 so Telegram
+    // does not retry the same update forever.
+    if (!message.text) {
+      const nonTextChatId = message.chat?.id;
+      if (nonTextChatId) {
+        try {
+          const res = await fetch(`${TELEGRAM_API_URL}${botToken}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: nonTextChatId,
+              text: NON_TEXT_REPLY,
+              parse_mode: "HTML",
+            }),
+          });
+          if (!res.ok) {
+            console.error(
+              "Non-text reply rejected by Telegram:",
+              res.status,
+              (await res.text()).slice(0, 300),
+            );
+          }
+        } catch (err) {
+          console.error("Failed to send non-text reply:", err);
+        }
+      }
       return new Response(JSON.stringify({ ok: true, note: "Non-text update" }), {
         status: 200,
         headers: { "Content-Type": "application/json" },

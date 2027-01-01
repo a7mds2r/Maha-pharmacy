@@ -191,8 +191,8 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
             Expanded(
               child: Text(
                 isArabic
-                    ? 'تم تحديد ومشاركة موقعك الجغرافي بنجاح (دقة GPS: ±3 أمتار)'
-                    : 'Location shared successfully (GPS accuracy: ±3m)',
+                    ? 'تم قراءة موقعك من الجهاز ومشاركته مع الصيدلية'
+                    : 'Your location was read from the device and shared',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 13,
@@ -976,7 +976,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            context.tr('location_accuracy'),
+                            (isArabic ? 'تم قراءة موقعك من الجهاز' : 'Your location was read from the device'),
                             style: const TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,

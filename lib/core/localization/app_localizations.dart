@@ -68,7 +68,6 @@ class AppLocalizations {
       'share_location_btn': 'مشاركة موقعي الحالي في بساط (GPS)',
       'locating_gps': 'جارٍ تحديد موقعك عبر الأقمار الصناعية...',
       'location_pinned': 'تم تحديد موقعك بدقة داخل قرية بساط كريم الدين',
-      'location_accuracy': 'دقة GPS: ±3 أمتار • موجه لفريق صيدلية د. مها ببساط',
       'required_name_phone': 'يرجى إدخال الاسم ورقم الهاتف لمتابعة الطلب',
       'required_address': 'يرجى كتابة عنوان التوصيل داخل قرية بساط كريم الدين أو مشاركة موقعك GPS',
 
@@ -259,7 +258,6 @@ class AppLocalizations {
       'share_location_btn': 'Share Location in Besat (GPS)',
       'locating_gps': 'Acquiring high-accuracy GPS coordinates in Besat...',
       'location_pinned': 'Location Pinned (Besat Karim El-Din, Dakahlia)',
-      'location_accuracy': 'GPS Accuracy: ±3m • Ready for Dr. Maha Pharmacy Delivery',
       'required_name_phone': 'Please enter patient name and phone number',
       'required_address':
           'Please enter delivery address in Besat Karim El-Din or share your GPS location',

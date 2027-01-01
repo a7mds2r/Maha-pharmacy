@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/localization/app_localizations.dart';
@@ -553,36 +552,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ),
                       ),
                     ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Material(
-              color: AppColors.surfaceContainerLow,
-              shape: const CircleBorder(),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () async {
-                  final name =
-                      isArabic ? widget.medicine.nameAr : widget.medicine.nameEn;
-                  final price =
-                      '${widget.medicine.price.money} ${context.tr('currency')}';
-                  await SharePlus.instance.share(
-                    ShareParams(
-                      text: isArabic
-                          ? '$name — $price\nمن صيدلية د. مها، بساط كريم الدين'
-                          : '$name — $price\nFrom Dr. Maha Pharmacy, Besat Karim El-Din',
-                    ),
-                  );
-                },
-                child: const SizedBox(
-                  width: 38,
-                  height: 38,
-                  child: Icon(
-                    Icons.share_rounded,
-                    color: AppColors.primary,
-                    size: 20,
                   ),
                 ),
               ),

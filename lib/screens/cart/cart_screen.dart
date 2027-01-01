@@ -1248,7 +1248,9 @@ class _CartScreenState extends State<CartScreen> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            context.tr('location_accuracy'),
+                            isArabic
+                                ? 'تم قراءة موقعك من الجهاز'
+                                : 'Your location was read from the device',
                             style: const TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,

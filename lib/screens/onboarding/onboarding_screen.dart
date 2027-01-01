@@ -304,7 +304,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Next / Start Button
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: AppColors.brandMagenta,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 26,

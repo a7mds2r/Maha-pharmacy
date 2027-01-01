@@ -426,7 +426,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         Expanded(
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
+                              backgroundColor: AppColors.brandMagenta,
                               foregroundColor: Colors.white,
                               minimumSize: const Size.fromHeight(42),
                               shape: RoundedRectangleBorder(
@@ -746,7 +746,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   if (!isDelivered) ...[
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
+                        backgroundColor: AppColors.brandMagenta,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
@@ -1121,7 +1121,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     // Submit Review Button
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
+                        backgroundColor: AppColors.brandMagenta,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(40),
                         shape: RoundedRectangleBorder(
@@ -1513,7 +1513,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
+                  backgroundColor: AppColors.brandMagenta,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   elevation: 2,

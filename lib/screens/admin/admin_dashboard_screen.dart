@@ -656,7 +656,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               // Advance to Next Stage Button
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
+                  backgroundColor: AppColors.brandMagenta,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
@@ -800,7 +800,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               child: Text(isArabic ? 'إلغاء' : 'Cancel')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
+                backgroundColor: AppColors.brandMagenta,
                 foregroundColor: Colors.white),
             onPressed: () {
               if (_notesController.text.trim().isNotEmpty) {

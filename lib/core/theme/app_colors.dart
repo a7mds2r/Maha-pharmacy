@@ -49,6 +49,10 @@ class AppColors {
   // Typography & Content
   static const Color onSurface = Color(0xFF17191B);
 
+  // The exact magenta of the logo artwork, sampled from the source file.
+  static const Color brandMagenta = Color(0xFFDC07AF);
+  static const Color onBrandMagenta = Color(0xFFFFFFFF);
+
   // Alias used by shared widgets: the brand colour, and the 1px card edge.
   static const Color accent = primary;
   static const Color hairline = Color(0xFFE2E5E8);
@@ -101,7 +105,7 @@ class AppColors {
   );
 
   static const LinearGradient heroMeshGradient = LinearGradient(
-    colors: [Color(0xFF004230), Color(0xFF0D4B39), Color(0xFF165E47)],
+    colors: [Color(0xFF17181A), Color(0xFF202124), Color(0xFF2A2B2F)],
     begin: Alignment.topRight,
     end: Alignment.bottomLeft,
   );

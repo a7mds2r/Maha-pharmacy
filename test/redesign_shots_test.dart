@@ -239,6 +239,7 @@ void main() {
     Widget home, {
     int? tab,
     bool withCart = false,
+    bool bigCart = false,
     bool withOrder = false,
     bool fillPhone = false,
     double scrollBy = 0,
@@ -254,8 +255,14 @@ void main() {
     final orderState = OrderState();
 
     if (withCart) {
-      cartState.addToCart(Medicine.sampleCatalog[0], quantity: 2);
-      cartState.addToCart(Medicine.sampleCatalog[2]);
+      if (bigCart) {
+        for (final med in Medicine.sampleCatalog.take(6)) {
+          cartState.addToCart(med, quantity: 6);
+        }
+      } else {
+        cartState.addToCart(Medicine.sampleCatalog[0], quantity: 2);
+        cartState.addToCart(Medicine.sampleCatalog[2]);
+      }
     }
     if (withOrder) {
       orderState.placeNewOrder(_demoOrder());
@@ -344,6 +351,11 @@ void main() {
   testWidgets('cart', (t) async {
     await shoot(t, '04-cart', const MainShellScreen(),
         tab: 2, withCart: true);
+  });
+
+  testWidgets('cart free delivery', (t) async {
+    await shoot(t, '04c-cart-free', const MainShellScreen(),
+        tab: 2, withCart: true, bigCart: true, fillPhone: true, scrollBy: 1500);
   });
 
   testWidgets('cart filled', (t) async {

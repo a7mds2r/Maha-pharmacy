@@ -230,7 +230,7 @@ class MedicineCard extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
+                        backgroundColor: AppColors.brandMagenta,
                         foregroundColor: Colors.white,
                         padding: EdgeInsets.zero,
                         elevation: 0,

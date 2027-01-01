@@ -1309,7 +1309,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
+                backgroundColor: AppColors.brandMagenta,
                 foregroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(48),
                 elevation: 2,

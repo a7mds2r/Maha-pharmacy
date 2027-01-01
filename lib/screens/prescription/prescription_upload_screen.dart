@@ -1451,7 +1451,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
               // Submit Button
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
+                  backgroundColor: AppColors.brandMagenta,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(52),
                   shape: RoundedRectangleBorder(

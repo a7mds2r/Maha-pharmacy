@@ -351,7 +351,7 @@ class _CartScreenState extends State<CartScreen> {
                   const SizedBox(height: 24),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: AppColors.brandMagenta,
                       foregroundColor: Colors.white,
                       minimumSize: const Size(180, 48),
                       shape: RoundedRectangleBorder(
@@ -1400,7 +1400,7 @@ class _CartScreenState extends State<CartScreen> {
           top: false,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: AppColors.brandMagenta,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(50),
               shape: RoundedRectangleBorder(

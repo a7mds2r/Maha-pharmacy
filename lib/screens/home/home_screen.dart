@@ -891,8 +891,8 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.tertiaryFixed,
-                    foregroundColor: AppColors.onTertiaryFixed,
+                    backgroundColor: Colors.white.withValues(alpha: 0.92),
+                    foregroundColor: const Color(0xFF17181A),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     elevation: 0,
@@ -912,6 +912,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const Icon(
                         Icons.medication_rounded,
                         size: 17,
+                        color: Color(0xFF17181A),
                       ),
                       const SizedBox(width: 4),
                       Flexible(
@@ -940,8 +941,8 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.18),
-                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.white.withValues(alpha: 0.92),
+                    foregroundColor: const Color(0xFF17181A),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     elevation: 0,
@@ -956,7 +957,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       const Icon(
                         Icons.medical_services_outlined,
-                        color: Colors.white,
+                        color: Color(0xFF17181A),
                         size: 17,
                       ),
                       const SizedBox(width: 4),
@@ -966,7 +967,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFF17181A),
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),

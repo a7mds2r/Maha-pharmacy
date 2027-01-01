@@ -214,7 +214,7 @@ Deno.serve(async (req: Request) => {
     if (phoneInfo.clean) {
       inlineKeyboard.push([
         {
-          text: `💬 محادثة واتساب: ${safeIntlPhone}`,
+          text: "💬 واتساب المريض",
           url: whatsappUrl,
         },
       ]);
@@ -224,7 +224,7 @@ Deno.serve(async (req: Request) => {
     if (phoneInfo.clean) {
       inlineKeyboard.push([
         {
-          text: `📞 اتصال هاتفي بالمريض: ${safeIntlPhone}`,
+          text: "📞 اتصال بالمريض",
           url: callUrl,
         },
       ]);
@@ -234,7 +234,7 @@ Deno.serve(async (req: Request) => {
     if (mapsUrl && order.order_type === "delivery" && !isDeliveredEvent) {
       inlineKeyboard.push([
         {
-          text: "📍 فتح العنوان على خرائط Google Maps",
+          text: "📍 عنوان التوصيل",
           url: mapsUrl,
         },
       ]);

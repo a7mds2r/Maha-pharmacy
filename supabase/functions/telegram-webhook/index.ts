@@ -3,6 +3,19 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const TELEGRAM_API_URL = "https://api.telegram.org/bot";
 
+// Names come from Telegram profiles, so they can contain &, < or >. Injected
+// raw into an HTML message, one of those makes Telegram reject the whole
+// message with "can't parse entities" and the person gets nothing at all.
+function escapeHtml(value: string | null | undefined): string {
+  if (!value) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // Sent when someone sends the bot something that is not a command: a photo,
 // voice note, sticker, document, location or contact. The bot only runs
 // commands, so say that and list them instead of staying silent.
@@ -83,11 +96,18 @@ Deno.serve(async (req: Request) => {
       if (replyMarkup) {
         payload.reply_markup = replyMarkup;
       }
-      await fetch(`${TELEGRAM_API_URL}${botToken}/sendMessage`, {
+      const res = await fetch(`${TELEGRAM_API_URL}${botToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) {
+        console.error(
+          "sendMessage rejected by Telegram:",
+          res.status,
+          (await res.text()).slice(0, 300),
+        );
+      }
     } catch (err) {
       console.error("Failed to send message to Telegram:", err);
     }
@@ -213,6 +233,24 @@ Deno.serve(async (req: Request) => {
       if (data.startsWith("reject:")) {
         const targetUserId = parseInt(data.replace("reject:", ""), 10);
 
+        // The reject button is only ever offered for a pending applicant, but
+        // the callback data comes from the client, so refuse to switch off an
+        // active owner through it.
+        const { data: rejectTarget } = await supabase
+          .from("telegram_admins")
+          .select("role, is_active")
+          .eq("telegram_user_id", targetUserId)
+          .maybeSingle();
+
+        if (rejectTarget?.role === "owner" && rejectTarget.is_active) {
+          await answerCallbackQuery(
+            cb.id,
+            "❌ حساب مالك مفعّل، مش بيترفض من هنا.",
+            true
+          );
+          return new Response(JSON.stringify({ ok: true }), { status: 200 });
+        }
+
         const { data: updatedAdmin } = await supabase
           .from("telegram_admins")
           .update({ is_active: false })
@@ -232,6 +270,9 @@ Deno.serve(async (req: Request) => {
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
 
+      // A button this webhook does not handle: still answer it, otherwise the
+      // tap spins on the person's phone until it times out.
+      await answerCallbackQuery(cb.id, "الزرار ده مش متاح دلوقتي.");
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
 
@@ -289,6 +330,7 @@ Deno.serve(async (req: Request) => {
     ]
       .filter(Boolean)
       .join(" ") || `User ${userId}`;
+    const displayNameHtml = escapeHtml(displayName);
 
     const text = message.text.trim();
 
@@ -338,7 +380,7 @@ Deno.serve(async (req: Request) => {
           `👑 <b>مرحباً بك يا دكتور! تم اعتماد هذا الجهاز كـ مسؤول رئيسي (Owner/Admin)</b>\n` +
           `📍 <i>صيدلية د. مها أحمد سليمان — قرية بساط كريم الدين</i>\n` +
           `────────────────────\n` +
-          `• الاسم: <b>${displayName}</b>\n` +
+          `• الاسم: <b>${displayNameHtml}</b>\n` +
           `• رقم المعرف: <code>${userId}</code>\n` +
           `• الحالة: <b>مفعّل ونشط لاستقبال كل الطلبات (Active 🟢)</b>\n` +
           `────────────────────\n` +
@@ -370,7 +412,7 @@ Deno.serve(async (req: Request) => {
           `────────────────────\n` +
           `🟢 <b>فحص الاتصال والإشعارات — ناجح 100%!</b>\n` +
           `────────────────────\n` +
-          `• الاسم: <b>${displayName}</b>\n` +
+          `• الاسم: <b>${displayNameHtml}</b>\n` +
           `• المعرف: <code>${userId}</code>\n` +
           `• الصفة: <b>${admin.role === "owner" ? "👑 مالك رئيسي (Owner)" : "👤 مسؤول معتمد (Admin)"}</b>\n` +
           `• حالة الإشعارات: <b>نشطة ومتصلة بالكامل (Active 🟢)</b>\n` +
@@ -401,6 +443,7 @@ Deno.serve(async (req: Request) => {
         `• <code>/approve [معرف]</code> — تفعيل صيدلي أو موظف جديد يدوياً\n` +
         `• <code>/deactivate [معرف]</code> — إيقاف استلام الإشعارات لحساب معين\n` +
         `• <code>/start</code> — بدء التسجيل أو عرض الحالة الحالية للحساب\n` +
+        `• <code>/makeowner</code> — ترقية حساب لمالك رئيسي (للمالك فقط)\n` +
         `────────────────────\n` +
         `📍 <i>خدمة قرية بساط كريم الدين — رعاية صيدلانية متكاملة</i>`
       );
@@ -430,7 +473,7 @@ Deno.serve(async (req: Request) => {
         await sendTelegramMessage(
           chatId,
           `👑 <b>مرحباً بك يا دكتور! تم تفعيل هذا الهاتف كـ مسؤول رئيسي (Owner/Admin)!</b>\n\n` +
-          `• الاسم: <b>${displayName}</b>\n` +
+          `• الاسم: <b>${displayNameHtml}</b>\n` +
           `• المعرف: <code>${userId}</code>\n\n` +
           `✅ <b>حسابك نشط الآن لاستلام كافة إشعارات الطلبات والروشتات وروابط الموقع فوراً ♾️.</b>`
         );
@@ -475,7 +518,7 @@ Deno.serve(async (req: Request) => {
           chatId,
           `👋 <b>مرحباً بك في نظام صيدلية د. مها أحمد سليمان!</b>\n\n` +
           `تم تسجيل طلب انضمامك بنجاح:\n` +
-          `• الاسم: <b>${displayName}</b>\n` +
+          `• الاسم: <b>${displayNameHtml}</b>\n` +
           `• رقم المعرف: <code>${userId}</code>\n\n` +
           `تم إرسال إشعار فوري لمالك الصيدلية لاعتماد حسابك وتفعيله ⏳.`
         );
@@ -488,12 +531,13 @@ Deno.serve(async (req: Request) => {
           .eq("is_active", true);
 
         if (owners && owners.length > 0) {
+          // One action per row, short labels, approval above rejection: on a
+          // phone two long labels side by side wrap and the two choices end up
+          // looking equally weighted.
           const approveMarkup = {
             inline_keyboard: [
-              [
-                { text: "✅ تفعيل واعتماد الحساب", callback_data: `approve:${userId}` },
-                { text: "❌ رفض", callback_data: `reject:${userId}` },
-              ],
+              [{ text: "✅ اعتماد الحساب", callback_data: `approve:${userId}` }],
+              [{ text: "❌ رفض الطلب", callback_data: `reject:${userId}` }],
             ],
           };
 
@@ -501,9 +545,9 @@ Deno.serve(async (req: Request) => {
             await sendTelegramMessage(
               owner.telegram_chat_id,
               `🔔 <b>طلب انضمام مسؤول جديد لصيدلية د. مها!</b>\n\n` +
-              `• الاسم: <b>${displayName}</b>\n` +
+              `• الاسم: <b>${displayNameHtml}</b>\n` +
               `• المعرف (ID): <code>${userId}</code>\n` +
-              `• اسم المستخدم: ${message.from?.username ? '@' + message.from.username : 'لا يوجد'}\n\n` +
+              `• اسم المستخدم: ${message.from?.username ? escapeHtml('@' + message.from.username) : 'لا يوجد'}\n\n` +
               `هل ترغب في اعتماده لاستلام إشعارات الطلبات والروشتات؟`,
               approveMarkup
             );
@@ -529,8 +573,8 @@ Deno.serve(async (req: Request) => {
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
 
-      const parts = text.split(" ");
-      const targetId = parseInt(parts[1], 10);
+      const idMatch = text.match(/\d{5,}/);
+      const targetId = idMatch ? parseInt(idMatch[0], 10) : NaN;
 
       if (!targetId || isNaN(targetId)) {
         await sendTelegramMessage(
@@ -555,7 +599,7 @@ Deno.serve(async (req: Request) => {
       } else {
         await sendTelegramMessage(
           chatId,
-          `✅ <b>تم تفعيل حساب المسؤول بنجاح!</b>\n• الاسم: <b>${targetAdmin.display_name}</b>\n• المعرف: <code>${targetId}</code>\n• الحالة: نشط لاستلام الإشعارات ♾️`
+          `✅ <b>تم تفعيل حساب المسؤول بنجاح!</b>\n• الاسم: <b>${escapeHtml(targetAdmin.display_name)}</b>\n• المعرف: <code>${targetId}</code>\n• الحالة: نشط لاستلام الإشعارات ♾️`
         );
 
         if (targetAdmin.telegram_chat_id) {
@@ -602,7 +646,7 @@ Deno.serve(async (req: Request) => {
         const icon = isOwner ? "👑" : adm.is_active ? "✅" : "⏳";
         const statusText = isOwner ? "مالك رئيسي (Owner)" : adm.is_active ? "مفعّل ونشط" : "قيد الانتظار";
 
-        responseText += `${idx + 1}. ${icon} <b>${adm.display_name}</b>\n`;
+        responseText += `${idx + 1}. ${icon} <b>${escapeHtml(adm.display_name)}</b>\n`;
         responseText += `   • المعرف: <code>${adm.telegram_user_id}</code>\n`;
         responseText += `   • الحالة: ${statusText}\n\n`;
       });
@@ -628,20 +672,73 @@ Deno.serve(async (req: Request) => {
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
 
-      const parts = text.split(" ");
-      const targetId = parseInt(parts[1], 10);
+      const idMatch = text.match(/\d{5,}/);
+      const targetId = idMatch ? parseInt(idMatch[0], 10) : NaN;
 
       if (!targetId || isNaN(targetId)) {
         await sendTelegramMessage(chatId, "يرجى كتابة رقم المعرف، مثال:\n<code>/deactivate 123456789</code>");
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
 
-      await supabase
+      // Turning off your own account, or the last active owner, locks the bot
+      // for good: nobody left could approve, deactivate or promote anyone.
+      if (targetId === userId) {
+        await sendTelegramMessage(
+          chatId,
+          "❌ مش ممكن تلغي تفعيل حسابك انت.\nلو عايز تسيب الإدارة، فعّل مالك تاني الأول بـ <code>/makeowner</code>."
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      const { data: target } = await supabase
+        .from("telegram_admins")
+        .select("role, is_active, display_name")
+        .eq("telegram_user_id", targetId)
+        .maybeSingle();
+
+      if (!target) {
+        await sendTelegramMessage(
+          chatId,
+          `❌ مفيش مسؤول بالمعرف: <code>${targetId}</code>.\nاكتب <code>/admins</code> تشوف المعرفات الصح.`
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      if (target.role === "owner" && target.is_active) {
+        const { count } = await supabase
+          .from("telegram_admins")
+          .select("id", { count: "exact", head: true })
+          .eq("role", "owner")
+          .eq("is_active", true);
+
+        if ((count ?? 0) <= 1) {
+          await sendTelegramMessage(
+            chatId,
+            "❌ ده آخر مالك مفعّل. لو وقفته، مفيش حد هيقدر يعتمد أو يوقف حد تاني.\nفعّل مالك تاني الأول بـ <code>/makeowner</code>."
+          );
+          return new Response(JSON.stringify({ ok: true }), { status: 200 });
+        }
+      }
+
+      const { data: updated } = await supabase
         .from("telegram_admins")
         .update({ is_active: false })
-        .eq("telegram_user_id", targetId);
+        .eq("telegram_user_id", targetId)
+        .select("display_name")
+        .maybeSingle();
 
-      await sendTelegramMessage(chatId, `⚠️ تم إلغاء تفعيل المعرف: <code>${targetId}</code> ولن تصله الإشعارات.`);
+      if (!updated) {
+        await sendTelegramMessage(
+          chatId,
+          `❌ مش قادر أوقف المعرف: <code>${targetId}</code>. جرّب تاني.`
+        );
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+
+      await sendTelegramMessage(
+        chatId,
+        `⚠️ تم إلغاء تفعيل <b>${escapeHtml(updated.display_name)}</b> (<code>${targetId}</code>) ومش هتوصله إشعارات.`
+      );
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
 
@@ -660,8 +757,8 @@ Deno.serve(async (req: Request) => {
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
 
-      const parts = text.split(" ");
-      const targetId = parseInt(parts[1], 10);
+      const idMatch = text.match(/\d{5,}/);
+      const targetId = idMatch ? parseInt(idMatch[0], 10) : NaN;
 
       if (!targetId || isNaN(targetId)) {
         await sendTelegramMessage(chatId, "يرجى كتابة رقم المعرف، مثال:\n<code>/makeowner 123456789</code>");
@@ -680,7 +777,7 @@ Deno.serve(async (req: Request) => {
       } else {
         await sendTelegramMessage(
           chatId,
-          `👑 <b>تمت ترقية الحساب إلى مالك رئيسي (Owner)!</b>\n• الاسم: <b>${targetAdmin.display_name}</b>\n• المعرف: <code>${targetId}</code>`
+          `👑 <b>تمت ترقية الحساب إلى مالك رئيسي (Owner)!</b>\n• الاسم: <b>${escapeHtml(targetAdmin.display_name)}</b>\n• المعرف: <code>${targetId}</code>`
         );
         if (targetAdmin.telegram_chat_id) {
           await sendTelegramMessage(
@@ -692,11 +789,21 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
 
-    // Default response for unhandled messages
+    // Default response for unhandled messages. Someone already on the team who
+    // mistyped a command gets pointed at /help instead of being asked to
+    // register all over again.
+    const { data: fallbackAdmin } = await supabase
+      .from("telegram_admins")
+      .select("is_active")
+      .eq("telegram_user_id", userId)
+      .maybeSingle();
+
     await sendTelegramMessage(
       chatId,
-      `ℹ️ هذا البوت مخصص لإشعارات صيدلية د. مها أحمد سليمان.\n` +
-      `إذا كنت أحد أطباء الصيدلية أو فريق التوصيل، يرجى كتابة /start لتسجيل حسابك.`
+      fallbackAdmin?.is_active
+        ? `ℹ️ الأمر غير معروف.\nاكتب /help لعرض كل الأوامر المتاحة.`
+        : `ℹ️ هذا البوت مخصص لإشعارات صيدلية د. مها أحمد سليمان.\n` +
+          `إذا كنت من فريق الصيدلية أو التوصيل، اكتب /start لتسجيل حسابك.`
     );
 
     return new Response(JSON.stringify({ ok: true }), { status: 200 });

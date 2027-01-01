@@ -180,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           cat.icon,
                           size: 16,
                           color: isSelected
-                              ? AppColors.onPrimary
+                              ? AppColors.brandMagenta
                               : AppColors.primary,
                         ),
                         label: Text(
@@ -189,12 +189,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isSelected
-                                ? AppColors.onPrimary
+                                ? AppColors.brandMagenta
                                 : AppColors.onSurfaceVariant,
                           ),
                         ),
                         selected: isSelected,
-                        selectedColor: AppColors.primary,
+                        selectedColor: AppColors.brandMagenta.withValues(alpha: 0.12),
                         backgroundColor: AppColors.surfaceContainerLowest,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(100),
@@ -891,7 +891,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.92),
+                    backgroundColor: Colors.white,
                     foregroundColor: const Color(0xFF17181A),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
@@ -941,8 +941,9 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.92),
-                    foregroundColor: const Color(0xFF17181A),
+                    backgroundColor: Colors.transparent,
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: Colors.white, width: 1.2),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     elevation: 0,
@@ -957,7 +958,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       const Icon(
                         Icons.medical_services_outlined,
-                        color: Color(0xFF17181A),
+                        color: Colors.white,
                         size: 17,
                       ),
                       const SizedBox(width: 4),
@@ -967,7 +968,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Color(0xFF17181A),
+                            color: Colors.white,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),

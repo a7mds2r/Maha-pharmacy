@@ -212,7 +212,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                           ),
                           selected: isSelected,
-                          selectedColor: AppColors.primary,
+                          selectedColor: AppColors.brandMagenta.withValues(alpha: 0.12),
                           backgroundColor: AppColors.surfaceContainerLowest,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(100),

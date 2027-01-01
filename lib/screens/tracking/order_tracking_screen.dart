@@ -7,7 +7,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/whatsapp_helper.dart';
 import '../../state/app_state.dart';
 import '../../state/order_state.dart';
-import '../../widgets/app_top_header.dart';
 import '../../widgets/pharmacy_logo.dart';
 import '../../widgets/quick_order_sheet.dart';
 
@@ -43,11 +42,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     final order = orderState.activeOrder;
 
     if (order == null) {
+      // The shell already draws the app header for every tab, so this screen
+      // must not draw a second one.
       return Scaffold(
         backgroundColor: AppColors.background,
-        appBar: const AppTopHeader(
-          showBackButton: false,
-        ),
         body: _buildEmptyState(context, isArabic),
       );
     }
@@ -56,37 +54,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppTopHeader(
-        showBackButton: true,
-        trailing: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.secondaryContainer,
-            borderRadius: BorderRadius.circular(100),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: const BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                isArabic ? 'تتبع فوري' : 'Live Tracking',
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      // No appBar here: MainShellScreen owns the header for every tab.
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
         child: Column(

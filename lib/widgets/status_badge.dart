@@ -32,13 +32,19 @@ class StatusBadge extends StatelessWidget {
 
     switch (type) {
       case BadgeType.rxRequired:
-        bg = AppColors.tertiaryFixed;
-        fg = AppColors.onTertiaryFixedVariant;
-        defaultIcon = Icons.medical_services_rounded;
+      case BadgeType.verified:
+      case BadgeType.freeDelivery:
+        bg = AppColors.accent.withValues(alpha: 0.13);
+        fg = AppColors.accent;
+        defaultIcon = type == BadgeType.rxRequired
+            ? Icons.medical_services_rounded
+            : type == BadgeType.verified
+                ? Icons.verified_user_rounded
+                : Icons.electric_bike_rounded;
         break;
       case BadgeType.inStock:
-        bg = AppColors.secondaryContainer;
-        fg = AppColors.onSecondaryContainer;
+        bg = AppColors.accent.withValues(alpha: 0.13);
+        fg = AppColors.accent;
         defaultIcon = Icons.check_circle_rounded;
         break;
       case BadgeType.outOfStock:
@@ -47,24 +53,12 @@ class StatusBadge extends StatelessWidget {
         defaultIcon = Icons.cancel_rounded;
         break;
       case BadgeType.chronicCare:
-        bg = AppColors.secondaryFixed;
-        fg = AppColors.onSecondaryFixed;
-        defaultIcon = Icons.autorenew_rounded;
-        break;
       case BadgeType.coldChain:
-        bg = const Color(0xFFE0F2FE);
-        fg = const Color(0xFF0369A1);
-        defaultIcon = Icons.ac_unit_rounded;
-        break;
-      case BadgeType.freeDelivery:
-        bg = AppColors.tertiaryFixed;
-        fg = AppColors.onTertiaryFixed;
-        defaultIcon = Icons.electric_bike_rounded;
-        break;
-      case BadgeType.verified:
-        bg = AppColors.primaryFixed;
-        fg = AppColors.onPrimaryFixed;
-        defaultIcon = Icons.verified_user_rounded;
+        bg = AppColors.surfaceContainerHigh;
+        fg = AppColors.onSurfaceVariant;
+        defaultIcon = type == BadgeType.chronicCare
+            ? Icons.autorenew_rounded
+            : Icons.ac_unit_rounded;
         break;
     }
 
@@ -73,6 +67,7 @@ class StatusBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: fg.withValues(alpha: 0.22)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

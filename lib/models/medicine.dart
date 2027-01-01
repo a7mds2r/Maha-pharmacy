@@ -44,7 +44,7 @@ class Medicine {
     required this.isRxRequired,
     required this.isChronic,
     this.inStock = true,
-    this.tempConditionAr = 'حفظ أقل من 25° م',
+    this.tempConditionAr = 'حفظ أقل من 25 درجة مئوية',
     this.tempConditionEn = 'Store below 25°C',
     required this.imageUrl,
     required this.descriptionAr,
@@ -86,7 +86,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الرطوبة',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الرطوبة',
       tempConditionEn: 'Store below 25°C in a dry place',
       imageUrl: AppConstants.concorImgUrl,
       descriptionAr:
@@ -122,7 +122,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: AppConstants.lipitorImgUrl,
       descriptionAr:
@@ -158,7 +158,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م في مكان جاف',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية في مكان جاف',
       tempConditionEn: 'Store below 25°C in a dry place',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -194,7 +194,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -230,7 +230,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م في العبوة الأصلية',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية في العبوة الأصلية',
       tempConditionEn: 'Store below 30°C in original packaging',
       imageUrl: AppConstants.nexiumImgUrl,
       descriptionAr:
@@ -266,7 +266,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800',
       descriptionAr:
@@ -302,7 +302,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -338,7 +338,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ العبوة محكمة الغلق أقل من 25° م',
+      tempConditionAr: 'حفظ العبوة محكمة الغلق أقل من 25 درجة مئوية',
       tempConditionEn: 'Keep bottle tightly closed below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800',
       descriptionAr:
@@ -378,7 +378,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: AppConstants.panadolImgUrl,
       descriptionAr:
@@ -414,7 +414,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -450,7 +450,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -486,7 +486,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -522,7 +522,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -558,7 +558,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -594,7 +594,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م في مكان جاف ومحكم الغلق',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية في مكان جاف ومحكم الغلق',
       tempConditionEn: 'Store below 25°C in a dry place',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -630,7 +630,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -666,7 +666,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800',
       descriptionAr:
@@ -702,7 +702,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800',
       descriptionAr:
@@ -738,7 +738,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -778,7 +778,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م في مكان جاف',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية في مكان جاف',
       tempConditionEn: 'Store below 25°C in a dry place',
       imageUrl: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800',
       descriptionAr:
@@ -814,7 +814,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م محكم الغلق',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية محكم الغلق',
       tempConditionEn: 'Store below 25°C tightly sealed',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -850,7 +850,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ العبوة محكمة الغلق أقل من 25° م',
+      tempConditionAr: 'حفظ العبوة محكمة الغلق أقل من 25 درجة مئوية',
       tempConditionEn: 'Keep tube tightly closed below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800',
       descriptionAr:
@@ -886,7 +886,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -922,7 +922,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الحرارة المباشرة',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الحرارة المباشرة',
       tempConditionEn: 'Store below 25°C away from heat',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -962,7 +962,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=800',
       descriptionAr:
@@ -998,7 +998,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1034,7 +1034,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=800',
       descriptionAr:
@@ -1106,7 +1106,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1142,7 +1142,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1182,7 +1182,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800',
       descriptionAr:
@@ -1218,7 +1218,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م لمنع سيولة المرهم',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية لمنع سيولة المرهم',
       tempConditionEn: 'Store below 25°C to preserve viscosity',
       imageUrl: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800',
       descriptionAr:
@@ -1290,7 +1290,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800',
       descriptionAr:
@@ -1326,7 +1326,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800',
       descriptionAr:
@@ -1362,7 +1362,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الشمس المباشرة',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الشمس المباشرة',
       tempConditionEn: 'Store below 25°C protected from direct sunlight',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1402,7 +1402,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'يحفظ بين 4° و 30° م',
+      tempConditionAr: 'يحفظ بين 4° و 30 درجة مئوية',
       tempConditionEn: 'Store between 4°C and 30°C',
       imageUrl: AppConstants.accuChekImgUrl,
       descriptionAr:
@@ -1438,7 +1438,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'يحفظ أقل من 30° م محكم الغلق',
+      tempConditionAr: 'يحفظ أقل من 30 درجة مئوية محكم الغلق',
       tempConditionEn: 'Store below 30°C tightly capped',
       imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800',
       descriptionAr:
@@ -1526,7 +1526,7 @@ class Medicine {
       pharmacistTipEn:
           'Safe and mercury-free for the whole family. If measuring axillary temperature, add 0.5°C to the display reading for true core body temperature.',
       precautionsAr:
-          'طهره بقطنة مبللة بكحول طبي بعد كل استخدام. لا تعرضه لماء مغلي أو حرارة تتجاوز 50° م.',
+          'طهره بقطنة مبللة بكحول طبي بعد كل استخدام. لا تعرضه لماء مغلي أو حرارة تتجاوز 50 درجة مئوية.',
       precautionsEn:
           'Sanitize sensor tip with an alcohol swab after each use. Never boil or expose to temperatures exceeding 50°C.',
     ),
@@ -1550,7 +1550,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -1586,7 +1586,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م محكم الغلق',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية محكم الغلق',
       tempConditionEn: 'Store below 25°C tightly capped',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -1622,7 +1622,7 @@ class Medicine {
       isRxRequired: true,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800',
       descriptionAr:
@@ -1658,7 +1658,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م، لا يُحفظ في الفريزر',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية، لا يُحفظ في الفريزر',
       tempConditionEn: 'Store below 30°C, do not freeze',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1694,7 +1694,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -1730,7 +1730,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -1766,7 +1766,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -1802,7 +1802,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية',
       tempConditionEn: 'Store below 30°C',
       imageUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800',
       descriptionAr:
@@ -1838,7 +1838,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م محكم الغلق',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية محكم الغلق',
       tempConditionEn: 'Store below 25°C tightly capped',
       imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800',
       descriptionAr:
@@ -1874,7 +1874,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:
@@ -1910,7 +1910,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية',
       tempConditionEn: 'Store below 25°C',
       imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800',
       descriptionAr:
@@ -1946,7 +1946,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م في مكان جاف',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية في مكان جاف',
       tempConditionEn: 'Store below 25°C in a dry place',
       imageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
       descriptionAr:
@@ -1982,7 +1982,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: false,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 30° م في مكان جاف',
+      tempConditionAr: 'حفظ أقل من 30 درجة مئوية في مكان جاف',
       tempConditionEn: 'Store below 30°C in a dry place',
       imageUrl: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800',
       descriptionAr:
@@ -2018,7 +2018,7 @@ class Medicine {
       isRxRequired: false,
       isChronic: true,
       inStock: true,
-      tempConditionAr: 'حفظ أقل من 25° م بعيداً عن الضوء المباشر',
+      tempConditionAr: 'حفظ أقل من 25 درجة مئوية بعيداً عن الضوء المباشر',
       tempConditionEn: 'Store below 25°C protected from light',
       imageUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=800',
       descriptionAr:

@@ -11,6 +11,7 @@ import 'screens/main_shell_screen.dart';
 import 'state/app_state.dart';
 import 'state/cart_state.dart';
 import 'state/catalog_state.dart';
+import 'state/occasion_state.dart';
 import 'state/order_state.dart';
 
 void main() async {
@@ -29,9 +30,10 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+      systemNavigationBarColor: Color(0xFF060608),
+      systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
 
@@ -42,6 +44,9 @@ void main() async {
         ChangeNotifierProvider(create: (_) => CartState()),
         ChangeNotifierProvider(create: (_) => CatalogState()),
         ChangeNotifierProvider(create: (_) => OrderState()),
+        ChangeNotifierProvider(
+          create: (_) => OccasionState()..load(),
+        ),
       ],
       child: const MahaPharmacyApp(),
     ),

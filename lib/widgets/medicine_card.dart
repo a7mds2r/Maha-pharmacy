@@ -3,11 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../core/localization/app_localizations.dart';
 import '../core/theme/app_colors.dart';
+import '../core/theme/app_theme.dart';
 import '../models/medicine.dart';
 import '../screens/product_details/product_details_screen.dart';
 import '../state/app_state.dart';
 import '../state/cart_state.dart';
-import 'status_badge.dart';
 
 class MedicineCard extends StatelessWidget {
   final Medicine medicine;
@@ -26,24 +26,14 @@ class MedicineCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0x1217231E),
-          width: 1,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A105B45),
-            blurRadius: 10,
-            offset: Offset(0, 3),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+        border: Border.all(color: AppColors.hairline),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
           onTap: () {
             Navigator.of(context).push(
               MaterialPageRoute(
@@ -52,241 +42,196 @@ class MedicineCard extends StatelessWidget {
             );
           },
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Badges Wrap (Prevents any horizontal overflow on narrow screens)
-                Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: [
-                    if (medicine.isRxRequired)
-                      StatusBadge(
-                        type: BadgeType.rxRequired,
-                        label: isArabic ? 'وصفة Rx' : 'Rx',
-                      ),
-                    StatusBadge(
-                      type: medicine.inStock
-                          ? BadgeType.inStock
-                          : BadgeType.outOfStock,
-                      label: medicine.inStock
-                          ? (isArabic ? 'متوفر' : 'In Stock')
-                          : (isArabic ? 'غير متوفر' : 'Out'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-
-                // Product Image with Hero Transition
-                Expanded(
-                  child: Center(
-                    child: Hero(
-                      tag: 'med-img-${medicine.id}',
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceContainerLow
-                              .withValues(alpha: 0.6),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            medicine.imageUrl,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => const Icon(
-                              Icons.medication_rounded,
-                              size: 48,
-                              color: AppColors.secondary,
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceContainerLow,
+                            borderRadius:
+                                BorderRadius.circular(AppTheme.radiusChip),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Hero(
+                            tag: 'med-img-${medicine.id}',
+                            child: Image.network(
+                              medicine.imageUrl,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => Center(
+                                child: Icon(
+                                  Icons.medication_outlined,
+                                  size: 34,
+                                  color: AppColors.onSurfaceVariant
+                                      .withValues(alpha: 0.5),
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
+                      if (medicine.isRxRequired)
+                        PositionedDirectional(
+                          start: 6,
+                          top: 6,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.background.withValues(alpha: 0.72),
+                              borderRadius: BorderRadius.circular(
+                                  AppTheme.radiusPill),
+                              border: Border.all(color: AppColors.hairline),
+                            ),
+                            child: const Text(
+                              'Rx',
+                              style: TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.onSurface,
+                                letterSpacing: 0.2,
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (!medicine.inStock)
+                        PositionedDirectional(
+                          end: 6,
+                          top: 6,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.background.withValues(alpha: 0.72),
+                              borderRadius: BorderRadius.circular(
+                                  AppTheme.radiusPill),
+                              border: Border.all(color: AppColors.hairline),
+                            ),
+                            child: Text(
+                              isArabic ? 'غير متوفر' : 'Out',
+                              style: const TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 10),
-
-                // Manufacturer Tag
+                const SizedBox(height: 9),
                 Text(
-                  medicine.manufacturer,
+                  medicine.manufacturer.toUpperCase(),
                   style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.outline,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.6,
+                    color: AppColors.onSurfaceVariant,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
-
-                // Trade Name
+                const SizedBox(height: 3),
                 Text(
                   medicine.localizedName(isArabic),
                   style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.onSurface,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                     height: 1.25,
+                    letterSpacing: -0.1,
+                    color: AppColors.onSurface,
                   ),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-
-                // Scientific Molecule
+                const SizedBox(height: 2),
                 Text(
-                  medicine.localizedMolecule(isArabic),
+                  medicine.dosage,
                   style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w400,
+                    fontSize: 10.5,
                     color: AppColors.onSurfaceVariant,
-                    height: 1.2,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 8),
-
-                // Pricing
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(
-                      medicine.price.toStringAsFixed(2),
+                      medicine.price.toStringAsFixed(0),
                       style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.4,
+                        color: AppColors.onSurface,
                       ),
                     ),
                     const SizedBox(width: 3),
                     Text(
                       context.tr('currency'),
                       style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.onSurfaceVariant,
                       ),
                     ),
-                    if (medicine.oldPrice != null) ...[
-                      const SizedBox(width: 6),
-                      Text(
-                        medicine.oldPrice!.toStringAsFixed(2),
-                        style: const TextStyle(
-                          fontSize: 11,
-                          decoration: TextDecoration.lineThrough,
-                          color: AppColors.outline,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 8),
-
-                // Interactive Add / Stepper
-                if (currentQty > 0)
-                  Container(
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _buildCircleBtn(
-                          icon: Icons.remove,
-                          onTap: () => cartState.decrementQuantity(medicine.id),
-                          isPrimary: false,
-                        ),
-                        Text(
-                          currentQty.toString(),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.onSurface,
-                          ),
-                        ),
-                        _buildCircleBtn(
-                          icon: Icons.add,
-                          onTap: () => cartState.incrementQuantity(medicine.id),
-                          isPrimary: true,
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  SizedBox(
-                    height: 36,
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.zero,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      onPressed: () {
-                        cartState.addToCart(medicine);
-                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: AppColors.primary,
-                            behavior: SnackBarBehavior.floating,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            content: Row(
-                              children: [
-                                const Icon(
-                                  Icons.check_circle_rounded,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    '${medicine.localizedName(isArabic)} - ${context.tr('item_added_to_cart')}',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
+                    const Spacer(),
+                    if (currentQty > 0)
+                      _Stepper(
+                        quantity: currentQty,
+                        onMinus: () =>
+                            cartState.decrementQuantity(medicine.id),
+                        onPlus: () =>
+                            cartState.incrementQuantity(medicine.id),
+                      )
+                    else
+                      _AddButton(
+                        onTap: () {
+                          cartState.addToCart(medicine);
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              backgroundColor: AppColors.surfaceContainerHigh,
+                              behavior: SnackBarBehavior.floating,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                                side: const BorderSide(
+                                    color: AppColors.hairline),
+                              ),
+                              content: Row(
+                                children: [
+                                  const Icon(
+                                    Icons.check_rounded,
+                                    color: AppColors.accent,
+                                    size: 16,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      '${medicine.localizedName(isArabic)} - ${context.tr('item_added_to_cart')}',
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.onSurface,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
+                              duration: const Duration(seconds: 2),
                             ),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.add_shopping_cart_rounded,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            context.tr('add_to_order'),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
+                          );
+                        },
                       ),
-                    ),
-                  ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -294,30 +239,89 @@ class MedicineCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildCircleBtn({
-    required IconData icon,
-    required VoidCallback onTap,
-    required bool isPrimary,
-  }) {
+class _AddButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _AddButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
     return Material(
-      color: isPrimary ? AppColors.primary : AppColors.surfaceContainerLowest,
-      borderRadius: BorderRadius.circular(8),
-      elevation: isPrimary ? 0 : 0.5,
+      color: AppColors.surfaceContainerHigh,
+      shape: const CircleBorder(side: BorderSide(color: AppColors.hairline)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(8),
+        customBorder: const CircleBorder(),
         onTap: onTap,
-        child: SizedBox(
-          width: 28,
-          height: 28,
-          child: Icon(
-            icon,
-            size: 16,
-            color: isPrimary ? AppColors.onPrimary : AppColors.onSurface,
-          ),
+        child: const SizedBox(
+          width: 30,
+          height: 30,
+          child: Icon(Icons.add_rounded, size: 16, color: AppColors.onSurface),
         ),
       ),
     );
   }
 }
 
+class _Stepper extends StatelessWidget {
+  final int quantity;
+  final VoidCallback onMinus;
+  final VoidCallback onPlus;
+
+  const _Stepper({
+    required this.quantity,
+    required this.onMinus,
+    required this.onPlus,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        border: Border.all(color: AppColors.hairline),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _StepperButton(icon: Icons.remove_rounded, onTap: onMinus),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Text(
+              '$quantity',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.onSurface,
+              ),
+            ),
+          ),
+          _StepperButton(icon: Icons.add_rounded, onTap: onPlus),
+        ],
+      ),
+    );
+  }
+}
+
+class _StepperButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+
+  const _StepperButton({required this.icon, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      customBorder: const CircleBorder(),
+      onTap: onTap,
+      child: SizedBox(
+        width: 26,
+        height: 28,
+        child: Icon(icon, size: 14, color: AppColors.onSurface),
+      ),
+    );
+  }
+}

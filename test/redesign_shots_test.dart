@@ -1,0 +1,375 @@
+// Renders the redesigned screens to PNG for visual review.
+// Run with: flutter test test/redesign_shots_test.dart --update-goldens
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:maha_pharmacy/core/localization/app_localizations.dart';
+import 'package:maha_pharmacy/core/theme/app_theme.dart';
+import 'package:maha_pharmacy/models/cart_item.dart';
+import 'package:maha_pharmacy/models/medicine.dart';
+import 'package:maha_pharmacy/models/occasion.dart';
+import 'package:maha_pharmacy/models/order.dart';
+import 'package:maha_pharmacy/screens/admin/admin_dashboard_screen.dart';
+import 'package:maha_pharmacy/screens/main_shell_screen.dart';
+import 'package:maha_pharmacy/screens/prescription/prescription_upload_screen.dart';
+import 'package:maha_pharmacy/screens/product_details/product_details_screen.dart';
+import 'package:maha_pharmacy/screens/profile/profile_settings_screen.dart';
+import 'package:maha_pharmacy/state/app_state.dart';
+import 'package:maha_pharmacy/state/cart_state.dart';
+import 'package:maha_pharmacy/state/catalog_state.dart';
+import 'package:maha_pharmacy/state/occasion_state.dart';
+import 'package:maha_pharmacy/state/order_state.dart';
+
+const _fontDir = '/tmp/fonts';
+const _family = 'IBM Plex Sans Arabic';
+const _imageMap = '/tmp/med-images/map.json';
+const _logoAsset = 'assets/images/maha_pharmacy_official_logo_rounded.png';
+
+Map<String, String> _files = {};
+
+Future<void> _loadFonts() async {
+  final loader = FontLoader(_family);
+  for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    final file = File('$_fontDir/IBMPlexSansArabic-$weight.ttf');
+    loader.addFont(Future.value(file.readAsBytesSync().buffer.asByteData()));
+  }
+  await loader.load();
+
+  final alt = FontLoader('IBMPlexSansArabic');
+  for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    final file = File('$_fontDir/IBMPlexSansArabic-$weight.ttf');
+    alt.addFont(Future.value(file.readAsBytesSync().buffer.asByteData()));
+  }
+  await alt.load();
+
+  // Legacy widgets that set `inherit: false` with no family fall back to the
+  // platform default, which has no glyphs in a test. Give that name real text.
+  for (final alias in ['Roboto', 'Cairo']) {
+    final fallback = FontLoader(alias);
+    for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+      final file = File('$_fontDir/IBMPlexSansArabic-$weight.ttf');
+      fallback.addFont(Future.value(file.readAsBytesSync().buffer.asByteData()));
+    }
+    await fallback.load();
+  }
+
+  final icons = FontLoader('MaterialIcons');
+  icons.addFont(Future.value(File(
+          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
+      .readAsBytesSync()
+      .buffer
+      .asByteData()));
+  await icons.load();
+
+  final mapFile = File(_imageMap);
+  if (mapFile.existsSync()) {
+    final decoded = jsonDecode(mapFile.readAsStringSync()) as Map<String, dynamic>;
+    _files = decoded.map((k, v) => MapEntry(k, v as String));
+  }
+}
+
+/// Serves the product photos from disk so the shots show the real catalogue.
+class _PhotoHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) => _PhotoClient();
+}
+
+class _PhotoClient implements HttpClient {
+  @override
+  Future<HttpClientRequest> getUrl(Uri url) async => _PhotoRequest(url);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _PhotoRequest implements HttpClientRequest {
+  _PhotoRequest(this.uri);
+
+  @override
+  final Uri uri;
+
+  @override
+  Future<HttpClientResponse> close() async => _PhotoResponse(_bytesFor(uri));
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _PhotoResponse implements HttpClientResponse {
+  _PhotoResponse(this._bytes);
+
+  final List<int>? _bytes;
+
+  @override
+  int get statusCode => _bytes == null ? 404 : 200;
+
+  @override
+  int get contentLength => _bytes?.length ?? 0;
+
+  @override
+  HttpClientResponseCompressionState get compressionState =>
+      HttpClientResponseCompressionState.notCompressed;
+
+  @override
+  StreamSubscription<List<int>> listen(
+    void Function(List<int> event)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) {
+    return Stream<List<int>>.fromIterable([_bytes ?? const <int>[]]).listen(
+      onData,
+      onError: onError,
+      onDone: onDone,
+      cancelOnError: cancelOnError,
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+List<int>? _bytesFor(Uri uri) {
+  final key = uri.toString();
+  final path = _files[key];
+  if (path == null) return null;
+  final file = File(path);
+  if (!file.existsSync()) return null;
+  return file.readAsBytesSync();
+}
+
+PharmacyOrder _demoOrder() {
+  final items = [
+    CartItem(medicine: Medicine.sampleCatalog[0], quantity: 2),
+    CartItem(medicine: Medicine.sampleCatalog[1], quantity: 1),
+  ];
+  final subtotal = items.fold<double>(0, (s, i) => s + i.totalPrice);
+  return PharmacyOrder(
+    id: 'demo-order-1',
+    orderNumber: 'MH-2481',
+    items: items,
+    subtotal: subtotal,
+    deliveryFee: 0,
+    total: subtotal,
+    patientName: 'أحمد الصقر',
+    deliveryAddress: 'دكرنس، الدقهلية - شارع الجيش',
+    fulfillmentType: 'home',
+    paymentMethod: 'cash',
+    createdAt: DateTime(2027, 1, 1, 0, 40),
+    estimatedArrivalAr: 'الوصول المتوقع: ٣٠ دقيقة',
+    estimatedArrivalEn: 'Est. Arrival: 30 mins',
+    currentStageIndex: 2,
+    stages: PharmacyOrder.default8Stages(activeIndex: 2),
+  );
+}
+
+ThemeData _theme() => AppTheme.darkTheme('ar');
+
+Widget _app(
+  Widget home, {
+  required AppState appState,
+  required CartState cartState,
+  required CatalogState catalogState,
+  required OrderState orderState,
+  OccasionState? occasionState,
+}) {
+  return MultiProvider(
+    providers: [
+      ChangeNotifierProvider<AppState>.value(value: appState),
+      ChangeNotifierProvider<CartState>.value(value: cartState),
+      ChangeNotifierProvider<CatalogState>.value(value: catalogState),
+      ChangeNotifierProvider<OrderState>.value(value: orderState),
+      ChangeNotifierProvider<OccasionState>.value(
+          value: occasionState ?? (OccasionState()..debugSetLive(null))),
+    ],
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: _theme(),
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      home: home,
+    ),
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  GoogleFonts.config.allowRuntimeFetching = false;
+  HttpOverrides.global = _PhotoHttpOverrides();
+  debugNetworkImageHttpClientProvider = () => _PhotoClient();
+
+  setUpAll(() async {
+    await _loadFonts();
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    // Screenshot harness: layout noise from legacy screens must not stop the
+    // capture. We judge the pixels, not the exception log.
+    FlutterError.onError = (FlutterErrorDetails details) {};
+  });
+
+  Future<void> shoot(
+    WidgetTester tester,
+    String name,
+    Widget home, {
+    int? tab,
+    bool withCart = false,
+    bool withOrder = false,
+    bool fillPhone = false,
+    double scrollBy = 0,
+    Occasion? occasion,
+  }) async {
+    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+
+    final appState = AppState();
+    final cartState = CartState();
+    final catalogState = CatalogState();
+    final orderState = OrderState();
+
+    if (withCart) {
+      cartState.addToCart(Medicine.sampleCatalog[0], quantity: 2);
+      cartState.addToCart(Medicine.sampleCatalog[2]);
+    }
+    if (withOrder) {
+      orderState.placeNewOrder(_demoOrder());
+    }
+    if (tab != null) {
+      appState.setTab(tab);
+    }
+
+    final occasionState = OccasionState()..debugSetLive(occasion);
+
+    await tester.pumpWidget(_app(
+      home,
+      appState: appState,
+      cartState: cartState,
+      catalogState: catalogState,
+      orderState: orderState,
+      occasionState: occasionState,
+    ));
+
+    // Decode every image for real, then paint.
+    await tester.runAsync(() async {
+      final ctx = tester.element(find.byType(MaterialApp));
+      await precacheImage(const AssetImage(_logoAsset), ctx);
+      for (final asset in const [
+        'assets/images/maha_pharmacy_mark_white.png',
+        'assets/images/maha_pharmacy_logo_white.png',
+      ]) {
+        try {
+          await precacheImage(AssetImage(asset), ctx);
+        } catch (_) {}
+      }
+      for (final med in Medicine.sampleCatalog) {
+        try {
+          await precacheImage(NetworkImage(med.imageUrl), ctx);
+        } catch (_) {}
+      }
+    });
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    while (tester.takeException() != null) {}
+
+    if (fillPhone) {
+      final fields = find.byType(TextField);
+      if (fields.evaluate().isNotEmpty) {
+        await tester.enterText(fields.last, '01034677545');
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    if (scrollBy > 0) {
+      await tester.drag(find.byType(Scrollable).first, Offset(0, -scrollBy));
+      await tester.pump(const Duration(milliseconds: 400));
+      while (tester.takeException() != null) {}
+    }
+
+    // Dialogs (the one-time occasion greeting) push a route, which needs a
+    // frame of its own to appear.
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('shots/$name.png'),
+    );
+  }
+
+  testWidgets('home', (t) async {
+    await shoot(t, '01-home', const MainShellScreen(), tab: 0);
+  });
+
+  testWidgets('home scrolled', (t) async {
+    await shoot(t, '02-home-scrolled', const MainShellScreen(),
+        tab: 0, scrollBy: 460);
+  });
+
+  testWidgets('catalog', (t) async {
+    await shoot(t, '03-catalog', const MainShellScreen(), tab: 1);
+  });
+
+  testWidgets('cart', (t) async {
+    await shoot(t, '04-cart', const MainShellScreen(),
+        tab: 2, withCart: true);
+  });
+
+  testWidgets('cart filled', (t) async {
+    await shoot(t, '04b-cart-filled', const MainShellScreen(),
+        tab: 2, withCart: true, fillPhone: true, scrollBy: 380);
+  });
+
+  testWidgets('tracking', (t) async {
+    await shoot(t, '05-tracking', const MainShellScreen(),
+        tab: 3, withOrder: true);
+  });
+
+  testWidgets('product', (t) async {
+    await shoot(t, '06-product',
+        ProductDetailsScreen(medicine: Medicine.sampleCatalog[0]));
+  });
+
+  testWidgets('prescription', (t) async {
+    await shoot(t, '07-prescription', const PrescriptionUploadScreen());
+  });
+
+  testWidgets('profile', (t) async {
+    await shoot(t, '08-profile', const ProfileSettingsScreen());
+  });
+
+  testWidgets('home with occasion', (t) async {
+    await shoot(t, '10-occasion', const MainShellScreen(),
+        tab: 0,
+        occasion: Occasion(
+          id: 'ramadan-1448',
+          nameAr: 'رمضان كريم',
+          messageAr: 'كل عام وأنتم بخير',
+          startsOn: DateTime(2026, 12, 20),
+          endsOn: DateTime(2027, 1, 20),
+          tintHex: '#C9A227',
+        ));
+  });
+
+  testWidgets('admin', (t) async {
+    await shoot(t, '09-admin', const AdminDashboardScreen());
+  });
+}

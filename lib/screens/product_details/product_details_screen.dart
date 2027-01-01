@@ -42,7 +42,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
             boxShadow: [
               BoxShadow(
-                color: Color(0x33105B45),
+                color: Color(0x00000000),
                 blurRadius: 24,
                 offset: Offset(0, -6),
               ),
@@ -75,7 +75,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       ),
                       child: const Icon(
                         Icons.verified_rounded,
-                        color: AppColors.primary,
+                        color: AppColors.onSurface,
                         size: 26,
                       ),
                     ),
@@ -93,7 +93,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -103,10 +103,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   vertical: 2,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFE8F5E9),
+                                  color: AppColors.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
-                                    color: const Color(0xFF81C784),
+                                    color: AppColors.accent,
                                   ),
                                 ),
                                 child: const Text(
@@ -114,7 +114,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   style: TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF2E7D32),
+                                    color: AppColors.accent,
                                   ),
                                 ),
                               ),
@@ -155,7 +155,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         color: AppColors.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0x14105B45),
+                          color: const Color(0x00000000),
                         ),
                       ),
                       child: Row(
@@ -174,7 +174,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 color: AppColors.surfaceContainerLowest,
                                 child: const Icon(
                                   Icons.medication_rounded,
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                   size: 28,
                                 ),
                               ),
@@ -198,7 +198,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   '${isArabic ? 'المادة الفعالة: ' : 'Active: '}${med.localizedMolecule(isArabic)}',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.primary,
+                                    color: AppColors.onSurface,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -221,9 +221,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     // Section 1: Indications
                     _buildLeafletSectionCard(
                       icon: Icons.track_changes_rounded,
-                      iconColor: const Color(0xFF0277BD),
-                      bgColor: const Color(0xFFF1F8FB),
-                      borderColor: const Color(0xFFB3E5FC),
+                      iconColor: AppColors.onSurfaceVariant,
+                      bgColor: AppColors.surfaceContainerHigh,
+                      borderColor: AppColors.surfaceContainerHigh,
                       title: isArabic
                           ? 'دواعي الاستعمال والمفعول العلاجي'
                           : 'Clinical Indications & Benefits',
@@ -234,9 +234,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     // Section 2: Dosage & Optimal Timing
                     _buildLeafletSectionCard(
                       icon: Icons.alarm_rounded,
-                      iconColor: const Color(0xFF2E7D32),
-                      bgColor: const Color(0xFFF1F8F4),
-                      borderColor: const Color(0xFFA5D6A7),
+                      iconColor: AppColors.accent,
+                      bgColor: AppColors.surfaceContainerHigh,
+                      borderColor: AppColors.surfaceContainerHigh,
                       title: isArabic
                           ? 'الجرعة والتوقيت الموصى به لتناول الدواء'
                           : 'Recommended Dosage & Optimal Timing',
@@ -249,18 +249,18 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFE8F5E9), Color(0xFFF1F8E9)],
+                          colors: [AppColors.surfaceContainerLow, AppColors.surfaceContainerHigh],
                           begin: Alignment.topRight,
                           end: Alignment.bottomLeft,
                         ),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: const Color(0xFF81C784),
+                          color: AppColors.accent,
                           width: 1.5,
                         ),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x0F1B5E20),
+                            color: Color(0x00000000),
                             blurRadius: 10,
                             offset: Offset(0, 3),
                           ),
@@ -274,7 +274,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               Container(
                                 padding: const EdgeInsets.all(6),
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFF2E7D32),
+                                  color: AppColors.accent,
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
@@ -292,7 +292,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF1B5E20),
+                                    color: AppColors.onSurface,
                                   ),
                                 ),
                               ),
@@ -304,7 +304,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF1B5E20),
+                              color: AppColors.onSurface,
                               height: 1.5,
                             ),
                           ),
@@ -316,9 +316,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     // Section 4: Precautions & Warnings
                     _buildLeafletSectionCard(
                       icon: Icons.warning_amber_rounded,
-                      iconColor: const Color(0xFFC62828),
-                      bgColor: const Color(0xFFFFF4F2),
-                      borderColor: const Color(0xFFFFCDD2),
+                      iconColor: AppColors.error,
+                      bgColor: AppColors.surfaceContainerHigh,
+                      borderColor: AppColors.errorContainer,
                       title: isArabic
                           ? 'محاذير وموانع الاستعمال الهامة'
                           : 'Precautions & Contraindications',
@@ -329,9 +329,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     // Section 5: Safe Storage & Temp
                     _buildLeafletSectionCard(
                       icon: Icons.ac_unit_rounded,
-                      iconColor: const Color(0xFF00695C),
-                      bgColor: const Color(0xFFE0F2F1),
-                      borderColor: const Color(0xFF80CBC4),
+                      iconColor: AppColors.accent,
+                      bgColor: AppColors.surfaceContainerHigh,
+                      borderColor: AppColors.surfaceContainerHigh,
                       title: isArabic
                           ? 'إرشادات الحفظ والتخزين المنزلي'
                           : 'Home Storage & Temperature Guidelines',
@@ -347,8 +347,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF25D366),
-                              foregroundColor: Colors.white,
+                              backgroundColor: AppColors.accent,
+                              foregroundColor: AppColors.onAccent,
                               minimumSize: const Size.fromHeight(48),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -407,7 +407,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 children: [
                   const Icon(
                     Icons.support_agent_rounded,
-                    color: AppColors.primary,
+                    color: AppColors.onSurface,
                     size: 28,
                   ),
                   const SizedBox(width: 10),
@@ -421,7 +421,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: AppColors.onSurface,
                         ),
                       ),
                       Text(
@@ -471,8 +471,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF25D366),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.accent,
+                        foregroundColor: AppColors.onAccent,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -519,44 +519,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // WhatsApp Header Direct Button
-            Material(
-              color: const Color(0xFFE8F5E9),
-              borderRadius: BorderRadius.circular(20),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: () => WhatsAppHelper.openWhatsApp(
-                  context: context,
-                  message: isArabic
-                      ? 'السلام عليكم د. مها، أود الاستفسار عن دواء: ${medicine.nameAr}'
-                      : 'Hello Dr. Maha, I have an inquiry about: ${medicine.nameEn}',
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.chat_bubble_rounded,
-                        size: 14,
-                        color: Color(0xFF25D366),
-                      ),
-                      SizedBox(width: 4),
-                      Text(
-                        '01034677545',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF1B5E20),
-                          letterSpacing: 0.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
             Material(
               color: AppColors.surfaceContainerLow,
               shape: const CircleBorder(),
@@ -586,7 +548,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     _isFavorite
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    color: _isFavorite ? AppColors.error : AppColors.primary,
+                    color: _isFavorite ? AppColors.error : AppColors.onSurface,
                     size: 20,
                   ),
                 ),
@@ -614,7 +576,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   height: 38,
                   child: Icon(
                     Icons.share_rounded,
-                    color: AppColors.primary,
+                    color: AppColors.onSurface,
                     size: 20,
                   ),
                 ),
@@ -635,21 +597,24 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0E105B45),
+                    color: Color(0x00000000),
                     blurRadius: 18,
                     offset: Offset(0, 4),
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0x1017231E),
+                  color: AppColors.hairline,
                 ),
               ),
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Top Pills Badges
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // Top Pills Badges. Wrap, not Row: the storage line is long
+                  // in Arabic and must drop to its own line instead of clipping.
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    alignment: WrapAlignment.spaceBetween,
                     children: [
                       if (medicine.isRxRequired)
                         StatusBadge(
@@ -709,7 +674,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             width: 22,
                             height: 6,
                             decoration: BoxDecoration(
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
@@ -731,7 +696,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             const Icon(
                               Icons.menu_book_rounded,
                               size: 16,
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                             ),
                             const SizedBox(width: 4),
                             Text(
@@ -739,7 +704,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                           ],
@@ -759,13 +724,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0C105B45),
+                    color: Color(0x00000000),
                     blurRadius: 14,
                     offset: Offset(0, 3),
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0x1017231E),
+                  color: AppColors.hairline,
                 ),
               ),
               padding: const EdgeInsets.all(18),
@@ -780,7 +745,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       ),
                       margin: const EdgeInsets.only(bottom: 8),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryFixed,
+                        color: AppColors.onSurfaceFixed,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -847,7 +812,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 style: const TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                 ),
                               ),
                               const SizedBox(width: 3),
@@ -856,7 +821,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                 ),
                               ),
                             ],
@@ -890,18 +855,18 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               width: double.infinity,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFE8F5E9), Color(0xFFF1F8E9)],
+                  colors: [AppColors.surfaceContainerLow, AppColors.surfaceContainerHigh],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF81C784),
+                  color: AppColors.accent,
                   width: 1.5,
                 ),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0C1B5E20),
+                    color: Color(0x00000000),
                     blurRadius: 10,
                     offset: Offset(0, 3),
                   ),
@@ -916,7 +881,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       Container(
                         padding: const EdgeInsets.all(5),
                         decoration: const BoxDecoration(
-                          color: Color(0xFF2E7D32),
+                          color: AppColors.accent,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -934,7 +899,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           style: const TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF1B5E20),
+                            color: AppColors.onSurface,
                           ),
                         ),
                       ),
@@ -946,7 +911,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF1B5E20),
+                      color: AppColors.onSurface,
                       height: 1.45,
                     ),
                   ),
@@ -974,7 +939,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   color: AppColors.secondaryContainer.withValues(alpha: 0.75),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.35),
+                    color: AppColors.onSurface.withValues(alpha: 0.35),
                   ),
                 ),
                 child: Row(
@@ -987,7 +952,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       ),
                       child: const Icon(
                         Icons.menu_book_rounded,
-                        color: AppColors.primary,
+                        color: AppColors.onSurface,
                         size: 22,
                       ),
                     ),
@@ -1003,7 +968,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -1021,7 +986,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     ),
                     const Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: AppColors.primary,
+                      color: AppColors.onSurface,
                       size: 14,
                     ),
                   ],
@@ -1038,14 +1003,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: const BoxDecoration(
           color: AppColors.surfaceContainerLowest,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x1A105B45),
-              blurRadius: 18,
-              offset: Offset(0, -4),
-            ),
-          ],
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border(top: BorderSide(color: AppColors.hairline)),
         ),
         child: SafeArea(
           top: false,
@@ -1106,7 +1065,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 onPressed: () => _showConsultPharmacistSheet(context, isArabic),
                 icon: const Icon(
                   Icons.support_agent_rounded,
-                  color: AppColors.primary,
+                  color: AppColors.onSurface,
                   size: 22,
                 ),
               ),
@@ -1116,9 +1075,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               Expanded(
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.onSurface,
+                    foregroundColor: AppColors.onAccent,
                     minimumSize: const Size.fromHeight(48),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -1127,7 +1087,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     cartState.addToCart(medicine, quantity: _quantity);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: AppColors.primary,
+                        backgroundColor: AppColors.onSurface,
                         behavior: SnackBarBehavior.floating,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -1136,7 +1096,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           children: [
                             const Icon(
                               Icons.check_circle_rounded,
-                              color: Colors.white,
+                              color: AppColors.onAccent,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -1144,7 +1104,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               child: Text(
                                 '${medicine.localizedName(isArabic)} x$_quantity - ${context.tr('item_added_to_cart')}',
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.onAccent,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -1156,13 +1116,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   },
                   icon: const Icon(
                     Icons.shopping_bag_rounded,
-                    color: Colors.white,
+                    color: AppColors.onAccent,
                     size: 18,
                   ),
                   label: Text(
-                    '${context.tr('add_to_cart')} • ${(medicine.price * _quantity).toStringAsFixed(2)} ${context.tr('currency')}',
+                    // The price is the page's hero; repeating it here only
+                    // squeezed the label until it clipped.
+                    context.tr('add_to_cart'),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.onAccent,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1190,7 +1152,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0x1017231E),
+          color: AppColors.hairline,
         ),
       ),
       padding: const EdgeInsets.all(16),

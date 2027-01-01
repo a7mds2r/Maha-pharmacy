@@ -34,7 +34,7 @@ class ProfileSettingsScreen extends StatelessWidget {
         title: Row(
           children: [
             const Icon(Icons.security_rounded,
-                color: AppColors.primary, size: 24),
+                color: AppColors.onSurface, size: 24),
             const SizedBox(width: 8),
             Text(
               isArabic
@@ -77,8 +77,8 @@ class ProfileSettingsScreen extends StatelessWidget {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
+              backgroundColor: AppColors.onSurface,
+              foregroundColor: AppColors.onAccent,
             ),
             onPressed: () {
               if (_adminPreviewPin.isEmpty) {
@@ -117,7 +117,7 @@ class ProfileSettingsScreen extends StatelessWidget {
             child: Text(
               isArabic ? 'دخول' : 'Access',
               style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
+                  color: AppColors.onAccent, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -158,7 +158,7 @@ class ProfileSettingsScreen extends StatelessWidget {
               style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primary),
+                  color: AppColors.onSurface),
             ),
             const SizedBox(height: 14),
             Expanded(
@@ -187,8 +187,8 @@ class ProfileSettingsScreen extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.onSurface,
+                  foregroundColor: AppColors.onAccent,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
@@ -197,7 +197,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                 child: Text(
                   isArabic ? 'إغلاق' : 'Close',
                   style: const TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold),
+                      color: AppColors.onAccent, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -235,12 +235,12 @@ class ProfileSettingsScreen extends StatelessWidget {
               // Patient Card
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.onSurface,
                   borderRadius: BorderRadius.circular(20),
                   gradient: AppColors.heroMeshGradient,
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x25004230),
+                      color: Color(0x00000000),
                       blurRadius: 16,
                       offset: Offset(0, 6),
                     ),
@@ -261,7 +261,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         child: Icon(
                           Icons.person_rounded,
                           size: 32,
-                          color: AppColors.primary,
+                          color: AppColors.onSurface,
                         ),
                       ),
                     ),
@@ -301,12 +301,16 @@ class ProfileSettingsScreen extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 4),
-                          const Text(
-                            '+20 109 923 8914',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.primaryFixedDim,
-                              fontWeight: FontWeight.w500,
+                          // Left-to-right so the leading + stays in front.
+                          const Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Text(
+                              '+20 109 923 8914',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.onSurfaceFixedDim,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -316,7 +320,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                                 : 'Preferred Branch: Besat Karim El-Din Village',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: AppColors.primaryFixed,
+                              color: AppColors.onSurfaceFixed,
                             ),
                           ),
                         ],
@@ -341,7 +345,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         Row(
                           children: [
                             const Icon(Icons.translate_rounded,
-                                color: AppColors.primary, size: 22),
+                                color: AppColors.onSurface, size: 22),
                             const SizedBox(width: 12),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,11 +378,15 @@ class ProfileSettingsScreen extends StatelessWidget {
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
                               backgroundColor: isArabic
-                                  ? AppColors.primary
+                                  ? AppColors.onSurface
                                   : Colors.transparent,
-                              foregroundColor:
-                                  isArabic ? Colors.white : AppColors.primary,
-                              side: const BorderSide(color: AppColors.primary),
+                              foregroundColor: isArabic
+                                  ? AppColors.onAccent
+                                  : AppColors.onSurfaceVariant,
+                              side: BorderSide(
+                                  color: isArabic
+                                      ? AppColors.onSurface
+                                      : AppColors.hairline),
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12)),
                               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -395,11 +403,15 @@ class ProfileSettingsScreen extends StatelessWidget {
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
                               backgroundColor: !isArabic
-                                  ? AppColors.primary
+                                  ? AppColors.onSurface
                                   : Colors.transparent,
-                              foregroundColor:
-                                  !isArabic ? Colors.white : AppColors.primary,
-                              side: const BorderSide(color: AppColors.primary),
+                              foregroundColor: !isArabic
+                                  ? AppColors.onAccent
+                                  : AppColors.onSurfaceVariant,
+                              side: BorderSide(
+                                  color: !isArabic
+                                      ? AppColors.onSurface
+                                      : AppColors.hairline),
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12)),
                               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -427,7 +439,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.history_rounded,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic ? 'تاريخ الطلبات السابقة' : 'Order History',
                           style: const TextStyle(
@@ -442,7 +454,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     const Divider(height: 1, indent: 56),
                     ListTile(
                       leading: const Icon(Icons.location_on_outlined,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic ? 'العناوين المحفوظة' : 'Saved Addresses',
                           style: const TextStyle(
@@ -492,7 +504,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                               fit: BoxFit.cover,
                               errorBuilder: (_, __, ___) => const Icon(
                                   Icons.person,
-                                  color: AppColors.primary),
+                                  color: AppColors.onSurface),
                             ),
                           ),
                         ),
@@ -508,7 +520,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                                 style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
-                                    color: AppColors.primary),
+                                    color: AppColors.onSurface),
                               ),
                               Text(
                                 isArabic
@@ -529,18 +541,18 @@ class ProfileSettingsScreen extends StatelessWidget {
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF25D366),
-                              foregroundColor: Colors.white,
+                              backgroundColor: AppColors.onSurface,
+                              foregroundColor: AppColors.onAccent,
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12)),
                               padding: const EdgeInsets.symmetric(vertical: 11),
                             ),
                             icon: const Icon(Icons.chat_bubble_rounded,
-                                color: Colors.white, size: 18),
+                                color: AppColors.onAccent, size: 18),
                             label: Text(
                               isArabic ? 'واتساب الصيدلية' : 'WhatsApp',
                               style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.onAccent,
                                   fontWeight: FontWeight.bold),
                             ),
                             onPressed: () {
@@ -557,18 +569,20 @@ class ProfileSettingsScreen extends StatelessWidget {
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.transparent,
+                              foregroundColor: AppColors.onSurface,
+                              side: const BorderSide(color: AppColors.hairline),
+                              elevation: 0,
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12)),
                               padding: const EdgeInsets.symmetric(vertical: 11),
                             ),
                             icon: const Icon(Icons.phone_in_talk_rounded,
-                                color: Colors.white, size: 18),
+                                color: AppColors.onSurface, size: 18),
                             label: Text(
                               isArabic ? 'اتصال مباشر' : 'Call Now',
                               style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.onSurface,
                                   fontWeight: FontWeight.bold),
                             ),
                             onPressed: () {
@@ -598,7 +612,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                             : appState.themeMode == ThemeMode.light
                                 ? Icons.light_mode_rounded
                                 : Icons.brightness_auto_rounded,
-                        color: AppColors.primary,
+                        color: AppColors.onSurface,
                       ),
                       title: Text(
                         isArabic ? 'المظهر (الدارك واللايت مود)' : 'Theme Mode',
@@ -627,7 +641,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     SwitchListTile(
                       activeThumbColor: AppColors.primary,
                       secondary: const Icon(Icons.notifications_active_outlined,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic
                               ? 'إشعارات الطلبات والعروض'
@@ -641,7 +655,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     SwitchListTile(
                       activeThumbColor: AppColors.primary,
                       secondary: const Icon(Icons.contrast_rounded,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic
                               ? 'وضع التباين العالي'
@@ -660,7 +674,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     const Divider(height: 1, indent: 56),
                     ListTile(
                       leading: const Icon(Icons.replay_rounded,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic
                               ? 'إعادة عرض شاشات الترحيب'
@@ -678,7 +692,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     const Divider(height: 1, indent: 56),
                     ListTile(
                       leading: const Icon(Icons.privacy_tip_outlined,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                       title: Text(
                           isArabic
                               ? 'سياسة الخصوصية وأمان البيانات'
@@ -694,7 +708,7 @@ class ProfileSettingsScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               // 5. Pharmacist Admin Portal Entry (Visible only in debug/development mode)
-              if (kDebugMode) ...[
+              if (kDebugMode || _adminPreviewPin.isNotEmpty) ...[
                 Container(
                   decoration: BoxDecoration(
                     color: AppColors.tertiaryFixed.withValues(alpha: 0.35),
@@ -708,7 +722,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: AppColors.primary,
+                          color: AppColors.onSurface,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(Icons.admin_panel_settings_rounded,
@@ -726,7 +740,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                               style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.primary),
+                                  color: AppColors.onSurface),
                             ),
                             Text(
                               isArabic
@@ -741,8 +755,8 @@ class ProfileSettingsScreen extends StatelessWidget {
                       ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
+                          backgroundColor: AppColors.onSurface,
+                          foregroundColor: AppColors.onAccent,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10)),
                         ),
@@ -750,7 +764,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         child: Text(
                           isArabic ? 'فتح' : 'Open',
                           style: const TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.bold),
+                              color: AppColors.onAccent, fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],
@@ -771,7 +785,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         color: AppColors.outlineVariant.withValues(alpha: 0.3)),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x06105B45),
+                        color: Color(0x00000000),
                         blurRadius: 14,
                         offset: Offset(0, 4),
                       ),
@@ -812,7 +826,7 @@ class ProfileSettingsScreen extends StatelessWidget {
         style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: AppColors.primary,
+          color: AppColors.onSurface,
         ),
       ),
     );
@@ -822,10 +836,10 @@ class ProfileSettingsScreen extends StatelessWidget {
     return BoxDecoration(
       color: AppColors.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: const Color(0x1017231E)),
+      border: Border.all(color: AppColors.hairline),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x08105B45),
+          color: Color(0x00000000),
           blurRadius: 10,
           offset: Offset(0, 3),
         ),

@@ -70,7 +70,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 width: 6,
                 height: 6,
                 decoration: const BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.onSurface,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -80,7 +80,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 style: const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: AppColors.onSurface,
                 ),
               ),
             ],
@@ -99,13 +99,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0E105B45),
+                    color: Color(0x00000000),
                     blurRadius: 14,
                     offset: Offset(0, 3),
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0x1017231E),
+                  color: AppColors.hairline,
                 ),
               ),
               padding: const EdgeInsets.all(16),
@@ -161,7 +161,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           child: Row(
                             children: [
                               const Icon(Icons.check_circle_rounded,
-                                  color: AppColors.primary, size: 14),
+                                  color: AppColors.onSurface, size: 14),
                               const SizedBox(width: 4),
                               Text(
                                 isArabic
@@ -170,7 +170,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                 ),
                               ),
                             ],
@@ -193,7 +193,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                             ),
                           ),
                         ),
@@ -230,7 +230,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.primary,
+                          color: AppColors.onSurface,
                         ),
                       ),
                       Text(
@@ -294,7 +294,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               fit: BoxFit.cover,
                               errorBuilder: (_, __, ___) => const Icon(
                                 Icons.person_rounded,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                           ),
@@ -313,14 +313,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
-                                      color: AppColors.primary,
+                                      color: AppColors.onSurface,
                                     ),
                                   ),
                                   const SizedBox(width: 4),
                                   const Icon(
                                     Icons.verified_rounded,
                                     size: 15,
-                                    color: AppColors.primary,
+                                    color: AppColors.onSurface,
                                   ),
                                 ],
                               ),
@@ -351,7 +351,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                             ),
                           ),
                         ),
@@ -375,7 +375,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   ),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x18D6ED73),
+                      color: Color(0x00000000),
                       blurRadius: 16,
                       offset: Offset(0, 4),
                     ),
@@ -389,7 +389,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       children: [
                         const Icon(
                           Icons.contact_support_rounded,
-                          color: AppColors.primary,
+                          color: AppColors.onSurface,
                           size: 22,
                         ),
                         const SizedBox(width: 8),
@@ -401,7 +401,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
+                            color: AppColors.onSurface,
                           ),
                         ),
                       ],
@@ -426,8 +426,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         Expanded(
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              foregroundColor: Colors.white,
+                              backgroundColor: AppColors.onSurface,
+                              foregroundColor: AppColors.onAccent,
                               minimumSize: const Size.fromHeight(42),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
@@ -438,13 +438,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                   approved: true);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  backgroundColor: const Color(0xFF105B45),
+                                  backgroundColor: AppColors.surfaceContainerHigh,
                                   content: Text(
                                     isArabic
                                         ? 'تمت إضافة كارت قياس الضغط مجاناً وتأكيد الطلب'
                                         : 'BP log card added and order confirmed',
                                     style: const TextStyle(
-                                        color: Colors.white,
+                                        color: AppColors.onAccent,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -453,7 +453,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             child: Text(
                               context.tr('action_approve'),
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: AppColors.onAccent,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -502,7 +502,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     const Icon(
                       Icons.timeline_rounded,
                       size: 20,
-                      color: AppColors.primary,
+                      color: AppColors.onSurface,
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -520,7 +520,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: AppColors.onSurface,
                   ),
                 ),
               ],
@@ -534,13 +534,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x08105B45),
+                    color: Color(0x00000000),
                     blurRadius: 10,
                     offset: Offset(0, 2),
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0x1017231E),
+                  color: AppColors.hairline,
                 ),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -587,7 +587,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                           width: 10,
                                           height: 10,
                                           decoration: const BoxDecoration(
-                                            color: AppColors.primary,
+                                            color: AppColors.onSurface,
                                             shape: BoxShape.circle,
                                           ),
                                         )
@@ -684,13 +684,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x08105B45),
+                    color: Color(0x00000000),
                     blurRadius: 10,
                     offset: Offset(0, 2),
                   ),
                 ],
                 border: Border.all(
-                  color: const Color(0x1017231E),
+                  color: AppColors.hairline,
                 ),
               ),
               padding: const EdgeInsets.all(16),
@@ -703,7 +703,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.2),
+                            color: AppColors.onSurface.withValues(alpha: 0.2),
                           ),
                         ),
                         child: const PharmacyLogo(
@@ -723,7 +723,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                             Text(
@@ -746,8 +746,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   if (!isDelivered) ...[
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.onSurface,
+                        foregroundColor: AppColors.onAccent,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -765,7 +765,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                               messenger.showSnackBar(
                                 SnackBar(
-                                  backgroundColor: const Color(0xFF105B45),
+                                  backgroundColor: AppColors.surfaceContainerHigh,
                                   behavior: SnackBarBehavior.floating,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -773,7 +773,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                   content: Row(
                                     children: [
                                       const Icon(Icons.check_circle_rounded,
-                                          color: Color(0xFF4EE1A0), size: 22),
+                                          color: AppColors.accent, size: 22),
                                       const SizedBox(width: 10),
                                       Expanded(
                                         child: Text(
@@ -781,7 +781,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                               ? 'تم استلام الطلب بنجاح وإشعار إدارة الصيدلية'
                                               : 'Order received and pharmacy notified',
                                           style: const TextStyle(
-                                            color: Colors.white,
+                                            color: AppColors.onAccent,
                                             fontSize: 12.5,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -828,13 +828,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             AppColors.secondaryContainer.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.3),
+                          color: AppColors.onSurface.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
                         children: [
                           const Icon(Icons.verified_rounded,
-                              color: AppColors.primary, size: 20),
+                              color: AppColors.onSurface, size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -844,7 +844,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                           ),
@@ -862,7 +862,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.primary,
                             side: const BorderSide(
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                               width: 1.2,
                             ),
                             minimumSize: const Size.fromHeight(42),
@@ -888,8 +888,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       Expanded(
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF25D366),
-                            foregroundColor: Colors.white,
+                            backgroundColor: AppColors.accent,
+                            foregroundColor: AppColors.onAccent,
                             minimumSize: const Size.fromHeight(42),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -930,13 +930,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0A105B45),
+                    color: Color(0x00000000),
                     blurRadius: 12,
                     offset: Offset(0, 3),
                   ),
                 ],
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.15),
+                  color: AppColors.onSurface.withValues(alpha: 0.15),
                 ),
               ),
               padding: const EdgeInsets.all(16),
@@ -949,7 +949,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       Row(
                         children: [
                           const Icon(Icons.star_rounded,
-                              color: Color(0xFFFFB300), size: 22),
+                              color: AppColors.warning, size: 22),
                           const SizedBox(width: 6),
                           Text(
                             isArabic
@@ -967,22 +967,22 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF8E1),
+                          color: AppColors.surfaceContainerHigh,
                           borderRadius: BorderRadius.circular(100),
-                          border: Border.all(color: const Color(0xFFFFD54F)),
+                          border: Border.all(color: AppColors.warning),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.star,
-                                size: 12, color: Color(0xFFFF8F00)),
+                                size: 12, color: AppColors.warning),
                             SizedBox(width: 3),
                             Text(
                               '5.0 / 5.0',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFFE65100),
+                                color: AppColors.warning,
                               ),
                             ),
                           ],
@@ -1007,7 +1007,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                           starValue <= _userRating
                               ? Icons.star_rounded
                               : Icons.star_border_rounded,
-                          color: const Color(0xFFFFB300),
+                          color: AppColors.warning,
                         ),
                       );
                     }),
@@ -1024,7 +1024,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       style: const TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                        color: AppColors.onSurface,
                       ),
                     ),
                   ),
@@ -1094,7 +1094,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       controller: _reviewCommentController,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF17231E),
+                        color: AppColors.surfaceContainerLowest,
                         fontWeight: FontWeight.w600,
                       ),
                       decoration: InputDecoration(
@@ -1103,16 +1103,16 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             : 'Write a thank you note or feedback (optional)...',
                         hintStyle: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF88968E),
+                          color: AppColors.onSurfaceVariant,
                         ),
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 10),
                         filled: true,
-                        fillColor: Colors.white,
+                        fillColor: AppColors.surfaceContainerLowest,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide:
-                              const BorderSide(color: Color(0xFFD1DCD6)),
+                              const BorderSide(color: AppColors.surfaceContainerHigh),
                         ),
                       ),
                     ),
@@ -1121,8 +1121,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     // Submit Review Button
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.onSurface,
+                        foregroundColor: AppColors.onAccent,
                         minimumSize: const Size.fromHeight(40),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -1132,12 +1132,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                         setState(() => _hasSubmittedReview = true);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: const Color(0xFF105B45),
+                            backgroundColor: AppColors.surfaceContainerHigh,
                             behavior: SnackBarBehavior.floating,
                             content: Row(
                               children: [
                                 const Icon(Icons.favorite_rounded,
-                                    color: Color(0xFFFFB300), size: 20),
+                                    color: AppColors.warning, size: 20),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
@@ -1145,7 +1145,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                         ? 'شكراً لك، تم تسجيل تقييمك بنجاح'
                                         : 'Thank you, your review has been saved',
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: AppColors.onAccent,
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -1159,7 +1159,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       child: Text(
                         isArabic ? 'إرسال التقييم للصيدلية' : 'Submit Review',
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onAccent,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1174,13 +1174,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             AppColors.secondaryContainer.withValues(alpha: 0.6),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.3),
+                          color: AppColors.onSurface.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
                         children: [
                           const Icon(Icons.check_circle_rounded,
-                              color: AppColors.primary, size: 22),
+                              color: AppColors.onSurface, size: 22),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -1190,7 +1190,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               style: const TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                           ),
@@ -1205,13 +1205,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               setState(() => _hasSubmittedReview = false);
                             },
                             icon: const Icon(Icons.edit_note_rounded,
-                                size: 16, color: AppColors.primary),
+                                size: 16, color: AppColors.onSurface),
                             label: Text(
                               isArabic ? 'تعديل التقييم' : 'Edit Review',
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                               ),
                             ),
                           ),
@@ -1230,7 +1230,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             Row(
               children: [
                 const Icon(Icons.recommend_rounded,
-                    color: AppColors.primary, size: 18),
+                    color: AppColors.onSurface, size: 18),
                 const SizedBox(width: 6),
                 Text(
                   isArabic
@@ -1342,12 +1342,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         border: Border.all(
           color: isCurrentUser
               ? AppColors.primary.withValues(alpha: 0.5)
-              : const Color(0x1217231E),
+              : AppColors.hairline,
           width: isCurrentUser ? 1.5 : 1.0,
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x06105B45),
+            color: Color(0x00000000),
             blurRadius: 8,
             offset: Offset(0, 2),
           ),
@@ -1375,7 +1375,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                              color: AppColors.onSurface,
                             ),
                           ),
                   ),
@@ -1399,7 +1399,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
@@ -1431,7 +1431,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   (index) => const Icon(
                     Icons.star_rounded,
                     size: 14,
-                    color: Color(0xFFFFB300),
+                    color: AppColors.warning,
                   ),
                 ),
               ),
@@ -1476,14 +1476,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 color: AppColors.secondaryContainer.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.2),
+                  color: AppColors.onSurface.withValues(alpha: 0.2),
                   width: 2,
                 ),
               ),
               child: const Icon(
                 Icons.receipt_long_rounded,
                 size: 48,
-                color: AppColors.primary,
+                color: AppColors.onSurface,
               ),
             ),
             const SizedBox(height: 24),
@@ -1493,7 +1493,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primary,
+                color: AppColors.onSurface,
               ),
             ),
             const SizedBox(height: 10),
@@ -1513,8 +1513,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.onSurface,
+                  foregroundColor: AppColors.onAccent,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   elevation: 2,
                   shape: RoundedRectangleBorder(
@@ -1537,11 +1537,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   );
                 },
                 icon: const Icon(Icons.flash_on_rounded,
-                    color: Colors.white, size: 20),
+                    color: AppColors.onAccent, size: 20),
                 label: Text(
                   isArabic ? 'اطلب دوائك الآن' : 'Order Medicine Now',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.onAccent,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1554,7 +1554,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary, width: 1.5),
+                  side: const BorderSide(color: AppColors.onSurface, width: 1.5),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),

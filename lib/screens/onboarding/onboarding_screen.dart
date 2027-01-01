@@ -98,7 +98,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x0A105B45),
+                          color: Color(0x00000000),
                           blurRadius: 8,
                           offset: Offset(0, 2),
                         ),
@@ -170,7 +170,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 borderRadius: BorderRadius.circular(24),
                                 boxShadow: const [
                                   BoxShadow(
-                                    color: Color(0x1F105B45),
+                                    color: Color(0x00000000),
                                     blurRadius: 24,
                                     offset: Offset(0, 10),
                                   ),
@@ -182,12 +182,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   slide['image'] as String,
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => Container(
-                                    color: AppColors.primaryContainer,
+                                    color: AppColors.onSurfaceContainer,
                                     child: Center(
                                       child: Icon(
                                         slide['icon'] as IconData,
                                         size: 72,
-                                        color: AppColors.primaryFixed,
+                                        color: AppColors.onSurfaceFixed,
                                       ),
                                     ),
                                   ),
@@ -205,11 +205,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary,
+                                  color: AppColors.onSurface,
                                   borderRadius: BorderRadius.circular(100),
                                   boxShadow: const [
                                     BoxShadow(
-                                      color: Color(0x33000000),
+                                      color: Color(0x00000000),
                                       blurRadius: 8,
                                     ),
                                   ],
@@ -304,8 +304,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Next / Start Button
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.onSurface,
+                      foregroundColor: AppColors.onAccent,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 26,
                         vertical: 14,
@@ -333,7 +333,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ? (isArabic ? 'ابدأ الآن' : 'Get Started')
                               : (isArabic ? 'المتابعة' : 'Continue'),
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: AppColors.onAccent,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
@@ -343,7 +343,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           isArabic
                               ? Icons.arrow_back_rounded
                               : Icons.arrow_forward_rounded,
-                          color: Colors.white,
+                          color: AppColors.onAccent,
                           size: 18,
                         ),
                       ],
@@ -369,7 +369,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? AppColors.onSurface : Colors.transparent,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Text(

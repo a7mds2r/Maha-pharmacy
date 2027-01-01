@@ -1,7 +1,7 @@
 name: maha_pharmacy
 description: "Maha Pharmacy (صيدلية د. مها) - High-End Bilingual Clinical Apothecary & Mobile Pharmacy App for Android & iOS"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -20,6 +20,7 @@ dependencies:
   image_picker: ^1.2.4
   http: ^1.6.0
   http_parser: ^4.0.2
+  shared_preferences: ^2.5.6
 
   geolocator: ^13.0.2
   url_launcher: ^6.3.3
@@ -32,3 +33,15 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/maha_pharmacy_logo_white.png
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700

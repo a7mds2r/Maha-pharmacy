@@ -106,14 +106,14 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF105B45),
+          backgroundColor: AppColors.accent,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: Row(
             children: [
               const Icon(
                 Icons.check_circle_rounded,
-                color: Color(0xFF4EE1A0),
+                color: AppColors.accent,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -159,14 +159,14 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: const Color(0xFF105B45),
+        backgroundColor: AppColors.accent,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         content: Row(
           children: [
             const Icon(
               Icons.check_circle_rounded,
-              color: Color(0xFF4EE1A0),
+              color: AppColors.accent,
               size: 22,
             ),
             const SizedBox(width: 10),
@@ -368,14 +368,14 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
     // Show floating confirmation SnackBar
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: const Color(0xFF105B45),
+        backgroundColor: AppColors.accent,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 4),
         content: Row(
           children: [
             const Icon(Icons.check_circle_rounded,
-                color: Color(0xFF4EE1A0), size: 24),
+                color: AppColors.accent, size: 24),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -469,7 +469,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x1F004230),
+            color: Color(0x00000000),
             blurRadius: 18,
             offset: Offset(0, 4),
           ),
@@ -549,7 +549,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
           TextField(
             controller: _nameController,
             style: const TextStyle(
-              color: Color(0xFF17231E),
+              color: AppColors.surfaceContainerHigh,
               fontSize: 14,
               fontWeight: FontWeight.w700,
             ),
@@ -561,7 +561,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                   size: 20, color: AppColors.primary),
               hintText: context.tr('patient_name_input_hint'),
               hintStyle: const TextStyle(
-                color: Color(0xFF88968E),
+                color: AppColors.onSurfaceVariant,
                 fontSize: 13,
               ),
               filled: true,
@@ -569,12 +569,12 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
+                    const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
+                    const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -615,7 +615,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
             controller: _phoneController,
             keyboardType: TextInputType.phone,
             style: const TextStyle(
-              color: Color(0xFF17231E),
+              color: AppColors.surfaceContainerHigh,
               fontSize: 14,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
@@ -630,7 +630,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                   ? 'رقم الهاتف للتواصل (مثال: 01034677545 أو 011...)'
                   : context.tr('patient_phone_input_hint'),
               hintStyle: const TextStyle(
-                color: Color(0xFF88968E),
+                color: AppColors.onSurfaceVariant,
                 fontSize: 13,
               ),
               filled: true,
@@ -638,12 +638,12 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
+                    const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide:
-                    const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
+                    const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -891,7 +891,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                 TextField(
                   controller: _addressController,
                   style: const TextStyle(
-                    color: Color(0xFF17231E),
+                    color: AppColors.surfaceContainerHigh,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -904,7 +904,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                     ),
                     hintText: context.tr('delivery_address_hint'),
                     hintStyle: const TextStyle(
-                      color: Color(0xFF6B7770),
+                      color: AppColors.onSurfaceVariant,
                       fontSize: 13,
                     ),
                     contentPadding: const EdgeInsets.symmetric(
@@ -1073,7 +1073,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
               keyboardType: TextInputType.multiline,
               textInputAction: TextInputAction.newline,
               style: const TextStyle(
-                color: Color(0xFF17231E),
+                color: AppColors.surfaceContainerHigh,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -1083,7 +1083,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
                     ? 'اكتب اسم الدواء، التركيز أو أي ملاحظات طبية...'
                     : context.tr('medicine_notes_hint'),
                 hintStyle: const TextStyle(
-                  color: Color(0xFF6B7770),
+                  color: AppColors.onSurfaceVariant,
                   fontSize: 13,
                 ),
                 contentPadding: const EdgeInsets.all(12),

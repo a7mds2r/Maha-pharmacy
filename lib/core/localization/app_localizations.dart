@@ -105,17 +105,17 @@ class AppLocalizations {
       'out_of_stock': 'غير متوفر',
       'add_to_order': 'إضافة للطلب',
       'currency': 'ج.م',
-      'official_price': 'السعر الجبري',
+      'official_price': 'السعر الحالي',
 
       // Product Details
       'chronic_item_tag': 'صنف مسجل بجدول الرعاية المزمنة',
-      'temp_alert': 'حفظ أقل من 25° م',
+      'temp_alert': 'حفظ أقل من 25 درجة مئوية',
       'authentic_seal': 'أصلي وموثوق 100%',
       'read_leaflet': 'استعراض النشرة المعتمدة (PDF)',
       'clinical_overview': 'نظرة إكلينيكية ودواعي الاستعمال',
       'dosage_instructions': 'تعليمات الجرعة والاستخدام',
       'precautions': 'تحذيرات وتفاعلات دوائية هامة',
-      'add_to_cart': 'إضافة إلى السلة',
+      'add_to_cart': 'أضف للسلة',
       'consult_pharmacist': 'استشارة د. مها',
       'item_added_to_cart': 'تمت إضافة الصنف إلى سلة المشتريات',
 

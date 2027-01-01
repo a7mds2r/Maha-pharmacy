@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../models/category.dart';
 import '../../state/app_state.dart';
 import '../../state/catalog_state.dart';
@@ -27,54 +27,46 @@ class _CatalogScreenState extends State<CatalogScreen> {
   void _showSortSheet(BuildContext context, CatalogState catalogState) {
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       backgroundColor: AppColors.surfaceContainerLowest,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppTheme.radiusSheet)),
+      ),
       builder: (ctx) {
+        final isArabic = context.read<AppState>().isArabic;
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.tr('sort_relevance'),
+                isArabic ? 'ترتيب النتائج' : 'Sort by',
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.onSurface,
                 ),
               ),
-              const SizedBox(height: 16),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('sort_relevance')),
-                trailing: catalogState.sortOption == SortOption.relevance
-                    ? const Icon(Icons.check, color: AppColors.primary)
-                    : null,
+              const SizedBox(height: 10),
+              _SortTile(
+                label: isArabic ? 'الأكثر ملاءمة' : 'Relevance',
+                selected: catalogState.sortOption == SortOption.relevance,
                 onTap: () {
                   catalogState.setSortOption(SortOption.relevance);
                   Navigator.pop(ctx);
                 },
               ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('sort_price_low')),
-                trailing: catalogState.sortOption == SortOption.priceLowToHigh
-                    ? const Icon(Icons.check, color: AppColors.primary)
-                    : null,
+              _SortTile(
+                label: isArabic ? 'الأرخص أولاً' : 'Price: low to high',
+                selected: catalogState.sortOption == SortOption.priceLowToHigh,
                 onTap: () {
                   catalogState.setSortOption(SortOption.priceLowToHigh);
                   Navigator.pop(ctx);
                 },
               ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(context.tr('sort_price_high')),
-                trailing: catalogState.sortOption == SortOption.priceHighToLow
-                    ? const Icon(Icons.check, color: AppColors.primary)
-                    : null,
+              _SortTile(
+                label: isArabic ? 'الأغلى أولاً' : 'Price: high to low',
+                selected: catalogState.sortOption == SortOption.priceHighToLow,
                 onTap: () {
                   catalogState.setSortOption(SortOption.priceHighToLow);
                   Navigator.pop(ctx);
@@ -97,336 +89,311 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Search & Category Row Section
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-              color: AppColors.surface,
+      body: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Search Box
-                  Container(
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerLowest,
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x0A105B45),
-                          blurRadius: 8,
-                          offset: Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: TextField(
-                      controller: _searchController,
-                      style: const TextStyle(
-                        color: Color(0xFF17231E),
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      cursorColor: AppColors.primary,
-                      onChanged: (val) => catalogState.setSearchQuery(val),
-                      decoration: InputDecoration(
-                        contentPadding:
-                            const EdgeInsets.symmetric(horizontal: 14),
-                        prefixIcon: const Icon(
-                          Icons.search_rounded,
-                          color: AppColors.primary,
-                          size: 22,
-                        ),
-                        suffixIcon: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (_searchController.text.isNotEmpty)
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.clear_rounded,
-                                  size: 18,
-                                  color: AppColors.outline,
-                                ),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  catalogState.setSearchQuery('');
-                                },
-                              ),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.qr_code_scanner_rounded,
-                                color: AppColors.primary,
-                                size: 20,
-                              ),
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('ماسح الباركود نشط'),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                        hintText: context.tr('search_catalog_hint'),
-                        hintStyle: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.outline,
-                        ),
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                      ),
-                    ),
+                  _SearchField(
+                    controller: _searchController,
+                    isArabic: isArabic,
+                    onChanged: catalogState.setSearchQuery,
                   ),
-                  const SizedBox(height: 12),
-
-                  // Horizontal Category Pills
+                  const SizedBox(height: 14),
                   SizedBox(
-                    height: 38,
+                    height: 34,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: categories.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 8),
                       itemBuilder: (context, index) {
                         final cat = categories[index];
-                        final isSelected =
+                        final selected =
                             catalogState.selectedCategorySlug == cat.slug;
-                        return ChoiceChip(
-                          showCheckmark: false,
-                          avatar: Icon(
-                            cat.icon,
-                            size: 15,
-                            color: isSelected
-                                ? AppColors.onPrimary
-                                : AppColors.primary,
-                          ),
-                          label: Text(
-                            cat.localizedName(isArabic),
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: isSelected
-                                  ? AppColors.onPrimary
-                                  : AppColors.onSurfaceVariant,
-                            ),
-                          ),
-                          selected: isSelected,
-                          selectedColor: AppColors.primary,
-                          backgroundColor: AppColors.surfaceContainerLowest,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(100),
-                            side: BorderSide(
-                              color: isSelected
-                                  ? AppColors.primary
-                                  : AppColors.outlineVariant
-                                      .withValues(alpha: 0.4),
-                            ),
-                          ),
-                          onSelected: (val) {
-                            catalogState.setSelectedCategory(cat.slug);
-                          },
+                        return _Chip(
+                          label: cat.localizedName(isArabic),
+                          selected: selected,
+                          onTap: () =>
+                              catalogState.setSelectedCategory(cat.slug),
                         );
                       },
                     ),
                   ),
-                ],
-              ),
-            ),
-
-            // Filter & Utility Strip
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+                  const SizedBox(height: 14),
                   Row(
                     children: [
-                      // Sort button
-                      InkWell(
-                        borderRadius: BorderRadius.circular(10),
+                      _FilterButton(
+                        icon: Icons.swap_vert_rounded,
+                        label: _sortLabel(catalogState.sortOption, isArabic),
                         onTap: () => _showSortSheet(context, catalogState),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.surfaceContainer,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.swap_vert_rounded,
-                                size: 16,
-                                color: AppColors.primary,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                context.tr('sort_relevance'),
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.onSurface,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                       ),
-                      const SizedBox(width: 6),
-
-                      // Filter icon
-                      InkWell(
-                        borderRadius: BorderRadius.circular(10),
-                        onTap: () => _showSortSheet(context, catalogState),
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: AppColors.surfaceContainer,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: const Icon(
-                            Icons.tune_rounded,
-                            size: 16,
-                            color: AppColors.primary,
-                          ),
-                        ),
+                      const SizedBox(width: 8),
+                      _FilterButton(
+                        icon: Icons.verified_outlined,
+                        label: isArabic ? 'بوصفة فقط' : 'Rx only',
+                        active: catalogState.rxOnly,
+                        onTap: () => catalogState.toggleRxOnly(!catalogState.rxOnly),
                       ),
-                    ],
-                  ),
-
-                  // Rx Only Switch
-                  Row(
-                    children: [
+                      const Spacer(),
                       Text(
-                        context.tr('rx_only'),
+                        isArabic
+                            ? '${medicines.length} صنف'
+                            : '${medicines.length} items',
                         style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 11.5,
                           color: AppColors.onSurfaceVariant,
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      Switch(
-                        value: catalogState.rxOnly,
-                        onChanged: (val) => catalogState.toggleRxOnly(val),
-                        activeThumbColor: AppColors.primary,
-                        activeTrackColor: AppColors.secondaryContainer,
-                      ),
                     ],
                   ),
+                  const SizedBox(height: 14),
                 ],
               ),
             ),
-
-            // Clinical Assurance Micro-Banner
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.outlineVariant.withValues(alpha: 0.3),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+          if (medicines.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+                child: Column(
                   children: [
-                    Container(
-                      width: 26,
-                      height: 26,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondaryContainer,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.verified_user_rounded,
-                          size: 15,
-                          color: AppColors.primary,
-                        ),
-                      ),
+                    Icon(
+                      Icons.search_off_rounded,
+                      size: 28,
+                      color: AppColors.onSurfaceVariant.withValues(alpha: 0.6),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            context.tr('clinical_banner_title'),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            context.tr('clinical_banner_desc'),
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: AppColors.onSurfaceVariant,
-                              height: 1.3,
-                            ),
-                          ),
-                        ],
+                    const SizedBox(height: 12),
+                    Text(
+                      isArabic ? 'لا يوجد دواء بهذا الاسم' : 'No medicine found',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.onSurfaceVariant,
                       ),
                     ),
                   ],
                 ),
               ),
+            )
+          else
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.62,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => MedicineCard(medicine: medicines[index]),
+                  childCount: medicines.length,
+                ),
+              ),
             ),
+          const SliverToBoxAdapter(child: SizedBox(height: 110)),
+        ],
+      ),
+    );
+  }
 
-            // Product Grid
-            Expanded(
-              child: medicines.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.search_off_rounded,
-                            size: 64,
-                            color: AppColors.outline,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            isArabic
-                                ? 'لم يتم العثور على أدوية مطابقة'
-                                : 'No matching medicines found',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 0.65,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 12,
-                      ),
-                      itemCount: medicines.length,
-                      itemBuilder: (context, index) {
-                        return MedicineCard(medicine: medicines[index]);
-                      },
-                    ),
+  String _sortLabel(SortOption option, bool isArabic) {
+    switch (option) {
+      case SortOption.priceLowToHigh:
+        return isArabic ? 'الأرخص' : 'Lowest';
+      case SortOption.priceHighToLow:
+        return isArabic ? 'الأغلى' : 'Highest';
+      case SortOption.relevance:
+        return isArabic ? 'الترتيب' : 'Sort';
+    }
+  }
+}
+
+class _SearchField extends StatelessWidget {
+  final TextEditingController controller;
+  final bool isArabic;
+  final ValueChanged<String> onChanged;
+
+  const _SearchField({
+    required this.controller,
+    required this.isArabic,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 46,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusChip),
+        border: Border.all(color: AppColors.hairline),
+      ),
+      child: Row(
+        children: [
+          const SizedBox(width: 14),
+          const Icon(Icons.search_rounded,
+              size: 18, color: AppColors.onSurfaceVariant),
+          const SizedBox(width: 8),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              onChanged: onChanged,
+              textAlignVertical: TextAlignVertical.center,
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.onSurface,
+              ),
+              cursorColor: AppColors.onSurface,
+              decoration: InputDecoration(
+                isDense: true,
+                border: InputBorder.none,
+                hintText: isArabic
+                    ? 'ابحث بالاسم التجاري أو العلمي'
+                    : 'Search by trade or generic name',
+                hintStyle: const TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
             ),
-          ],
+          ),
+          const SizedBox(width: 10),
+        ],
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _Chip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.onSurface : AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        side: BorderSide(
+          color: selected ? AppColors.onSurface : AppColors.hairline,
+        ),
+      ),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: selected ? AppColors.background : AppColors.onSurface,
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
+class _FilterButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  const _FilterButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.active = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: active
+          ? AppColors.surfaceContainerHigh
+          : AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        side: BorderSide(
+          color: active
+              ? AppColors.onSurface.withValues(alpha: 0.2)
+              : AppColors.hairline,
+        ),
+      ),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.onSurface,
+                ),
+              ),
+              const SizedBox(width: 5),
+              Icon(icon, size: 14, color: AppColors.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SortTile extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _SortTile({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                color: selected ? AppColors.onSurface : AppColors.onSurfaceVariant,
+              ),
+            ),
+            const Spacer(),
+            if (selected)
+              const Icon(Icons.check_rounded, size: 16, color: AppColors.accent),
+          ],
+        ),
+      ),
+    );
+  }
+}

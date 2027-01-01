@@ -41,7 +41,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           children: [
             Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(16),
               ),
               padding: const EdgeInsets.all(8),
@@ -81,10 +81,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     final isWide = MediaQuery.of(context).size.width >= 800;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F2),
+      backgroundColor: AppColors.surfaceContainerHigh,
       appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.onSurface,
+        foregroundColor: AppColors.onAccent,
         title: Row(
           children: [
             Container(
@@ -94,7 +94,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(Icons.local_pharmacy,
-                  color: AppColors.primary, size: 18),
+                  color: AppColors.onSurface, size: 18),
             ),
             const SizedBox(width: 10),
             Column(
@@ -112,7 +112,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       ? 'النظام الصيدلي السريري الموحد • 2026'
                       : 'Clinical Pharmacy Management System • 2026',
                   style: const TextStyle(
-                      fontSize: 10, color: AppColors.primaryFixed),
+                      fontSize: 10, color: AppColors.onSurfaceFixed),
                 ),
               ],
             ),
@@ -126,7 +126,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             label: Text(
               isArabic ? 'EN' : 'عربي',
               style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
+                  color: AppColors.accent, fontWeight: FontWeight.bold),
             ),
           ),
           IconButton(
@@ -159,7 +159,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Widget _buildSidebar(bool isArabic) {
     return Container(
       width: 250,
-      color: AppColors.primary,
+      color: AppColors.surfaceContainerLowest,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -169,7 +169,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               children: [
                 const CircleAvatar(
                   backgroundColor: AppColors.secondaryContainer,
-                  child: Icon(Icons.person, color: AppColors.primary),
+                  child: Icon(Icons.person, color: AppColors.onSurface),
                 ),
                 const SizedBox(width: 12),
                 Column(
@@ -178,14 +178,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     Text(
                       isArabic ? 'د. مها أحمد' : 'Dr. Maha Ahmed',
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onSurface,
                           fontWeight: FontWeight.bold,
                           fontSize: 14),
                     ),
                     Text(
                       isArabic ? 'صيدلي مسؤول' : 'Chief Pharmacist',
                       style: const TextStyle(
-                          color: AppColors.primaryFixed, fontSize: 11),
+                          color: AppColors.onSurfaceVariant, fontSize: 11),
                     ),
                   ],
                 ),
@@ -239,11 +239,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       selected: isSelected,
       selectedTileColor: AppColors.secondaryContainer.withValues(alpha: 0.2),
       leading: Icon(icon,
-          color: isSelected ? AppColors.tertiaryFixed : Colors.white70),
+          color: isSelected ? AppColors.accent : AppColors.onSurfaceVariant),
       title: Text(
         title,
         style: TextStyle(
-          color: isSelected ? Colors.white : Colors.white70,
+          color: isSelected ? AppColors.onSurface : AppColors.onSurfaceVariant,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
           fontSize: 13,
         ),
@@ -254,7 +254,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   Widget _buildMobileTabBar(bool isArabic) {
     return Container(
-      color: Colors.white,
+      color: AppColors.background,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -280,21 +280,22 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? AppColors.onSurface : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon,
-                size: 16, color: isSelected ? Colors.white : AppColors.outline),
+                size: 16,
+                color: isSelected ? AppColors.onAccent : AppColors.onSurfaceVariant),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                color: isSelected ? Colors.white : AppColors.onSurfaceVariant,
+                color: isSelected ? AppColors.onAccent : AppColors.onSurfaceVariant,
               ),
             ),
           ],
@@ -337,36 +338,55 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 color: AppColors.onSurface),
           ),
           const SizedBox(height: 16),
-          // KPI Metric Cards
+          // KPI Metric Cards: two per row, full width on a phone.
+          Row(
+            children: [
+              Expanded(
+                child: _kpiCard(
+                    isArabic ? 'طلبات جديدة قيد المراجعة' : 'Pending Reviews',
+                    '٣',
+                    Icons.pending_actions_rounded,
+                    AppColors.accent.withValues(alpha: 0.16),
+                    AppColors.accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _kpiCard(
+                    isArabic ? 'تم تأكيدها وتجهيزها' : 'Confirmed Orders',
+                    '١٤',
+                    Icons.check_circle_outline,
+                    AppColors.secondaryContainer,
+                    AppColors.accent),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _kpiCard(
+                    isArabic ? 'في طريق التوصيل المبرد' : 'Out for Delivery',
+                    '٥',
+                    Icons.delivery_dining_rounded,
+                    AppColors.surfaceContainerHigh,
+                    AppColors.onSurfaceVariant),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _kpiCard(
+                    isArabic ? 'إجمالي طلبات اليوم' : 'Completed Today',
+                    '٢٨',
+                    Icons.task_alt_rounded,
+                    AppColors.surfaceContainerHigh,
+                    AppColors.onSurface),
+              ),
+            ],
+          ),
+          const SizedBox(height: 0),
           Wrap(
             spacing: 12,
             runSpacing: 12,
-            children: [
-              _kpiCard(
-                  isArabic ? 'طلبات جديدة قيد المراجعة' : 'Pending Reviews',
-                  '٣',
-                  Icons.pending_actions_rounded,
-                  AppColors.tertiaryFixed,
-                  AppColors.onTertiaryFixed),
-              _kpiCard(
-                  isArabic ? 'تم تأكيدها وتجهيزها' : 'Confirmed Orders',
-                  '١٤',
-                  Icons.check_circle_outline,
-                  AppColors.secondaryContainer,
-                  AppColors.primary),
-              _kpiCard(
-                  isArabic ? 'في طريق التوصيل المبرد' : 'Out for Delivery',
-                  '٥',
-                  Icons.delivery_dining_rounded,
-                  const Color(0xFFE0F2FE),
-                  const Color(0xFF0369A1)),
-              _kpiCard(
-                  isArabic ? 'إجمالي طلبات اليوم' : 'Completed Today',
-                  '٢٨',
-                  Icons.task_alt_rounded,
-                  AppColors.surfaceContainerHigh,
-                  AppColors.onSurface),
-            ],
+            children: const [],
           ),
           const SizedBox(height: 24),
 
@@ -378,7 +398,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary),
+                color: AppColors.onSurface),
           ),
           const SizedBox(height: 12),
           if (orderState.activeOrder != null)
@@ -388,7 +408,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                  color: AppColors.surfaceContainerLowest,
+                  border: Border.all(color: AppColors.hairline),
+                  borderRadius: BorderRadius.circular(16)),
               child: Center(
                 child: Text(isArabic
                     ? 'لا توجد طلبات معلقة للمراجعة حالياً'
@@ -403,15 +425,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Widget _kpiCard(
       String title, String count, IconData icon, Color bg, Color textCol) {
     return Container(
-      width: 170,
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x1017231E)),
+        border: Border.all(color: AppColors.hairline),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x06105B45), blurRadius: 10, offset: Offset(0, 3))
+              color: Color(0x00000000), blurRadius: 10, offset: Offset(0, 3))
         ],
       ),
       child: Column(
@@ -430,7 +452,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary)),
+                      color: AppColors.onSurface)),
             ],
           ),
           const SizedBox(height: 12),
@@ -476,12 +498,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0x1517231E)),
+        border: Border.all(color: AppColors.hairline),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x08105B45), blurRadius: 12, offset: Offset(0, 3))
+              color: Color(0x00000000), blurRadius: 12, offset: Offset(0, 3))
         ],
       ),
       padding: const EdgeInsets.all(18),
@@ -498,7 +520,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.primary)),
+                          color: AppColors.onSurface)),
                   const SizedBox(width: 8),
                   Container(
                     padding:
@@ -513,7 +535,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.primary),
+                          color: AppColors.onSurface),
                     ),
                   ),
                 ],
@@ -523,7 +545,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primary),
+                    color: AppColors.onSurface),
               ),
             ],
           ),
@@ -563,7 +585,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     width: 70,
                     height: 70,
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primary, width: 1.5),
+                      border: Border.all(color: AppColors.onSurface, width: 1.5),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Stack(
@@ -577,7 +599,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => const Icon(
                                 Icons.receipt_long,
-                                color: AppColors.primary),
+                                color: AppColors.onSurface),
                           ),
                         ),
                         const Positioned(
@@ -585,9 +607,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           bottom: 2,
                           child: CircleAvatar(
                             radius: 10,
-                            backgroundColor: AppColors.primary,
+                            backgroundColor: AppColors.onSurface,
                             child: Icon(Icons.zoom_in,
-                                color: Colors.white, size: 14),
+                                color: AppColors.onAccent, size: 14),
                           ),
                         ),
                       ],
@@ -606,14 +628,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary)),
+                  color: AppColors.onSurface)),
           const SizedBox(height: 6),
           ...order.items.map((item) => Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF7F8F4),
+                  color: AppColors.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -629,11 +651,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             '${(item.medicine.price * item.quantity).toStringAsFixed(2)} ج.م',
                             style: const TextStyle(
                                 fontSize: 12,
-                                color: AppColors.primary,
+                                color: AppColors.onSurface,
                                 fontWeight: FontWeight.bold)),
                         const SizedBox(width: 8),
                         const Icon(Icons.check_circle_rounded,
-                            color: AppColors.primary, size: 16),
+                            color: AppColors.onSurface, size: 16),
                       ],
                     ),
                   ],
@@ -649,8 +671,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               // Advance to Next Stage Button
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.onSurface,
+                  foregroundColor: AppColors.onAccent,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
@@ -663,7 +685,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   }
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: AppColors.onSurface,
                       behavior: SnackBarBehavior.floating,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       content: Text(
@@ -675,24 +697,24 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 ? 'Order delivered and owner notified on Telegram'
                                 : 'Advanced to: ${order.stages[nextStage].titleEn}'),
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onAccent,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   );
                 },
-                icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 16),
+                icon: const Icon(Icons.arrow_forward_rounded, color: AppColors.onAccent, size: 16),
                 label: Text(
                   isArabic ? 'نقل للمرحلة التالية' : 'Next Stage',
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  style: const TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold),
                 ),
               ),
               // Call Customer
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
+                  side: const BorderSide(color: AppColors.onSurface),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
@@ -710,8 +732,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               // Record Approval
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF1B8755),
-                  side: const BorderSide(color: Color(0xFF1B8755)),
+                  foregroundColor: AppColors.accent,
+                  side: const BorderSide(color: AppColors.accent),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
@@ -793,8 +815,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               child: Text(isArabic ? 'إلغاء' : 'Cancel')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white),
+                backgroundColor: AppColors.onSurface,
+                foregroundColor: AppColors.onAccent),
             onPressed: () {
               if (_notesController.text.trim().isNotEmpty) {
                 orderState.updatePharmacistNotes(_notesController.text.trim());
@@ -803,7 +825,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             },
             child: Text(
               isArabic ? 'حفظ' : 'Save',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              style: const TextStyle(color: AppColors.onAccent, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -833,9 +855,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ...catalog.map((med) => Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.onAccent,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0x1017231E)),
+                  border: Border.all(color: AppColors.hairline),
                 ),
                 padding: const EdgeInsets.all(12),
                 child: Row(
@@ -850,7 +872,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         errorBuilder: (_, __, ___) => const Icon(
                             Icons.medication,
                             size: 40,
-                            color: AppColors.primary),
+                            color: AppColors.onSurface),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -919,7 +941,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.primary)),
+                                color: AppColors.onSurface)),
                         const SizedBox(height: 4),
                         TextButton(
                           onPressed: () {
@@ -984,16 +1006,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ...patients.map((p) => Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0x1017231E)),
+                  border: Border.all(color: AppColors.hairline),
                 ),
                 padding: const EdgeInsets.all(14),
                 child: Row(
                   children: [
                     const CircleAvatar(
                       backgroundColor: AppColors.secondaryContainer,
-                      child: Icon(Icons.person, color: AppColors.primary),
+                      child: Icon(Icons.person, color: AppColors.onSurface),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

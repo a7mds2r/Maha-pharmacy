@@ -26,8 +26,8 @@ class CatalogState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setSelectedCategory(String slug) {
-    _selectedCategorySlug = slug;
+  void setSelectedCategory(String? slug) {
+    _selectedCategorySlug = slug ?? 'all';
     notifyListeners();
   }
 

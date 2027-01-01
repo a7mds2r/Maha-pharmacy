@@ -143,18 +143,36 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
       _isLocating = true;
     });
 
-    // High precision GPS satellite fix
-    await Future.delayed(const Duration(milliseconds: 900));
-
+    // The device's real position, or an honest failure. The old 900 ms wait
+    // invented a coordinate, which the pharmacist would have trusted.
+    final pos = await OrderService.determinePosition();
     if (!mounted) return;
+
+    if (pos == null) {
+      setState(() => _isLocating = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          content: Text(
+            isArabic
+                ? 'مش قادرين نقرأ موقعك. اكتب العنوان بالتفصيل أو جرّب تاني.'
+                : 'We could not read your location. Type the address or try again.',
+            style: const TextStyle(color: Colors.white, fontSize: 12.5),
+          ),
+        ),
+      );
+      return;
+    }
 
     setState(() {
       _isLocating = false;
       _isLocationShared = true;
-      _gpsCoordinates = '31.1834° N, 31.5420° E';
+      _gpsCoordinates =
+          '${pos.latitude.toStringAsFixed(6)}, ${pos.longitude.toStringAsFixed(6)}';
       _addressController.text = isArabic
-          ? 'قرية بساط كريم الدين - موقع GPS مباشر (31.1834, 31.5420) الشارع الرئيسي'
-          : 'Besat Karim El-Din Village - Live GPS (31.1834, 31.5420) Main St.';
+          ? 'قرية بساط كريم الدين - موقع GPS مباشر: $_gpsCoordinates'
+          : 'Besat Karim El-Din Village - Live GPS: $_gpsCoordinates';
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -209,7 +227,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
       return;
     }
 
-    if (phone.isEmpty || phone.length < 10) {
+    if (phone.isEmpty || phone.length < 11) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: AppColors.error,
@@ -339,11 +357,8 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
           _selectedImages.isNotEmpty ? _selectedImages.first.path : null,
     );
 
-    // Set order in state instantly - Tracking & Badges activate now!
-    orderState.placeNewOrder(newOrder);
-
-    // 3. Dispatch Background Async Network Work (Order + Prescription + Telegram)
-    _dispatchBackgroundSubmission(
+    // 3. Submit first; the order enters the app only when the server took it.
+    final submitted = await _dispatchBackgroundSubmission(
       orderState: orderState,
       name: name,
       phone: phone,
@@ -356,8 +371,33 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
       localOrder: newOrder,
     );
 
-    // 4. Smooth 1.2s delay for instant confirmation feeling
-    await Future.delayed(const Duration(milliseconds: 1200));
+    if (!mounted) return;
+    if (!submitted) {
+      setState(() => _isSubmitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 8),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Text(
+            isArabic
+                ? 'لم يتم إرسال طلبك. لم يصل للصيدلية. جرّب تاني.'
+                : 'Your order was not sent. The pharmacy did not receive it. Please try again.',
+            style: const TextStyle(color: Colors.white, fontSize: 12.5),
+          ),
+          action: SnackBarAction(
+            label: isArabic ? 'إعادة المحاولة' : 'Retry',
+            textColor: const Color(0xFFFFD9D9),
+            onPressed: () => _submitQuickOrder(context, isArabic),
+          ),
+        ),
+      );
+      return;
+    }
+
+    await Future.delayed(const Duration(milliseconds: 400));
 
     if (!mounted || !context.mounted) return;
     setState(() => _isSubmitting = false);
@@ -398,7 +438,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
     Provider.of<AppState>(context, listen: false).setTab(3);
   }
 
-  void _dispatchBackgroundSubmission({
+  Future<bool> _dispatchBackgroundSubmission({
     required OrderState orderState,
     required String name,
     required String phone,
@@ -424,6 +464,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
       );
 
       if (result.success && result.orderId != null) {
+        orderState.placeNewOrder(localOrder);
         orderState.attachServerOrder(
           localOrderId: localOrder.id,
           serverOrderId: result.orderId!,
@@ -447,8 +488,10 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
           );
         }
       }
+      return result.success && result.orderId != null;
     } catch (e) {
       debugPrint('Background order submission error: $e');
+      return false;
     }
   }
 
@@ -627,7 +670,7 @@ class _QuickOrderSheetState extends State<QuickOrderSheet> {
               prefixIcon: const Icon(Icons.phone_iphone_rounded,
                   size: 20, color: AppColors.primary),
               hintText: isArabic
-                  ? 'رقم الهاتف للتواصل (مثال: 01034677545 أو 011...)'
+                  ? 'رقم الهاتف للتواصل (11 رقمًا)'
                   : context.tr('patient_phone_input_hint'),
               hintStyle: const TextStyle(
                 color: Color(0xFF88968E),

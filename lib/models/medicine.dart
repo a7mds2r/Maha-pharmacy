@@ -1,4 +1,5 @@
 import '../core/constants/app_constants.dart';
+import 'product_photos.dart';
 
 class Medicine {
   final String id;
@@ -19,6 +20,34 @@ class Medicine {
   final String tempConditionAr;
   final String tempConditionEn;
   final String imageUrl;
+
+  /// What the card shows: the verified pack photo when one exists, and the
+  /// drawn package only as a fallback for an id with no photo.
+  String get cardImage => productPhotoFiles[id] ?? packageAsset;
+
+  /// Generic package artwork for this product. A shared set of neutral
+  /// drawings, chosen by dosage form so the grid stays even, with a second
+  /// variant per form picked per product so a row of tablets is not the same
+  /// drawing repeated. No brand marks, no lettering.
+  String get packageAsset {
+    final d = '$dosage $packInfoAr $packInfoEn'.toLowerCase();
+    bool has(List<String> keys) => keys.any(d.contains);
+    String form;
+    if (has(['شراب', 'سائل', 'قطرة', 'سيرب', 'syrup', 'drop', 'liquid'])) {
+      form = 'bottle';
+    } else if (has(['كريم', 'مرهم', 'جل', 'لبوس', 'cream', 'ointment', 'gel', 'suppos'])) {
+      form = 'tube';
+    } else if (has(['فوار', 'أكياس', 'اكياس', 'مسحوق', 'sachet', 'powder', 'granules'])) {
+      form = 'sachet';
+    } else if (has(['قرص', 'أقراص', 'اقراص', 'كبسول', 'أمبول', 'امبول', 'tablet', 'capsule', 'blister'])) {
+      form = 'blister';
+    } else {
+      form = 'box';
+    }
+    final variant = id.codeUnits.fold<int>(0, (a, b) => a + b).isEven ? 'a' : 'b';
+    return 'assets/images/pack/${form}_$variant.jpg';
+  }
+
   final String descriptionAr;
   final String descriptionEn;
   final String dosageUsageAr;

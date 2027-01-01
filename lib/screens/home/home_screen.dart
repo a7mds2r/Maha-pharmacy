@@ -180,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           cat.icon,
                           size: 16,
                           color: isSelected
-                              ? AppColors.brandMagenta
+                              ? Colors.white
                               : AppColors.primary,
                         ),
                         label: Text(
@@ -189,18 +189,18 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isSelected
-                                ? AppColors.brandMagenta
+                                ? Colors.white
                                 : AppColors.onSurfaceVariant,
                           ),
                         ),
                         selected: isSelected,
-                        selectedColor: AppColors.brandMagenta.withValues(alpha: 0.12),
+                        selectedColor: AppColors.brandMagenta,
                         backgroundColor: AppColors.surfaceContainerLowest,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(100),
                           side: BorderSide(
                             color: isSelected
-                                ? AppColors.primary
+                                ? AppColors.brandMagenta
                                 : AppColors.outlineVariant
                                     .withValues(alpha: 0.4),
                           ),
@@ -286,244 +286,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Verified Community Reviews & Trust Section
-                _buildCommunityTrustSection(isArabic),
-                const SizedBox(height: 24),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  // Verified Community Reviews & Trust Section
-  Widget _buildCommunityTrustSection(bool isArabic) {
-    final reviews = [
-      {
-        'name': isArabic ? 'الحاج محمد البسيوني' : 'Haj Mohamed El-Basyouni',
-        'location': isArabic
-            ? 'قرية بساط كريم الدين (المسجد الكبير)'
-            : 'Besat Village (Grand Mosque)',
-        'rating': 5,
-        'comment': isArabic
-            ? 'ما شاء الله دكتورة مها قمة في الذوق والأمانة والدواء وصل لحد بيتنا في قرية بساط بسرعة ومعاملة محترمة جداً.'
-            : 'Outstanding care from Dr. Maha. Medicines delivered swiftly to our home in Besat Village with utmost honesty.',
-        'tag': isArabic
-            ? 'أدوية أصلية وتوصيل معتمد'
-            : 'Authentic Meds & Express',
-      },
-      {
-        'name': isArabic ? 'أستاذ أحمد متولي' : 'Prof. Ahmed Metwally',
-        'location': isArabic
-            ? 'مدرس - قرية بساط كريم الدين'
-            : 'Teacher - Besat Karim El-Din Village',
-        'rating': 5,
-        'comment': isArabic
-            ? 'خدمة ممتازة، الروشتة بتتراجع بدقة وأدوية الأنسولين بتوصل لحد بيتنا في بساط في أكياس تبريد محكمة. ربنا يبارك فيكم.'
-            : 'Excellent clinical review, cold-chain insulin packaging delivered right to our home in Besat. Great blessing.',
-        'tag': isArabic ? 'سلسلة تبريد دوائية معتمدة' : 'Cold Chain Certified',
-      },
-      {
-        'name': isArabic ? 'أم أحمد' : 'Om Ahmed',
-        'location': isArabic
-            ? 'قرية بساط كريم الدين (الشارع الرئيسي)'
-            : 'Besat Karim El-Din (Main St.)',
-        'rating': 5,
-        'comment': isArabic
-            ? 'تطبيق سهل ومريح جداً ودايماً كل الأدوية متوفرة وبتوصل بسرعة واستشارة الدكتورة بتطمن أهالي القرية.'
-            : 'Very convenient app. All medications available promptly with reassuring consultations for the village.',
-        'tag': isArabic ? 'استشارة صيدلانية معتمدة' : 'Clinical Consultation',
-      },
-      {
-        'name': isArabic ? 'د. إبراهيم خليل' : 'Dr. Ibrahim Khalil',
-        'location': isArabic
-            ? 'طبيب بشري • قرية بساط كريم الدين'
-            : 'Physician • Besat Karim El-Din Village',
-        'rating': 5,
-        'comment': isArabic
-            ? 'فخر لأهالي قرية بساط كريم الدين، دقة صيدلانية سريرية عالية في صرف الوصفات الطبية وأدوية أصلية 100%.'
-            : 'Pride of Besat Karim El-Din Village. High clinical standards and 100% authentic medications.',
-        'tag': isArabic ? 'ثقة الأطباء والمرضى' : 'Doctor Recommended',
-      },
-    ];
-
-    return Container(
-      margin: const EdgeInsets.only(top: 8, bottom: 10),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header: Overall Rating 5.0
-          Row(
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE6F4EA),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFCEEAD6)),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.star_rounded,
-                        color: Color(0xFFF9AB00), size: 18),
-                    SizedBox(width: 4),
-                    Text(
-                      '5.0',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isArabic
-                          ? 'تقييمات وثقة أهالي قرية بساط كريم الدين'
-                          : 'Besat Village Community Trust & Reviews',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF1E293B),
-                      ),
-                    ),
-                    Text(
-                      isArabic
-                          ? 'أكثر من 850 تقييم 5 نجوم معتمد'
-                          : 'Over 850 verified 5-star patient reviews',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFF0F9D58),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
-          const SizedBox(height: 12),
-
-          // Reviews List
-          ...reviews.map((rev) => Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFEEF2F6)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 14,
-                              backgroundColor:
-                                  AppColors.primary.withValues(alpha: 0.1),
-                              child: const Icon(Icons.person_rounded,
-                                  size: 16, color: AppColors.primary),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  rev['name'] as String,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1E293B),
-                                  ),
-                                ),
-                                Text(
-                                  rev['location'] as String,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    color: Color(0xFF64748B),
-                                  ),
-                                ),
-                              ],
-                              ),
-                            ),
-                          ],
-                          ),
-                        ),
-                        Row(
-                          children: List.generate(
-                            5,
-                            (index) => const Icon(
-                              Icons.star_rounded,
-                              size: 14,
-                              color: Color(0xFFF9AB00),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      rev['comment'] as String,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: Color(0xFF334155),
-                        height: 1.4,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE8F5E9),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        rev['tag'] as String,
-                        style: const TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF1B5E20),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
-        ],
       ),
     );
   }
@@ -619,10 +385,13 @@ class _HomeScreenState extends State<HomeScreen> {
           clipBehavior: Clip.none,
           children: [
             Material(
-              color: AppColors.surfaceContainerLowest,
-              shape: const CircleBorder(),
-              elevation: 1,
-              shadowColor: AppColors.shadowTint,
+              color: AppColors.primary.withValues(alpha: 0.07),
+              shape: CircleBorder(
+                side: BorderSide(
+                  color: AppColors.primary.withValues(alpha: 0.22),
+                ),
+              ),
+              elevation: 0,
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: () {
@@ -642,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 44,
                   child: Icon(
                     Icons.notifications_none_rounded,
-                    color: AppColors.onSurface,
+                    color: AppColors.primary,
                     size: 22,
                   ),
                 ),
@@ -691,6 +460,9 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               color: AppColors.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: AppColors.outlineVariant.withValues(alpha: 0.55),
+              ),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x0C105B45),
@@ -721,18 +493,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: AppColors.outline,
                   size: 22,
                 ),
-                suffixIcon: IconButton(
-                  icon: const Icon(
-                    Icons.mic_none_rounded,
-                    color: AppColors.onSurfaceVariant,
-                    size: 20,
-                  ),
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('البحث الصوتي جاهز')),
-                    );
-                  },
-                ),
                 hintText: context.tr('search_placeholder'),
                 hintStyle: const TextStyle(
                   fontSize: 13,
@@ -747,31 +507,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(width: 8),
 
-        // QR / Barcode Scanner button
-        Material(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(14),
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                      'تم تفعيل الماسح الضوئي لباركود علبة الدواء والروشتة'),
-                ),
-              );
-            },
-            child: const SizedBox(
-              width: 52,
-              height: 52,
-              child: Icon(
-                Icons.qr_code_scanner_rounded,
-                color: AppColors.tertiaryFixed,
-                size: 24,
-              ),
-            ),
-          ),
-        ),
+        // QR scanner hidden until it actually scans: a button that only
+        // claims to have scanned is worse than no button.
       ],
     );
   }

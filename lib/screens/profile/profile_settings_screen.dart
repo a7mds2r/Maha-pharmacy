@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,122 +7,10 @@ import '../../core/utils/whatsapp_helper.dart';
 import '../../state/app_state.dart';
 import '../../state/order_state.dart';
 import '../../widgets/pharmacy_logo.dart';
-import '../admin/admin_dashboard_screen.dart';
 import '../onboarding/onboarding_screen.dart';
 
 class ProfileSettingsScreen extends StatelessWidget {
   const ProfileSettingsScreen({super.key});
-
-  // PIN for the local pharmacist-dashboard preview, set at build time:
-  //   flutter run --dart-define=ADMIN_PREVIEW_PIN=your-pin
-  // This is NOT a security control. The value ships inside the app, so anyone
-  // holding a build can read it. The dashboard behind it renders demo data
-  // only; real orders reach the pharmacy through Telegram.
-  static const String _adminPreviewPin =
-      String.fromEnvironment('ADMIN_PREVIEW_PIN');
-
-  void _showAdminPinDialog(BuildContext context, AppState appState) {
-    final pinController = TextEditingController();
-    final isArabic = appState.isArabic;
-
-    showDialog(
-      context: context,
-      builder: (dialogCtx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        backgroundColor: AppColors.surfaceContainerLowest,
-        title: Row(
-          children: [
-            const Icon(Icons.security_rounded,
-                color: AppColors.primary, size: 24),
-            const SizedBox(width: 8),
-            Text(
-              isArabic
-                  ? 'معاينة لوحة الصيدلي (بيانات تجريبية)'
-                  : 'Pharmacist dashboard preview (demo data)',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.onSurface),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isArabic
-                  ? 'دي معاينة محلية للوحة الصيدلي، مش بوابة آمنة: اللي جواها بيانات تجريبية، والطلبات الحقيقية بتوصل على تليجرام. الرمز بيتحدد وقت البناء (ADMIN_PREVIEW_PIN).'
-                  : 'Local preview of the pharmacist dashboard, not a security gate: it shows demo data and real orders arrive in Telegram. The PIN is set at build time (ADMIN_PREVIEW_PIN).',
-              style: const TextStyle(
-                  fontSize: 12, color: AppColors.onSurfaceVariant),
-            ),
-            const SizedBox(height: 14),
-            TextField(
-              controller: pinController,
-              obscureText: true,
-              keyboardType: TextInputType.number,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: 'PIN Code',
-                border:
-                    OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                prefixIcon: const Icon(Icons.lock_outline_rounded),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(isArabic ? 'إلغاء' : 'Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.brandMagenta,
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () {
-              if (_adminPreviewPin.isEmpty) {
-                Navigator.pop(dialogCtx);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: AppColors.error,
-                    content: Text(
-                      isArabic
-                          ? 'المعاينة مش مفعّلة في البناء ده. ابنِ التطبيق بـ --dart-define=ADMIN_PREVIEW_PIN=الرمز.'
-                          : 'Preview is not enabled in this build. Build with --dart-define=ADMIN_PREVIEW_PIN=your-pin.',
-                    ),
-                  ),
-                );
-                return;
-              }
-              if (pinController.text.trim() == _adminPreviewPin) {
-                Navigator.pop(dialogCtx);
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                      builder: (_) => const AdminDashboardScreen()),
-                );
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: AppColors.error,
-                    content: Text(
-                      isArabic
-                          ? 'الرمز غير صحيح! حاول مجدداً.'
-                          : 'Invalid PIN!',
-                    ),
-                  ),
-                );
-              }
-            },
-            child: Text(
-              isArabic ? 'دخول' : 'Access',
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   void _showPrivacyPolicy(BuildContext context, bool isArabic) {
     showModalBottomSheet(
@@ -598,7 +485,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     // that cannot change anything only invites a dead tap.
                     const Divider(height: 1, indent: 56),
                     SwitchListTile(
-                      activeThumbColor: AppColors.primary,
+                      activeThumbColor: AppColors.brandMagenta,
                       secondary: const Icon(Icons.notifications_active_outlined,
                           color: AppColors.primary),
                       title: Text(
@@ -612,7 +499,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     ),
                     const Divider(height: 1, indent: 56),
                     SwitchListTile(
-                      activeThumbColor: AppColors.primary,
+                      activeThumbColor: AppColors.brandMagenta,
                       secondary: const Icon(Icons.contrast_rounded,
                           color: AppColors.primary),
                       title: Text(
@@ -666,74 +553,6 @@ class ProfileSettingsScreen extends StatelessWidget {
               ),
             const SizedBox(height: 24),
 
-              // 5. Pharmacist Admin Portal Entry (Visible only in debug/development mode)
-              if (kDebugMode || _adminPreviewPin.isNotEmpty) ...[
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.tertiaryFixed.withValues(alpha: 0.35),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.tertiaryFixedDim),
-                  ),
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(Icons.admin_panel_settings_rounded,
-                            color: AppColors.tertiaryFixed, size: 24),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isArabic
-                                  ? 'لوحة تحكم الصيدلي'
-                                  : 'Pharmacist Admin Dashboard',
-                              style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primary),
-                            ),
-                            Text(
-                              isArabic
-                                  ? 'معاينة محلية ببيانات تجريبية (وضع التطوير فقط)'
-                                  : 'Local preview with demo data (development builds only)',
-                              style: const TextStyle(
-                                  fontSize: 11,
-                                  color: AppColors.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        width: 64,
-                        child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandMagenta,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                        ),
-                        onPressed: () => _showAdminPinDialog(context, appState),
-                        child: Text(
-                          isArabic ? 'فتح' : 'Open',
-                          style: const TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 28),
-              ],
 
               // Official Brand Identity & Signature
               Center(
@@ -764,8 +583,8 @@ class ProfileSettingsScreen extends StatelessWidget {
               Center(
                 child: Text(
                   isArabic
-                      ? 'الترخيص الصيدلاني: SP-49201 • قرية بساط كريم الدين'
-                      : 'Pharmacy License: SP-49201 • Besat Karim El-Din Village',
+                      ? 'صيدلية د. مها أحمد سليمان • قرية بساط كريم الدين'
+                      : 'Dr. Maha Ahmed Soliman Pharmacy • Besat Karim El-Din',
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,

@@ -30,21 +30,22 @@ class PharmacyLogo extends StatelessWidget {
     // 1. Monochrome brand mark. The magenta artwork stays on the app icon and
     // the splash; inside the app the mark is a single calm tone so it sits on
     // a white header without reading as a heavy block.
-    final markTone = isDark ? Colors.white : const Color(0xFF23282D);
-    final emblem = ColorFiltered(
-      colorFilter: ColorFilter.mode(markTone, BlendMode.srcIn),
+    // The pharmacy's own artwork, used exactly as supplied: no tint, no
+    // recolour, no crop to the mark. Only the corner radius is chrome.
+    final emblem = ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.2),
       child: Image.asset(
-        'assets/images/maha_pharmacy_mark_white.png',
+        'assets/images/maha_pharmacy_official_artwork.jpg',
         width: size,
         height: size,
         fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => Image.asset(
-          'assets/images/maha_pharmacy_logo_white.png',
+          'assets/images/maha_pharmacy_official_artwork.jpg',
           width: size,
           height: size,
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => Icon(Icons.local_pharmacy_rounded,
-              size: size * 0.8, color: markTone),
+              size: size * 0.8, color: AppColors.primary),
         ),
       ),
     );
@@ -61,12 +62,12 @@ class PharmacyLogo extends StatelessWidget {
       return ClipRRect(
         borderRadius: BorderRadius.circular(size * 0.18),
         child: Image.asset(
-          'assets/images/maha_pharmacy_official_logo_rounded.png',
+          'assets/images/maha_pharmacy_official_artwork.jpg',
           width: size * 2.2,
           height: size * 2.2,
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => Image.asset(
-            'assets/images/maha_pharmacy_official_logo.png',
+            'assets/images/maha_pharmacy_official_artwork.jpg',
             width: size * 2.2,
             height: size * 2.2,
             fit: BoxFit.contain,
@@ -89,12 +90,12 @@ class PharmacyLogo extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(size * 0.18),
             child: Image.asset(
-              'assets/images/maha_pharmacy_official_logo_rounded.png',
+              'assets/images/maha_pharmacy_official_artwork.jpg',
               width: size * 2.2,
               height: size * 2.2,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Image.asset(
-                'assets/images/maha_pharmacy_official_logo.png',
+                'assets/images/maha_pharmacy_official_artwork.jpg',
                 width: size * 2.2,
                 height: size * 2.2,
                 fit: BoxFit.contain,

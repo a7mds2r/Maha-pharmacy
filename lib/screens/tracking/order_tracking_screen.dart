@@ -347,7 +347,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             borderRadius: BorderRadius.circular(100),
                           ),
                           child: Text(
-                            isArabic ? 'تم الفحص' : 'Reviewed',
+                            isArabic
+                                ? (order.currentStageIndex >= 2
+                                    ? 'تم الفحص'
+                                    : 'قيد المراجعة')
+                                : (order.currentStageIndex >= 2
+                                    ? 'Reviewed'
+                                    : 'In review'),
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,

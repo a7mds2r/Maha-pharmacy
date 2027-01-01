@@ -1,5 +1,4 @@
 import 'cart_item.dart';
-import 'medicine.dart';
 
 class OrderStage {
   final int stageNumber;
@@ -244,41 +243,4 @@ class PharmacyOrder {
         fulfillmentType: fulfillmentType,
       );
 
-  static PharmacyOrder createSampleActiveOrder() {
-    return PharmacyOrder(
-      id: 'ord-9482',
-      orderNumber: 'MH-9482',
-      items: [
-        CartItem(
-          medicine: Medicine.sampleCatalog[0],
-          quantity: 1,
-        ),
-        CartItem(
-          medicine: Medicine.sampleCatalog[1],
-          quantity: 1,
-        ),
-      ],
-      subtotal: 125.00,
-      deliveryFee: 15.0,
-      total: 140.00,
-      patientName: 'أحمد صقر',
-      patientPhone: '01034677545',
-      deliveryAddress: 'قرية بساط كريم الدين - بجوار المسجد الكبير',
-      fulfillmentType: 'home',
-      paymentMethod: 'cash',
-      createdAt: DateTime.now().subtract(const Duration(minutes: 15)),
-      estimatedArrivalAr: 'الوصول المتوقع: 20 دقيقة',
-      estimatedArrivalEn: 'Est. Arrival: 20 mins',
-      currentStageIndex: 1,
-      requiresAction: false,
-      actionTitleAr: null,
-      actionTitleEn: null,
-      actionDescAr: null,
-      actionDescEn: null,
-      prescriptionImageUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800',
-      internalPharmacistNotes: 'روشتة كشف دوري، الحفظ مبرد مع إرشادات الاستخدام.',
-      isPharmacistApproved: true,
-      stages: realisticStages(activeIndex: 1, fulfillmentType: 'home'),
-    );
-  }
 }

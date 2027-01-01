@@ -17,6 +17,7 @@ class AppLocalizations {
     'ar': {
       // General & Header
       'app_name': 'صيدلية د. مها سليمان',
+      'app_name_short': 'صيدلية د. مها',
       'app_subtitle': 'قرية بساط كريم الدين',
       'branch_name': 'صيدلية د/ مها أحمد سليمان • قرية بساط كريم الدين',
       'greeting': 'صيدلية د. مها أحمد سليمان',
@@ -120,7 +121,7 @@ class AppLocalizations {
       'item_added_to_cart': 'تمت إضافة الصنف إلى سلة المشتريات',
 
       // Prescription Upload
-      'rx_desk_active': 'فريق التدقيق الصيدلي متصل الآن',
+      'rx_desk_active': 'فريق التدقيق الصيدلي بيراجع الروشتة',
       'rx_desk_desc':
           'ارفع وصفتك الطبية ليقوم الصيدلي بالتحقق منها وتأكيد التوفر خلال دقائق، والتأكد من سلامة الجرعات والتعارضات الدوائية.',
       'step_1_attach': '1. إرفاق الوصفة الطبية',
@@ -131,7 +132,7 @@ class AppLocalizations {
       'gallery_upload_sub': 'ملفات إلكترونية وصور',
       'retake': 'إعادة التقاط',
       'remove': 'حذف',
-      'prescription_verified_badge': 'صورة واضحة وموثقة',
+      'prescription_verified_badge': 'ملف مرفق',
       'step_2_details': '2. تفاصيل المريض والتأمين',
       'patient_name_label': 'اسم المريض بالكامل',
       'insurance_num_label': 'رقم بطاقة التأمين (اختياري)',
@@ -174,7 +175,7 @@ class AppLocalizations {
       'patient_label': 'المريض/المريضة:',
       'supervising_pharmacist': 'الصيدلانية المسؤولة',
       'pharmacist_name': 'د. مها أحمد سليمان',
-      'license_num': 'ترخيص #SP-49201',
+      'license_num': 'تحت إشراف الصيدلي المسؤول',
       'journey_title': 'مسار التتبع الصيدلاني',
       'stage_count': 'المرحلة 4 من 8',
       'stage_received': 'تم الاستلام',
@@ -206,6 +207,7 @@ class AppLocalizations {
     'en': {
       // General & Header
       'app_name': 'Dr. Maha Pharmacy',
+      'app_name_short': 'Dr. Maha',
       'app_subtitle': 'Besat Karim El-Din Village',
       'branch_name': 'Dr. Maha Pharmacy • Besat Karim El-Din Village',
       'greeting': 'Dr. Maha Pharmacy',
@@ -312,7 +314,7 @@ class AppLocalizations {
       'item_added_to_cart': 'Item added to your basket',
 
       // Prescription Upload
-      'rx_desk_active': 'Clinical Review Desk Active',
+      'rx_desk_active': 'Prescriptions are reviewed by the pharmacist',
       'rx_desk_desc':
           'Upload your prescription or insurance approval. Our clinical team reviews dosage, interactions, and verifies genuine stock in real-time.',
       'step_1_attach': '1. Add Prescription Document',
@@ -323,7 +325,7 @@ class AppLocalizations {
       'gallery_upload_sub': 'e-Prescriptions & docs',
       'retake': 'Retake',
       'remove': 'Remove',
-      'prescription_verified_badge': 'Scan Verified',
+      'prescription_verified_badge': 'File attached',
       'step_2_details': '2. Patient & Insurance Details',
       'patient_name_label': 'Full Patient Name',
       'insurance_num_label': 'Insurance Card Number (Optional)',
@@ -367,7 +369,7 @@ class AppLocalizations {
       'patient_label': 'Patient:',
       'supervising_pharmacist': 'Head Pharmacist',
       'pharmacist_name': 'Dr. Maha Ahmed Soliman',
-      'license_num': 'Lic #SP-49201',
+      'license_num': 'Under the supervising pharmacist',
       'journey_title': 'Clinical Order Journey',
       'stage_count': 'Stage 4 of 8',
       'stage_received': 'Order Received',

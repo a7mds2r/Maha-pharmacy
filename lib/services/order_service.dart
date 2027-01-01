@@ -123,6 +123,37 @@ class OrderService {
   static Future<PrescriptionUploadResult> uploadPrescriptionImage({
     required String orderId,
     required File imageFile,
+  }) {
+    final filename = imageFile.path.split(Platform.pathSeparator).last;
+    final ext = filename.contains('.') ? filename.split('.').last.toLowerCase() : 'jpg';
+    String subType = 'jpeg';
+    if (ext == 'png') {
+      subType = 'png';
+    } else if (ext == 'webp') {
+      subType = 'webp';
+    } else if (ext == 'gif') {
+      subType = 'gif';
+    } else if (ext == 'bmp') {
+      subType = 'bmp';
+    } else if (ext == 'heic' || ext == 'heif') {
+      subType = 'heic';
+    }
+    return uploadPrescriptionFile(
+      orderId: orderId,
+      file: imageFile,
+      mimeType: 'image/$subType',
+      fallbackName: filename.isEmpty ? 'prescription.jpg' : filename,
+    );
+  }
+
+  /// Upload any accepted prescription file. A PDF goes up as a document with
+  /// its own type; the server sniffs the bytes either way and does not trust
+  /// this header.
+  static Future<PrescriptionUploadResult> uploadPrescriptionFile({
+    required String orderId,
+    required File file,
+    required String mimeType,
+    String? fallbackName,
   }) async {
     try {
       final request = http.MultipartRequest(
@@ -134,28 +165,21 @@ class OrderService {
       request.headers['Authorization'] = 'Bearer ${SupabaseConfig.anonKey}';
       request.fields['order_id'] = orderId;
 
-      final fileBytes = await imageFile.readAsBytes();
-      final filename = imageFile.path.split(Platform.pathSeparator).last;
-      
-      final ext = filename.contains('.') ? filename.split('.').last.toLowerCase() : 'jpg';
-      String subType = 'jpeg';
-      if (ext == 'png') {
-        subType = 'png';
-      } else if (ext == 'webp') {
-        subType = 'webp';
-      } else if (ext == 'gif') {
-        subType = 'gif';
-      } else if (ext == 'bmp') {
-        subType = 'bmp';
-      } else if (ext == 'heic' || ext == 'heif') {
-        subType = 'heic';
-      }
+      final fileBytes = await file.readAsBytes();
+      final pickedName = file.path.split(Platform.pathSeparator).last;
+      final filename = pickedName.isEmpty
+          ? (fallbackName ?? 'prescription')
+          : pickedName;
+
+      final parts = mimeType.split('/');
+      final type = parts.isNotEmpty ? parts.first : 'application';
+      final subType = parts.length > 1 ? parts[1] : 'octet-stream';
 
       final multipartFile = http.MultipartFile.fromBytes(
         'file',
         fileBytes,
-        filename: filename.isEmpty ? 'prescription.jpg' : filename,
-        contentType: MediaType('image', subType),
+        filename: filename,
+        contentType: MediaType(type, subType),
       );
 
       request.files.add(multipartFile);
@@ -178,10 +202,10 @@ class OrderService {
         );
       }
     } catch (e) {
-      debugPrint('OrderService.uploadPrescriptionImage error: $e');
+      debugPrint('OrderService.uploadPrescriptionFile error: $e');
       return PrescriptionUploadResult(
         success: false,
-        errorMessage: 'خطأ أثناء رفع الصورة: $e',
+        errorMessage: 'خطأ أثناء رفع الملف: $e',
       );
     }
   }

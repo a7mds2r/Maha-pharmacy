@@ -10,7 +10,6 @@ class AppState extends ChangeNotifier {
   final bool _isVip = true;
 
   bool _hasCompletedOnboarding = true;
-  bool _isAdminMode = false;
   bool _highContrast = false;
   double _fontScale = 1.0;
   bool _notificationsEnabled = true;
@@ -24,7 +23,6 @@ class AppState extends ChangeNotifier {
   bool get isVip => _isVip;
 
   bool get hasCompletedOnboarding => _hasCompletedOnboarding;
-  bool get isAdminMode => _isAdminMode;
   bool get highContrast => _highContrast;
   double get fontScale => _fontScale;
   bool get notificationsEnabled => _notificationsEnabled;
@@ -60,11 +58,6 @@ class AppState extends ChangeNotifier {
 
   void setOnboardingCompleted(bool completed) {
     _hasCompletedOnboarding = completed;
-    notifyListeners();
-  }
-
-  void setAdminMode(bool isAdmin) {
-    _isAdminMode = isAdmin;
     notifyListeners();
   }
 

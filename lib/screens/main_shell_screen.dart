@@ -134,9 +134,7 @@ class MainShellScreen extends StatelessWidget {
           vertical: 5,
         ),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.brandMagenta.withValues(alpha: 0.12)
-              : Colors.transparent,
+          color: isSelected ? AppColors.brandMagenta : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
@@ -148,7 +146,7 @@ class MainShellScreen extends StatelessWidget {
                 Icon(
                   isSelected ? activeIcon : icon,
                   size: 21,
-                  color: isSelected ? AppColors.brandMagenta : AppColors.outline,
+                  color: isSelected ? Colors.white : AppColors.outline,
                 ),
                 if (badgeCount > 0)
                   Positioned(
@@ -193,7 +191,7 @@ class MainShellScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.brandMagenta,
+                  color: Colors.white,
                 ),
               ),
             ],

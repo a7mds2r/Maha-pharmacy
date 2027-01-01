@@ -17,11 +17,13 @@ import 'package:maha_pharmacy/core/localization/app_localizations.dart';
 import 'package:maha_pharmacy/core/theme/app_theme.dart';
 import 'package:maha_pharmacy/models/cart_item.dart';
 import 'package:maha_pharmacy/models/medicine.dart';
+import 'package:maha_pharmacy/models/product_photos.dart';
 import 'package:maha_pharmacy/models/occasion.dart';
 import 'package:maha_pharmacy/models/order.dart';
-import 'package:maha_pharmacy/screens/admin/admin_dashboard_screen.dart';
 import 'package:maha_pharmacy/screens/main_shell_screen.dart';
 import 'package:maha_pharmacy/screens/prescription/prescription_upload_screen.dart';
+import 'package:maha_pharmacy/services/prescription_image.dart';
+import 'package:maha_pharmacy/services/prescription_pdf.dart';
 import 'package:maha_pharmacy/screens/product_details/product_details_screen.dart';
 import 'package:maha_pharmacy/screens/profile/profile_settings_screen.dart';
 import 'package:maha_pharmacy/state/app_state.dart';
@@ -33,7 +35,7 @@ import 'package:maha_pharmacy/state/order_state.dart';
 const _fontDir = '/tmp/fonts';
 const _family = 'IBM Plex Sans Arabic';
 const _imageMap = '/tmp/med-images/map.json';
-const _logoAsset = 'assets/images/maha_pharmacy_official_logo_rounded.png';
+const _logoAsset = 'assets/images/maha_pharmacy_official_artwork.jpg';
 
 Map<String, String> _files = {};
 
@@ -142,7 +144,10 @@ class _PhotoResponse implements HttpClientResponse {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+bool _failImages = false;
+
 List<int>? _bytesFor(Uri uri) {
+  if (_failImages) return null;
   final key = uri.toString();
   // Any unknown URL gets a real product photo, so a screen never renders a
   // broken-image box just because the sample catalogue changed.
@@ -179,7 +184,7 @@ PharmacyOrder _demoOrder() {
   );
 }
 
-ThemeData _theme() => AppTheme.darkTheme('ar');
+ThemeData _theme() => AppTheme.lightTheme('ar');
 
 Widget _app(
   Widget home, {
@@ -245,8 +250,8 @@ void main() {
     double scrollBy = 0,
     Occasion? occasion,
   }) async {
-    tester.view.physicalSize = const Size(780, 1688);
-    tester.view.devicePixelRatio = 2.0;
+    tester.view.physicalSize = const Size(1080, 2337);
+    tester.view.devicePixelRatio = 1080 / 390;
     addTearDown(tester.view.reset);
 
     final appState = AppState();
@@ -288,9 +293,36 @@ void main() {
     await tester.runAsync(() async {
       final ctx = tester.element(find.byType(MaterialApp));
       await precacheImage(const AssetImage(_logoAsset), ctx);
+      // Any local photo seeded into a screen (the picked-prescription state).
+      for (final demo in [
+        File('tool/demo/prescription-picked.webp'),
+        File('tool/demo/prescription-original.png'),
+      ]) {
+        if (demo.existsSync()) {
+          try {
+            await precacheImage(FileImage(demo), ctx);
+          } catch (_) {}
+        }
+      }
+      // Every verified pack photo, so a card in a golden shows the real
+      // product rather than an unresolved asset placeholder.
+      for (final photo in productPhotoFiles.values) {
+        try {
+          await precacheImage(AssetImage(photo), ctx);
+        } catch (_) {}
+      }
       for (final asset in const [
-        'assets/images/maha_pharmacy_mark_white.png',
-        'assets/images/maha_pharmacy_logo_white.png',
+        'assets/images/maha_pharmacy_official_artwork.jpg',
+        'assets/images/pack/box_a.jpg',
+        'assets/images/pack/box_b.jpg',
+        'assets/images/pack/blister_a.jpg',
+        'assets/images/pack/blister_b.jpg',
+        'assets/images/pack/bottle_a.jpg',
+        'assets/images/pack/bottle_b.jpg',
+        'assets/images/pack/tube_a.jpg',
+        'assets/images/pack/tube_b.jpg',
+        'assets/images/pack/sachet_a.jpg',
+        'assets/images/pack/sachet_b.jpg',
       ]) {
         try {
           await precacheImage(AssetImage(asset), ctx);
@@ -348,14 +380,30 @@ void main() {
     await shoot(t, '03-catalog', const MainShellScreen(), tab: 1);
   });
 
+  testWidgets('catalog grid scrolled', (t) async {
+    await shoot(t, '03c-catalog-grid', const MainShellScreen(),
+        tab: 1, scrollBy: 760);
+  });
+
+  testWidgets('catalog without images', (t) async {
+    _failImages = true;
+    await shoot(t, '03b-catalog-noimg', const MainShellScreen(), tab: 1);
+    _failImages = false;
+  });
+
   testWidgets('cart', (t) async {
     await shoot(t, '04-cart', const MainShellScreen(),
         tab: 2, withCart: true);
   });
 
+  testWidgets('cart banner', (t) async {
+    await shoot(t, '04d-cart-banner', const MainShellScreen(),
+        tab: 2, withCart: true, bigCart: true);
+  });
+
   testWidgets('cart free delivery', (t) async {
     await shoot(t, '04c-cart-free', const MainShellScreen(),
-        tab: 2, withCart: true, bigCart: true, fillPhone: true, scrollBy: 1500);
+        tab: 2, withCart: true, bigCart: true, fillPhone: true);
   });
 
   testWidgets('cart filled', (t) async {
@@ -377,6 +425,55 @@ void main() {
     await shoot(t, '07-prescription', const PrescriptionUploadScreen());
   });
 
+  // Picked-photo state: real files, and the byte counts are the real measured
+  // sizes of those files through the same WebP q80 settings the app uses.
+  testWidgets('prescription picked', (t) async {
+    final picked = File('tool/demo/prescription-picked.webp');
+    final original = File('tool/demo/prescription-original.png');
+    // File I/O has to happen outside the fake-async zone or the test hangs.
+    late int pickedBytes;
+    late int originalBytes;
+    await t.runAsync(() async {
+      pickedBytes = await picked.length();
+      originalBytes = await original.length();
+    });
+    await shoot(
+      t,
+      '07b-prescription-picked',
+      PrescriptionUploadScreen(
+        debugSeededPhoto: PrescriptionPhoto(
+          file: picked,
+          originalFile: original,
+          bytes: pickedBytes,
+          originalBytes: originalBytes,
+          extension: 'webp',
+          compressed: true,
+        ),
+      ),
+    );
+  });
+
+  // PDF state: a real PDF file, so the size shown is the file's own size and
+  // the thumbnail is the document tile rather than a broken image.
+  testWidgets('prescription pdf', (t) async {
+    final pdfFile = File('tool/demo/prescription-sample.pdf');
+    late int pdfBytes;
+    await t.runAsync(() async {
+      pdfBytes = await pdfFile.length();
+    });
+    await shoot(
+      t,
+      '07c-prescription-pdf',
+      PrescriptionUploadScreen(
+        debugSeededPdf: PrescriptionPdf(
+          file: pdfFile,
+          bytes: pdfBytes,
+          name: 'prescription-sample.pdf',
+        ),
+      ),
+    );
+  });
+
   testWidgets('profile', (t) async {
     await shoot(t, '08-profile', const ProfileSettingsScreen());
   });
@@ -394,7 +491,4 @@ void main() {
         ));
   });
 
-  testWidgets('admin', (t) async {
-    await shoot(t, '09-admin', const AdminDashboardScreen());
-  });
 }

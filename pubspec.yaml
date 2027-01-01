@@ -24,6 +24,9 @@ dependencies:
 
   geolocator: ^13.0.2
   url_launcher: ^6.3.3
+  flutter_image_compress: 2.5.1
+  file_selector: ^1.1.0
+  share_plus: ^13.3.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -33,7 +36,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/images/maha_pharmacy_logo_white.png
+    - assets/images/pack/
+    - assets/photos/
   fonts:
     - family: IBMPlexSansArabic
       fonts:

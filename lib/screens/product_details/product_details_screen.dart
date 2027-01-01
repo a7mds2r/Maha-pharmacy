@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/localization/app_localizations.dart';
@@ -25,7 +26,6 @@ class ProductDetailsScreen extends StatefulWidget {
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _quantity = 1;
-  bool _isFavorite = false;
 
   void _showLeafletDialog(BuildContext context, bool isArabic) {
     final med = widget.medicine;
@@ -164,8 +164,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
-                            child: Image.network(
-                              med.imageUrl,
+                            child: Image.asset(
+                              med.cardImage,
                               width: 52,
                               height: 52,
                               fit: BoxFit.contain,
@@ -563,50 +563,16 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               shape: const CircleBorder(),
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: () {
-                  setState(() => _isFavorite = !_isFavorite);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      duration: const Duration(milliseconds: 1200),
-                      content: Text(
-                        _isFavorite
-                            ? (isArabic
-                                ? 'تمت الإضافة إلى المفضلة'
-                                : 'Added to favorites')
-                            : (isArabic
-                                ? 'تم الحذف من المفضلة'
-                                : 'Removed from favorites'),
-                      ),
-                    ),
-                  );
-                },
-                child: SizedBox(
-                  width: 38,
-                  height: 38,
-                  child: Icon(
-                    _isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    color: _isFavorite ? AppColors.error : AppColors.primary,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Material(
-              color: AppColors.surfaceContainerLow,
-              shape: const CircleBorder(),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isArabic
-                            ? 'تم نسخ رابط الصنف للمشاركة'
-                            : 'Product link copied to clipboard',
-                      ),
+                onTap: () async {
+                  final name =
+                      isArabic ? widget.medicine.nameAr : widget.medicine.nameEn;
+                  final price =
+                      '${widget.medicine.price.money} ${context.tr('currency')}';
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text: isArabic
+                          ? '$name — $price\nمن صيدلية د. مها، بساط كريم الدين'
+                          : '$name — $price\nFrom Dr. Maha Pharmacy, Besat Karim El-Din',
                     ),
                   );
                 },
@@ -684,18 +650,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       padding: const EdgeInsets.all(12),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          medicine.imageUrl,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) => const Center(
-                            child: Icon(
-                              Icons.medication_rounded,
-                              size: 72,
-                              color: AppColors.secondary,
-                            ),
-                          ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.medication_rounded,
+                          size: 72,
+                          color: AppColors.secondary,
                         ),
                       ),
                     ),
@@ -1100,7 +1059,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               // Consult Pharmacist Button
               IconButton(
                 style: IconButton.styleFrom(
-                  backgroundColor: AppColors.secondaryContainer,
+                  backgroundColor:
+                      AppColors.brandMagenta.withValues(alpha: 0.12),
                   minimumSize: const Size(48, 48),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -1109,7 +1069,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 onPressed: () => _showConsultPharmacistSheet(context, isArabic),
                 icon: const Icon(
                   Icons.support_agent_rounded,
-                  color: AppColors.primary,
+                  color: AppColors.brandMagenta,
                   size: 22,
                 ),
               ),

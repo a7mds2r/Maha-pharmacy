@@ -46,20 +46,39 @@ class _CartScreenState extends State<CartScreen> {
 
       setState(() {
         _isLocating = false;
-        _isLocationShared = true;
+        // Only a real fix is shared. If the position could not be read the
+        // field stays empty and the customer is told, rather than being sent a
+        // made-up coordinate the pharmacist would trust.
         if (pos != null) {
+          _isLocationShared = true;
           _gpsCoordinates =
               '${pos.latitude.toStringAsFixed(6)}, ${pos.longitude.toStringAsFixed(6)}';
           _addressController.text = isArabic
               ? 'قرية بساط كريم الدين - موقع GPS مباشر: $_gpsCoordinates'
               : 'Besat Karim El-Din Village - Live GPS: $_gpsCoordinates';
         } else {
-          _gpsCoordinates = '31.183400, 31.542000';
-          _addressController.text = isArabic
-              ? 'قرية بساط كريم الدين (GPS: 31.183400, 31.542000) - الشارع الرئيسي'
-              : 'Besat Karim El-Din Village (GPS: 31.183400, 31.542000) - Main Street';
+          _isLocationShared = false;
+          _gpsCoordinates = null;
         }
       });
+
+      if (pos == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            content: Text(
+              isArabic
+                  ? 'مش قادرين نقرأ موقعك. اكتب العنوان بالتفصيل أو جرّب تاني.'
+                  : 'We could not read your location. Type the address or try again.',
+              style: const TextStyle(color: Colors.white, fontSize: 12.5),
+            ),
+          ),
+        );
+        return;
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -118,7 +137,7 @@ class _CartScreenState extends State<CartScreen> {
       return;
     }
 
-    if (phone.isEmpty || phone.length < 10) {
+    if (phone.isEmpty || phone.length < 11) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: AppColors.error,
@@ -207,26 +226,54 @@ class _CartScreenState extends State<CartScreen> {
       stages: PharmacyOrder.default8Stages(activeIndex: 1),
     );
 
-    // Place order in OrderState immediately & clear cart
-    orderState.placeNewOrder(newOrder);
-    cartState.clearCart();
-
-    // 2. Dispatch Background Network Call to Supabase & Telegram
-    _dispatchBackgroundCartOrder(
-      orderState: orderState,
-      name: name,
-      phone: phone,
-      fulfillmentType: _fulfillmentType,
-      fullAddress: fullAddress,
-      paymentMethod: _selectedPaymentMethod,
+    // Submit first, confirm second. The customer is told the order succeeded
+    // only after the server accepted it; a failure keeps the cart intact and
+    // offers a retry instead of a confirmation for an order nobody received.
+    final result = await OrderService.submitOrder(
+      customerName: name,
+      customerPhone: phone,
+      orderType: _fulfillmentType,
+      deliveryAddress: fullAddress,
+      customerNotes: 'الدفع: $_selectedPaymentMethod',
       items: cartItemsList,
-      localOrder: newOrder,
+      idempotencyKey:
+          'cart_${newOrder.createdAt.millisecondsSinceEpoch}_$phone',
     );
 
-    // 3. Smooth 1.2s delay for instant confirmation feeling
-    await Future.delayed(const Duration(milliseconds: 1200));
-
     if (!mounted) return;
+
+    if (!result.success || result.orderId == null) {
+      setState(() => _isPlacingOrder = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 8),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Text(
+            isArabic
+                ? 'لم يتم إرسال طلبك. لم يصل للصيدلية، وسلتك كما هي. جرّب تاني.'
+                : 'Your order was not sent. The pharmacy did not receive it and your cart is unchanged. Please try again.',
+            style: const TextStyle(color: Colors.white, fontSize: 12.5),
+          ),
+          action: SnackBarAction(
+            label: isArabic ? 'إعادة المحاولة' : 'Retry',
+            textColor: const Color(0xFFFFD9D9),
+            onPressed: () => _confirmAndPlaceOrder(cartState, orderState, isArabic),
+          ),
+        ),
+      );
+      return;
+    }
+
+    orderState.placeNewOrder(newOrder);
+    orderState.attachServerOrder(
+      localOrderId: newOrder.id,
+      serverOrderId: result.orderId!,
+      serverOrderNumber: result.orderNumber ?? newOrder.orderNumber,
+    );
+    cartState.clearCart();
     setState(() => _isPlacingOrder = false);
 
     // Show floating confirmation SnackBar
@@ -244,8 +291,8 @@ class _CartScreenState extends State<CartScreen> {
             Expanded(
               child: Text(
                 isArabic
-                    ? 'تم تأكيد طلبك #$instantOrderNumber، جاري التجهيز والتوصيل مباشرة'
-                    : 'Order #$instantOrderNumber confirmed, preparing for direct delivery',
+                    ? 'تم تأكيد طلبك #${newOrder.orderNumber}، جاري التجهيز والتوصيل مباشرة'
+                    : 'Order #${newOrder.orderNumber} confirmed, preparing for direct delivery',
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -260,42 +307,6 @@ class _CartScreenState extends State<CartScreen> {
 
     // Automatically navigate immediately to Tab 3 (التتبع) to show the live order tracker!
     Provider.of<AppState>(context, listen: false).setTab(3);
-  }
-
-  void _dispatchBackgroundCartOrder({
-    required OrderState orderState,
-    required String name,
-    required String phone,
-    required String fulfillmentType,
-    required String fullAddress,
-    required String paymentMethod,
-    required List<CartItem> items,
-    required PharmacyOrder localOrder,
-  }) async {
-    try {
-      final result = await OrderService.submitOrder(
-        customerName: name,
-        customerPhone: phone,
-        orderType: fulfillmentType,
-        deliveryAddress: fullAddress,
-        customerNotes: 'الدفع: $paymentMethod',
-        items: items,
-        idempotencyKey:
-            'cart_${localOrder.createdAt.millisecondsSinceEpoch}_$phone',
-      );
-
-      if (result.success && result.orderId != null) {
-        orderState.attachServerOrder(
-          localOrderId: localOrder.id,
-          serverOrderId: result.orderId!,
-          serverOrderNumber: result.orderNumber ?? localOrder.orderNumber,
-        );
-      }
-      // Order creation on backend automatically triggers notify-admins.
-      // No duplicate client trigger needed.
-    } catch (e) {
-      debugPrint('Background cart order error: $e');
-    }
   }
 
   @override
@@ -712,13 +723,10 @@ class _CartScreenState extends State<CartScreen> {
                               padding: const EdgeInsets.all(4),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  medicine.imageUrl,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (_, __, ___) => const Icon(
-                                    Icons.medication_rounded,
-                                    color: AppColors.secondary,
-                                  ),
+                                child: const Icon(
+                                  Icons.medication_rounded,
+                                  size: 34,
+                                  color: AppColors.secondary,
                                 ),
                               ),
                             ),
@@ -988,7 +996,7 @@ class _CartScreenState extends State<CartScreen> {
                   prefixIcon: const Icon(Icons.phone_iphone_rounded,
                       size: 20, color: AppColors.primary),
                   hintText: isArabic
-                      ? 'رقم الهاتف للتواصل (مثال: 01034677545 أو 011...)'
+                      ? 'رقم الهاتف للتواصل (11 رقمًا)'
                       : context.tr('patient_phone_input_hint'),
                   hintStyle: const TextStyle(
                     color: Color(0xFF88968E),
@@ -1028,13 +1036,12 @@ class _CartScreenState extends State<CartScreen> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: _fulfillmentType == 'home'
-                              ? AppColors.secondaryContainer
-                                  .withValues(alpha: 0.45)
+                              ? AppColors.brandMagenta.withValues(alpha: 0.10)
                               : AppColors.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: _fulfillmentType == 'home'
-                                ? AppColors.primary
+                                ? AppColors.brandMagenta
                                 : AppColors.outlineVariant,
                             width: _fulfillmentType == 'home' ? 1.8 : 1,
                           ),
@@ -1083,13 +1090,12 @@ class _CartScreenState extends State<CartScreen> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: _fulfillmentType == 'pickup'
-                              ? AppColors.secondaryContainer
-                                  .withValues(alpha: 0.45)
+                              ? AppColors.brandMagenta.withValues(alpha: 0.10)
                               : AppColors.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: _fulfillmentType == 'pickup'
-                                ? AppColors.primary
+                                ? AppColors.brandMagenta
                                 : AppColors.outlineVariant,
                             width: _fulfillmentType == 'pickup' ? 1.8 : 1,
                           ),
@@ -1355,10 +1361,13 @@ class _CartScreenState extends State<CartScreen> {
                     const SizedBox(height: 8),
                     _buildBillRow(
                       label: context.tr('delivery_fee'),
-                      value: cartState.deliveryFee == 0.0
-                          ? (isArabic ? 'مجاناً' : 'FREE')
-                          : '${cartState.deliveryFee.money} ${context.tr('currency')}',
-                      valueColor: cartState.deliveryFee == 0.0
+                      value: _fulfillmentType == 'home'
+                          ? (cartState.deliveryFee == 0.0
+                              ? (isArabic ? 'مجاناً' : 'FREE')
+                              : '${cartState.deliveryFee.money} ${context.tr('currency')}')
+                          : (isArabic ? 'استلام من الصيدلية' : 'Pickup'),
+                      valueColor: _fulfillmentType != 'home' ||
+                              cartState.deliveryFee == 0.0
                           ? AppColors.success
                           : AppColors.onSurface,
                     ),
@@ -1372,7 +1381,7 @@ class _CartScreenState extends State<CartScreen> {
                     _buildBillRow(
                       label: context.tr('total_amount'),
                       value:
-                          '${cartState.total.money} ${context.tr('currency')}',
+                          '${(_fulfillmentType == 'home' ? cartState.total : cartState.subtotal).money} ${context.tr('currency')}',
                       isBold: true,
                     ),
                   ],
@@ -1429,7 +1438,7 @@ class _CartScreenState extends State<CartScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '${context.tr('confirm_order_now')} • ${cartState.total.money} ${context.tr('currency')}',
+                          '${context.tr('confirm_order_now')} • ${(_fulfillmentType == 'home' ? cartState.total : cartState.subtotal).money} ${context.tr('currency')}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
@@ -1532,7 +1541,7 @@ class _CartScreenState extends State<CartScreen> {
             Radio<String>(
               value: value,
               groupValue: _selectedPaymentMethod,
-              activeColor: AppColors.primary,
+              activeColor: AppColors.brandMagenta,
               onChanged: (val) {
                 if (val != null) {
                   setState(() => _selectedPaymentMethod = val);

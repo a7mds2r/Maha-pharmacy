@@ -11,11 +11,22 @@ import '../../models/cart_item.dart';
 import '../../models/medicine.dart';
 import '../../models/order.dart';
 import '../../services/order_service.dart';
+import '../../services/prescription_image.dart';
+import '../../services/prescription_pdf.dart';
 import '../../state/app_state.dart';
 import '../../state/order_state.dart';
 
 class PrescriptionUploadScreen extends StatefulWidget {
-  const PrescriptionUploadScreen({super.key});
+  const PrescriptionUploadScreen(
+      {super.key, this.debugSeededPhoto, this.debugSeededPdf});
+
+  /// Render harness only: seeds an already-picked photo so a screenshot can
+  /// show the thumbnail and the before/after line without a real picker.
+  /// Always null in the app.
+  final PrescriptionPhoto? debugSeededPhoto;
+
+  /// Render harness only: a PDF already in the slot. Always null in the app.
+  final PrescriptionPdf? debugSeededPdf;
 
   @override
   State<PrescriptionUploadScreen> createState() =>
@@ -24,9 +35,16 @@ class PrescriptionUploadScreen extends StatefulWidget {
 
 class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
   final List<File> _selectedImageFiles = [];
+  // The untouched pick for each entry in _selectedImageFiles, in the same
+  // order. Used when the compressed upload fails so the photo is never lost.
+  final List<File> _originalImageFiles = [];
+  // A PDF prescription occupies the same single slot as a photo, and is
+  // uploaded exactly as picked: it is a document, not an image.
+  File? _pdfFile;
   bool _hasUploadedImage = false;
   String _uploadedFileName = '';
   String _fileSize = '';
+  String _compressionNote = '';
   bool _allowSubstitutes = true;
   String _fulfillmentType = 'home'; // 'home' or 'pickup'
   bool _isSubmitting = false;
@@ -43,6 +61,24 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
   void initState() {
     super.initState();
     _notesController.addListener(_onNotesChanged);
+    final seededPdf = widget.debugSeededPdf;
+    if (seededPdf != null) {
+      _pdfFile = seededPdf.file;
+      _hasUploadedImage = true;
+      _uploadedFileName = seededPdf.name;
+      _fileSize = seededPdf.sizeLabel(true);
+      _compressionNote = 'ملف PDF — بيترفع زي ما هو، من غير ضغط';
+    }
+
+    final seeded = widget.debugSeededPhoto;
+    if (seeded != null) {
+      _selectedImageFiles.add(seeded.file);
+      _originalImageFiles.add(seeded.originalFile);
+      _hasUploadedImage = true;
+      _uploadedFileName = seeded.originalFile.path.split('/').last;
+      _fileSize = seeded.sizeLabel(true);
+      _compressionNote = seeded.note(true);
+    }
   }
 
   void _onNotesChanged() {
@@ -59,27 +95,128 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     super.dispose();
   }
 
+  /// The gallery tile says "Gallery / PDF", so it asks which one instead of
+  /// quietly opening the image picker.
+  Future<void> _chooseSource(bool isArabic) async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surfaceContainerLowest,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            ListTile(
+              leading: const Icon(Icons.photo_library_rounded,
+                  color: AppColors.primary),
+              title: Text(
+                isArabic ? 'صورة من المعرض' : 'Photo from gallery',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              onTap: () => Navigator.of(sheetContext).pop('image'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.picture_as_pdf_rounded,
+                  color: AppColors.primary),
+              title: Text(
+                isArabic ? 'ملف PDF' : 'PDF file',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                isArabic
+                    ? 'روشتة إلكترونية بصيغة PDF (حتى ٢٥ ميجابايت)'
+                    : 'Electronic prescription, PDF up to 25 MB',
+                style: const TextStyle(fontSize: 11),
+              ),
+              onTap: () => Navigator.of(sheetContext).pop('pdf'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'pdf') {
+      await _pickPdf(isArabic);
+    } else {
+      await _pickImage(ImageSource.gallery, isArabic);
+    }
+  }
+
+  Future<void> _pickPdf(bool isArabic) async {
+    final pick = await PrescriptionPdfPicker.pick();
+    if (!mounted) return;
+    if (pick.status == PdfPickStatus.cancelled) return;
+
+    if (!pick.ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Text(
+            pick.message(isArabic),
+            style: const TextStyle(color: Colors.white, fontSize: 12.5),
+          ),
+        ),
+      );
+      return;
+    }
+
+    final pdf = pick.pdf!;
+    setState(() {
+      _selectedImageFiles.clear();
+      _originalImageFiles.clear();
+      _pdfFile = pdf.file;
+      _hasUploadedImage = true;
+      _uploadedFileName = pdf.name;
+      _fileSize = pdf.sizeLabel(isArabic);
+      _compressionNote = isArabic
+          ? 'ملف PDF — بيترفع زي ما هو، من غير ضغط'
+          : 'PDF file, uploaded as it is, not compressed';
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: const Color(0xFF105B45),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        content: Text(
+          isArabic
+              ? 'تم إرفاق ملف الروشتة (${pdf.name})'
+              : 'Prescription PDF attached (${pdf.name})',
+          style: const TextStyle(color: Colors.white, fontSize: 12.5),
+        ),
+      ),
+    );
+  }
+
   Future<void> _pickImage(ImageSource source, bool isArabic) async {
     try {
       final picker = ImagePicker();
-      final picked = await picker.pickImage(
-        source: source,
-        maxWidth: 1920,
-        maxHeight: 1920,
-        imageQuality: 85,
-      );
+      // No maxWidth/imageQuality here on purpose: image_picker would re-encode
+      // the photo at a quality nobody chose for a prescription. We take the
+      // original and run our own compression, which keeps the handwriting
+      // readable and gives us the before-and-after numbers.
+      final picked = await picker.pickImage(source: source);
 
       if (picked == null) return;
 
       final file = File(picked.path);
-      final bytes = await file.length();
-      final mb = (bytes / (1024 * 1024)).toStringAsFixed(1);
+      final photo = await PrescriptionImageCompressor.prepare(file);
+      if (!mounted) return;
 
       setState(() {
-        _selectedImageFiles.add(file);
+        _pdfFile = null;
+        _selectedImageFiles.add(photo.file);
+        _originalImageFiles.add(photo.originalFile);
         _hasUploadedImage = true;
         _uploadedFileName = picked.name;
-        _fileSize = '$mb MB';
+        _fileSize = photo.sizeLabel(isArabic);
+        _compressionNote = photo.note(isArabic);
       });
 
       if (!mounted) return;
@@ -123,20 +260,37 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
 
       setState(() {
         _isLocating = false;
-        _isLocationShared = true;
+        // A real fix or nothing. An invented pin is worse than no pin.
         if (pos != null) {
+          _isLocationShared = true;
           _gpsCoordinates =
               '${pos.latitude.toStringAsFixed(6)}, ${pos.longitude.toStringAsFixed(6)}';
           _addressController.text = isArabic
               ? 'قرية بساط كريم الدين - موقع GPS مباشر: $_gpsCoordinates'
               : 'Besat Karim El-Din Village - Live GPS: $_gpsCoordinates';
         } else {
-          _gpsCoordinates = '31.183400, 31.542000';
-          _addressController.text = isArabic
-              ? 'قرية بساط كريم الدين (GPS: 31.183400, 31.542000) - الشارع الرئيسي'
-              : 'Besat Karim El-Din Village (GPS: 31.183400, 31.542000) - Main Street';
+          _isLocationShared = false;
+          _gpsCoordinates = null;
         }
       });
+
+      if (pos == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            content: Text(
+              isArabic
+                  ? 'مش قادرين نقرأ موقعك. اكتب العنوان بالتفصيل أو جرّب تاني.'
+                  : 'We could not read your location. Type the address or try again.',
+              style: const TextStyle(color: Colors.white, fontSize: 12.5),
+            ),
+          ),
+        );
+        return;
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -223,8 +377,9 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     final phone = _phoneController.text.trim();
     final address = _addressController.text.trim();
     final manualMedText = _notesController.text.trim();
-    final hasPrescriptionImage =
-        (_selectedImageFiles.isNotEmpty || _hasUploadedImage);
+    final hasPrescriptionImage = (_selectedImageFiles.isNotEmpty ||
+        _pdfFile != null ||
+        _hasUploadedImage);
 
     // Rule: Either a prescription photo OR manual medication text must be provided!
     if (!hasPrescriptionImage && manualMedText.isEmpty) {
@@ -253,7 +408,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       return;
     }
 
-    if (phone.isEmpty || phone.length < 10) {
+    if (phone.isEmpty || phone.length < 11) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: AppColors.error,
@@ -344,7 +499,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
         : <CartItem>[];
 
     // 1. Instant Unique Order Number & ID (Immediate Local Confirmation)
-    final hasImage = _selectedImageFiles.isNotEmpty;
+    final hasImage = _selectedImageFiles.isNotEmpty || _pdfFile != null;
     final imagesToUpload = List<File>.from(_selectedImageFiles);
     final instantOrderNum =
         'MH-${(DateTime.now().millisecondsSinceEpoch % 900000 + 100000)}';
@@ -356,11 +511,10 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     final newOrder = PharmacyOrder(
       id: instantOrderId,
       orderNumber: instantOrderNum,
-      items: submittedItems.isNotEmpty
-          ? submittedItems
-          : [
-              CartItem(medicine: Medicine.sampleCatalog[0], quantity: 1),
-            ],
+      // A prescription-only order carries no invented medicine. When the
+      // customer typed nothing, the order has the prescription and no line
+      // item, rather than a drug nobody asked for.
+      items: submittedItems,
       subtotal: 0.0,
       deliveryFee: _fulfillmentType == 'home' ? 15.0 : 0.0,
       total: _fulfillmentType == 'home' ? 15.0 : 0.0,
@@ -380,15 +534,15 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       requiresAction: false,
       prescriptionImageUrl: _selectedImageFiles.isNotEmpty
           ? _selectedImageFiles.first.path
-          : (_hasUploadedImage ? AppConstants.samplePrescriptionUrl : null),
+          : (_pdfFile?.path ??
+              (_hasUploadedImage ? AppConstants.samplePrescriptionUrl : null)),
       internalPharmacistNotes: fullNotes,
       stages: PharmacyOrder.default8Stages(activeIndex: 1),
     );
 
-    orderState.placeNewOrder(newOrder);
-
-    // 3. Dispatch Background Submission (Edge Function + Image Upload + Telegram)
-    _dispatchBackgroundRxSubmission(
+    // 3. Submit first. The order is only placed in the app after the server
+    // accepted it, so a failure is visible instead of being papered over.
+    final submitted = await _dispatchBackgroundRxSubmission(
       orderState: orderState,
       name: name,
       phone: phone,
@@ -398,13 +552,38 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       submittedItems: submittedItems,
       hasImage: hasImage,
       imagesToUpload: imagesToUpload,
+      originalImages: List<File>.from(_originalImageFiles),
+      pdfFile: _pdfFile,
       localOrder: newOrder,
     );
 
-    // 4. Smooth 1.2s delay for instant confirmation feeling
-    await Future.delayed(const Duration(milliseconds: 1200));
-
     if (!mounted || !context.mounted) return;
+
+    if (!submitted) {
+      setState(() => _isSubmitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 8),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Text(
+            isArabic
+                ? 'لم يتم إرسال طلبك. لم يصل للصيدلية، وروشتتك لسه مرفقة. جرّب تاني.'
+                : 'Your order was not sent. The pharmacy did not receive it and your prescription is still attached. Please try again.',
+            style: const TextStyle(color: Colors.white, fontSize: 12.5),
+          ),
+          action: SnackBarAction(
+            label: isArabic ? 'إعادة المحاولة' : 'Retry',
+            textColor: const Color(0xFFFFD9D9),
+            onPressed: () => _submitPrescription(context, isArabic),
+          ),
+        ),
+      );
+      return;
+    }
+
     setState(() => _isSubmitting = false);
 
     // Navigate to Home/Shell and activate Tab 3 (التتبع)
@@ -441,7 +620,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     );
   }
 
-  void _dispatchBackgroundRxSubmission({
+  Future<bool> _dispatchBackgroundRxSubmission({
     required OrderState orderState,
     required String name,
     required String phone,
@@ -451,6 +630,8 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     required List<CartItem> submittedItems,
     required bool hasImage,
     required List<File> imagesToUpload,
+    required List<File> originalImages,
+    required File? pdfFile,
     required PharmacyOrder localOrder,
   }) async {
     try {
@@ -467,6 +648,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       );
 
       if (orderResult.success && orderResult.orderId != null) {
+        orderState.placeNewOrder(localOrder);
         orderState.attachServerOrder(
           localOrderId: localOrder.id,
           serverOrderId: orderResult.orderId!,
@@ -474,13 +656,45 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
         );
       }
 
-      if (orderResult.success && orderResult.orderId != null && hasImage && imagesToUpload.isNotEmpty) {
+      if (orderResult.success &&
+          orderResult.orderId != null &&
+          hasImage &&
+          (imagesToUpload.isNotEmpty || pdfFile != null)) {
         try {
-          await OrderService.uploadPrescriptionImages(
-            orderId: orderResult.orderId!,
+          for (var i = 0; i < imagesToUpload.length; i++) {
+            final primary = imagesToUpload[i];
+            var result = await OrderService.uploadPrescriptionImage(
+              orderId: orderResult.orderId!,
+              imageFile: primary,
+            );
+            if (!result.success &&
+                originalImages.length > i &&
+                originalImages[i].path != primary.path) {
+              // The compressed upload failed: send the original rather than
+              // losing the prescription.
+              result = await OrderService.uploadPrescriptionImage(
+                orderId: orderResult.orderId!,
+                imageFile: originalImages[i],
+              );
+            }
+          }
+          // A PDF is uploaded as a document: no compression, the file the
+          // customer picked is the file the pharmacist opens.
+          if (pdfFile != null) {
+            final pdfResult = await OrderService.uploadPrescriptionFile(
+              orderId: orderResult.orderId!,
+              file: pdfFile,
+              mimeType: 'application/pdf',
+              fallbackName: 'prescription.pdf',
+            );
+            if (!pdfResult.success) {
+              debugPrint(
+                  'Prescription PDF upload failed: ${pdfResult.errorMessage}');
+            }
+          }
+          await OrderService.requestOrderAlert(
             orderNumber: orderResult.orderNumber!,
             phone: phone,
-            imageFiles: imagesToUpload,
           );
         } catch (err) {
           debugPrint('Prescription background upload error: $err');
@@ -490,8 +704,10 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
           );
         }
       }
+      return orderResult.success && orderResult.orderId != null;
     } catch (e) {
       debugPrint('Background Rx submission exception: $e');
+      return false;
     }
   }
 
@@ -542,15 +758,8 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                         children: [
                           Row(
                             children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primary,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
+                              // No live status dot: nothing here knows whether
+                              // anyone is at the desk right now.
                               Text(
                                 context.tr('rx_desk_active'),
                                 style: const TextStyle(
@@ -702,11 +911,11 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                   ),
                   const SizedBox(width: 10),
 
-                  // Gallery Button
+                  // Gallery / PDF Button
                   Expanded(
                     child: InkWell(
                       borderRadius: BorderRadius.circular(16),
-                      onTap: () => _pickImage(ImageSource.gallery, isArabic),
+                      onTap: () => _chooseSource(isArabic),
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
@@ -786,7 +995,9 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                     children: [
                       // Thumbnail with Zoom Icon
                       InkWell(
-                        onTap: () => _showZoomLightbox(context),
+                        onTap: _pdfFile != null
+                            ? null
+                            : () => _showZoomLightbox(context),
                         borderRadius: BorderRadius.circular(10),
                         child: Container(
                           width: 65,
@@ -800,27 +1011,41 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                             child: Stack(
                               alignment: Alignment.center,
                               children: [
-                                _selectedImageFiles.isNotEmpty
-                                    ? Image.file(
-                                        _selectedImageFiles.last,
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                      )
-                                    : Image.network(
+                                if (_pdfFile != null)
+                                  Container(
+                                    color: AppColors.secondaryContainer
+                                        .withValues(alpha: 0.5),
+                                    child: const Center(
+                                      child: Icon(
+                                        Icons.picture_as_pdf_rounded,
+                                        color: AppColors.primary,
+                                        size: 28,
+                                      ),
+                                    ),
+                                  )
+                                else if (_selectedImageFiles.isNotEmpty)
+                                  Image.file(
+                                    _selectedImageFiles.last,
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                  )
+                                else
+                                  Image.network(
                                         AppConstants.samplePrescriptionUrl,
                                         fit: BoxFit.cover,
                                         width: double.infinity,
                                         height: double.infinity,
                                       ),
-                                Container(
-                                  color: Colors.black.withValues(alpha: 0.25),
-                                  child: const Icon(
-                                    Icons.zoom_in_rounded,
-                                    color: Colors.white,
-                                    size: 22,
+                                if (_pdfFile == null)
+                                  Container(
+                                    color: Colors.black.withValues(alpha: 0.25),
+                                    child: const Icon(
+                                      Icons.zoom_in_rounded,
+                                      color: Colors.white,
+                                      size: 22,
+                                    ),
                                   ),
-                                ),
                               ],
                             ),
                           ),
@@ -843,6 +1068,21 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
+                            const SizedBox(height: 2),
+                            if (_compressionNote.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 2),
+                                child: Text(
+                                  _compressionNote,
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.secondary,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                             const SizedBox(height: 4),
                             Row(
                               children: [
@@ -873,8 +1113,12 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                       ),
                                       const SizedBox(width: 3),
                                       Text(
-                                        context
-                                            .tr('prescription_verified_badge'),
+                                        _pdfFile != null
+                                            ? (isArabic
+                                                ? 'ملف روشتة مرفق'
+                                                : 'Prescription document')
+                                            : context.tr(
+                                                'prescription_verified_badge'),
                                         style: const TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,
@@ -892,8 +1136,10 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                             Row(
                               children: [
                                 InkWell(
-                                  onTap: () =>
-                                      _pickImage(ImageSource.camera, isArabic),
+                                  onTap: () => _pdfFile != null
+                                      ? _pickPdf(isArabic)
+                                      : _pickImage(
+                                          ImageSource.camera, isArabic),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -912,7 +1158,11 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                         ),
                                         const SizedBox(width: 3),
                                         Text(
-                                          context.tr('retake'),
+                                          _pdfFile != null
+                                              ? (isArabic
+                                                  ? 'تغيير الملف'
+                                                  : 'Change file')
+                                              : context.tr('retake'),
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
@@ -928,9 +1178,12 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                   onTap: () {
                                     setState(() {
                                       _selectedImageFiles.clear();
+                                      _originalImageFiles.clear();
+                                      _pdfFile = null;
                                       _hasUploadedImage = false;
                                       _uploadedFileName = '';
                                       _fileSize = '';
+                                      _compressionNote = '';
                                     });
                                   },
                                   child: Container(
@@ -1094,8 +1347,8 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 cursorColor: AppColors.primary,
                 decoration: InputDecoration(
                   hintText: isArabic
-                      ? 'رقم الهاتف للتواصل (مثال: 01034677545 أو 011...)'
-                      : 'Phone number (e.g. 010...)',
+                      ? 'رقم الهاتف للتواصل (11 رقمًا)'
+                      : 'Contact phone number (11 digits)',
                   hintStyle: const TextStyle(
                     color: Color(0xFF88968E),
                     fontSize: 13.5,
@@ -1434,7 +1687,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 value: _allowSubstitutes,
                 onChanged: (val) =>
                     setState(() => _allowSubstitutes = val ?? true),
-                activeColor: AppColors.primary,
+                activeColor: AppColors.brandMagenta,
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(

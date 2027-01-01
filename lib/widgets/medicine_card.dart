@@ -87,19 +87,26 @@ class MedicineCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceContainerLow
-                              .withValues(alpha: 0.6),
+                          color: AppColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: const Color(0x1417231E),
+                          ),
                         ),
+                        // One consistent package drawing for every product:
+                        // no brand, no lettering, same framing and palette, so
+                        // the grid reads evenly.
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            medicine.imageUrl,
+                          child: Image.asset(
+                            medicine.cardImage,
                             fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => const Icon(
-                              Icons.medication_rounded,
-                              size: 48,
-                              color: AppColors.secondary,
+                            errorBuilder: (_, __, ___) => const Center(
+                              child: Icon(
+                                Icons.medication_rounded,
+                                size: 48,
+                                color: AppColors.secondary,
+                              ),
                             ),
                           ),
                         ),

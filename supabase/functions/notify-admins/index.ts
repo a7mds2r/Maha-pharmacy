@@ -437,9 +437,16 @@ ${
 
       try {
         if (!isDeliveredEvent && downloadedRxList.length > 0) {
-          // A. Prescription / Medicine Photo Order -> EXACTLY ONE Unified Telegram Photo Message
-          // Photo + Complete Order Details as Caption + 3 Action Buttons attached directly underneath
+          // A. Prescription Order -> EXACTLY ONE Unified Telegram Message
+          // File + Complete Order Details as Caption + 3 Action Buttons attached directly underneath.
+          // A PDF prescription, or an image past Telegram's photo ceiling, goes
+          // as a document; sendPhoto would reject both and fall back to a text
+          // message with no prescription at all.
           const primaryPhoto = downloadedRxList[0];
+          const asDocument = primaryPhoto.mimeType === "application/pdf" ||
+            primaryPhoto.bytes.byteLength > 10 * 1024 * 1024;
+          const endpoint = asDocument ? "sendDocument" : "sendPhoto";
+          const fileField = asDocument ? "document" : "photo";
           const photoFormData = new FormData();
           photoFormData.append("chat_id", String(admin.telegram_chat_id));
           photoFormData.append("caption", safeCaption(notificationMessage));
@@ -449,12 +456,12 @@ ${
             photoFormData.append("reply_markup", JSON.stringify(replyMarkup));
           }
           photoFormData.append(
-            "photo",
+            fileField,
             new Blob([primaryPhoto.bytes], { type: primaryPhoto.mimeType }),
             primaryPhoto.filename
           );
 
-          const photoRes = await fetch(`${TELEGRAM_API_URL}${botToken}/sendPhoto`, {
+          const photoRes = await fetch(`${TELEGRAM_API_URL}${botToken}/${endpoint}`, {
             method: "POST",
             body: photoFormData,
           });
@@ -463,7 +470,7 @@ ${
             isSuccess = true;
             telegramMsgId = photoJson.result.message_id;
           } else {
-            console.warn("sendPhoto with caption failed, fallback to single text message:", photoJson);
+            console.warn(`${endpoint} with caption failed, fallback to single text message:`, photoJson);
             // Single Message Fallback: Send complete text order with 3 buttons (strictly 1 message)
             const textPayload: any = {
               chat_id: admin.telegram_chat_id,
@@ -483,7 +490,7 @@ ${
               isSuccess = true;
               telegramMsgId = tgJson.result.message_id;
             } else {
-              errMsg = photoJson.description || tgJson.description || "sendPhoto/sendMessage failed";
+              errMsg = photoJson.description || tgJson.description || `${endpoint}/sendMessage failed`;
             }
           }
         } else {
@@ -522,7 +529,13 @@ ${
         await supabase.from("notification_logs").insert({
           order_id: order.id,
           telegram_chat_id: admin.telegram_chat_id,
-          notification_type: isDeliveredEvent ? "order_delivered" : (prescriptions.length > 0 ? "prescription_photo" : "order_alert"),
+          notification_type: isDeliveredEvent
+            ? "order_delivered"
+            : (prescriptions.length > 0
+              ? (prescriptions[0]?.mime_type === "application/pdf"
+                ? "prescription_document"
+                : "prescription_photo")
+              : "order_alert"),
           delivery_status: isSuccess ? "delivered" : "failed",
           telegram_message_id: telegramMsgId,
           error_message: errMsg,

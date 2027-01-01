@@ -10,10 +10,15 @@ const corsHeaders = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
-// Identify the image from its own bytes. The declared content type and the
-// filename come from the client and prove nothing, and the prescriptions bucket
-// only accepts JPEG, PNG and WebP, so these are the only three we store.
-function sniffImageType(
+// Identify the file from its own bytes. The declared content type and the
+// filename come from the client and prove nothing, so the extension and the
+// stored mime type are decided here. The prescriptions bucket accepts JPEG,
+// PNG, WebP and PDF; these are the only four we store.
+//
+// Order matters: the three image checks stay exactly as they were and run
+// first, so nothing that classified as an image can change class by adding
+// the PDF branch after them.
+function sniffFileType(
   bytes: Uint8Array,
 ): { mimeType: string; extension: string } | null {
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
@@ -32,6 +37,16 @@ function sniffImageType(
     bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
   ) {
     return { mimeType: "image/webp", extension: "webp" };
+  }
+  // "%PDF-" at byte 0. The extension on the file is irrelevant; only this is
+  // trusted. Whether the document is complete or password protected is
+  // checked in the app before upload, where the customer can be told why.
+  if (
+    bytes.length >= 5 &&
+    bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 &&
+    bytes[3] === 0x46 && bytes[4] === 0x2d
+  ) {
+    return { mimeType: "application/pdf", extension: "pdf" };
   }
   return null;
 }
@@ -104,12 +119,13 @@ Deno.serve(async (req: Request) => {
 
     // 3. Read the bytes once and identify the image from them.
     const fileBytes = await file.arrayBuffer();
-    const detected = sniffImageType(new Uint8Array(fileBytes));
+    const detected = sniffFileType(new Uint8Array(fileBytes));
 
     if (!detected) {
       return new Response(
         JSON.stringify({
-          error: "الملف مش صورة مدعومة. ارفع صورة JPG أو PNG أو WebP.",
+          error:
+            "الملف مش صورة أو PDF مدعوم. ارفع صورة JPG أو PNG أو WebP أو ملف PDF.",
         }),
         { status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );

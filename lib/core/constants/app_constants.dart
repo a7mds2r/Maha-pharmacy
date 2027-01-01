@@ -6,7 +6,6 @@ class AppConstants {
   static const String pharmacyNameEn = 'Dr. Maha Pharmacy';
   static const String pharmacistNameAr = 'د. مها أحمد سليمان';
   static const String pharmacistNameEn = 'Dr. Maha Ahmed Soliman';
-  static const String licenseNumber = 'SP-49201';
   static const String branchNameAr = 'صيدلية د. مها سليمان • قرية بساط كريم الدين';
   static const String branchNameEn = 'Dr. Maha Pharmacy • Besat Karim El-Din Village';
   static const String branchAddressAr = 'قرية بساط كريم الدين، مصر';

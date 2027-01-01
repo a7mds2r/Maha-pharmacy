@@ -152,20 +152,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   catalogState.setSearchQuery('');
                                 },
                               ),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.qr_code_scanner_rounded,
-                                color: AppColors.primary,
-                                size: 20,
-                              ),
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('ماسح الباركود نشط'),
-                                  ),
-                                );
-                              },
-                            ),
                           ],
                         ),
                         hintText: context.tr('search_catalog_hint'),
@@ -212,13 +198,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                           ),
                           selected: isSelected,
-                          selectedColor: AppColors.brandMagenta.withValues(alpha: 0.12),
+                          selectedColor: AppColors.brandMagenta,
                           backgroundColor: AppColors.surfaceContainerLowest,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(100),
                             side: BorderSide(
                               color: isSelected
-                                  ? AppColors.primary
+                                  ? AppColors.brandMagenta
                                   : AppColors.outlineVariant
                                       .withValues(alpha: 0.4),
                             ),
@@ -264,7 +250,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                context.tr('sort_relevance'),
+                                switch (catalogState.sortOption) {
+                                  SortOption.priceLowToHigh =>
+                                    context.tr('sort_price_low'),
+                                  SortOption.priceHighToLow =>
+                                    context.tr('sort_price_high'),
+                                  SortOption.relevance =>
+                                    context.tr('sort_relevance'),
+                                },
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
@@ -313,7 +306,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       Switch(
                         value: catalogState.rxOnly,
                         onChanged: (val) => catalogState.toggleRxOnly(val),
-                        activeThumbColor: AppColors.primary,
+                        activeThumbColor: AppColors.brandMagenta,
                         activeTrackColor: AppColors.secondaryContainer,
                       ),
                     ],

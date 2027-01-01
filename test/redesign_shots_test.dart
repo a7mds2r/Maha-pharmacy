@@ -136,12 +136,18 @@ class _PhotoResponse implements HttpClientResponse {
   }
 
   @override
+  Future<E> drain<E>([E? futureValue]) async => futureValue as E;
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 List<int>? _bytesFor(Uri uri) {
   final key = uri.toString();
-  final path = _files[key];
+  // Any unknown URL gets a real product photo, so a screen never renders a
+  // broken-image box just because the sample catalogue changed.
+  final path = _files[key] ??
+      (_files.isEmpty ? null : _files.values.elementAt(uri.toString().hashCode.abs() % _files.length));
   if (path == null) return null;
   final file = File(path);
   if (!file.existsSync()) return null;
@@ -212,10 +218,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
   HttpOverrides.global = _PhotoHttpOverrides();
-  debugNetworkImageHttpClientProvider = () => _PhotoClient();
-
   setUpAll(() async {
     await _loadFonts();
+  });
+
+  tearDown(() {
+    debugNetworkImageHttpClientProvider = null;
   });
 
   setUp(() {
@@ -267,6 +275,8 @@ void main() {
       occasionState: occasionState,
     ));
 
+    debugNetworkImageHttpClientProvider = () => _PhotoClient();
+
     // Decode every image for real, then paint.
     await tester.runAsync(() async {
       final ctx = tester.element(find.byType(MaterialApp));
@@ -287,8 +297,11 @@ void main() {
     });
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
+    // Let any entry animation settle before the frame is captured.
+    await tester.pump(const Duration(milliseconds: 900));
 
     while (tester.takeException() != null) {}
+    debugNetworkImageHttpClientProvider = null;
 
     if (fillPhone) {
       final fields = find.byType(TextField);

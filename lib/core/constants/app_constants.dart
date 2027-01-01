@@ -20,8 +20,8 @@ class AppConstants {
   static const String whatsappLink = 'https://wa.me/201034677545';
 
   // Logistics & Delivery
-  static const double freeDeliveryThreshold = 150.0;
-  static const double standardDeliveryFee = 15.0;
+  static const double freeDeliveryThreshold = 600.0;
+  static const double standardDeliveryFee = 30.0;
   static const int standardDeliveryMinutes = 35;
   static const int expressDeliveryMinutes = 20;
 
@@ -52,4 +52,14 @@ class AppConstants {
 
   static const String accuChekImgUrl =
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDSK9l1Xe7HWeCWINpSZdAWnfIrGFFRhN49MlH4u2nj6LYfmaNzzaUJvbZwwU7bMsEDsgfYUEw7WpXTKmRaKFbWvX06bI48wAKsqa8tNcFTUMFd_7nIiOeIYLjMzO7W2QAY7WmcqQJaNyjwjVfOIqIjc_MvM4MLNfRvGcNpb2ksqblnov8XQ3vJXIcah0J5N9Ibf3HvBSEY4mkJR7xyDijEUzfqdZX6Uzu5jN-ttA';
+}
+
+
+/// Money reads as the customer reads it: whole pounds stay whole.
+extension MoneyFormat on num {
+  String get money {
+    final value = toDouble();
+    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+    return value.toStringAsFixed(2);
+  }
 }

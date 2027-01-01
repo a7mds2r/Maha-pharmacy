@@ -1,260 +1,483 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// One theme, dark only. No shadows, no gradients, large radii, and figures
-/// that line up in a column.
 class AppTheme {
   AppTheme._();
 
-  static const double radiusCard = 24;
-  static const double radiusSheet = 28;
-  static const double radiusChip = 14;
-  static const double radiusPill = 100;
+  /// Shared corner radii, so a chip and a card never drift apart.
+  static const double radiusChip = 999;
+  static const double radiusCard = 20;
 
-  static const String _family = 'IBMPlexSansArabic';
-  static const String _fallbackFamily = 'Roboto';
+  static ThemeData lightTheme(String languageCode) {
+    final bool isArabic = languageCode == 'ar';
 
-  static TextStyle _figures(TextStyle style) => style.copyWith(
-        fontFeatures: const [
-          FontFeature.tabularFigures(),
-          FontFeature.slashedZero(),
-        ],
-      );
+    // Bi-directional font family selection
+    TextTheme baseTextTheme(TextTheme base) {
+      if (isArabic) {
+        return base.apply(fontFamily: 'IBMPlexSansArabic');
+      }
+      return base.apply(fontFamily: 'IBMPlexSansArabic');
+    }
 
-  static ThemeData lightTheme(String languageCode) => _build(languageCode);
-
-  static ThemeData darkTheme(String languageCode) => _build(languageCode);
-
-  static ThemeData _build(String languageCode) {
-    final base = ThemeData.dark(useMaterial3: true);
-    // The family ships inside the APK, so text is the same on every phone and
-    // the first frame never waits on a font download.
-    final textTheme = base.textTheme.apply(
-      fontFamily: _family,
-      fontFamilyFallback: const [_fallbackFamily],
-    );
-
-    final scheme = const ColorScheme.dark(
-      primary: AppColors.accent,
-      onPrimary: AppColors.onAccent,
-      primaryContainer: AppColors.primaryContainer,
-      onPrimaryContainer: AppColors.onPrimaryContainer,
-      secondary: AppColors.secondary,
-      onSecondary: AppColors.onAccent,
-      secondaryContainer: AppColors.secondaryContainer,
-      onSecondaryContainer: AppColors.onSecondaryContainer,
-      tertiary: AppColors.accent,
-      onTertiary: AppColors.onAccent,
-      error: AppColors.error,
-      onError: AppColors.onError,
-      errorContainer: AppColors.errorContainer,
-      onErrorContainer: AppColors.onErrorContainer,
-      surface: AppColors.surface,
-      onSurface: AppColors.onSurface,
-      onSurfaceVariant: AppColors.onSurfaceVariant,
-      outline: AppColors.outline,
-      outlineVariant: AppColors.outlineVariant,
-    );
-
-    final pill = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(radiusPill),
-    );
+    final ThemeData base = ThemeData.light(useMaterial3: true);
 
     return base.copyWith(
-      colorScheme: scheme,
+      // Tiles inherit their text colours explicitly; the default was leaving
+      // secondary rows fainter than the cards they sit in.
+      listTileTheme: const ListTileThemeData(
+        textColor: AppColors.onSurface,
+        iconColor: AppColors.onSurfaceVariant,
+      ),
       scaffoldBackgroundColor: AppColors.background,
-      canvasColor: AppColors.background,
-      splashFactory: InkSparkle.splashFactory,
-      textTheme: textTheme.copyWith(
-        displayLarge: _figures(textTheme.displayLarge!.copyWith(
-          fontSize: 64,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -2.4,
-          height: 1.0,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.light,
+        primary: AppColors.primary,
+        onPrimary: AppColors.onPrimary,
+        primaryContainer: AppColors.primaryContainer,
+        onPrimaryContainer: AppColors.onPrimaryContainer,
+        secondary: AppColors.secondary,
+        onSecondary: AppColors.onSecondary,
+        secondaryContainer: AppColors.secondaryContainer,
+        onSecondaryContainer: AppColors.onSecondaryContainer,
+        tertiary: AppColors.tertiary,
+        onTertiary: AppColors.onTertiary,
+        tertiaryContainer: AppColors.tertiaryContainer,
+        onTertiaryContainer: AppColors.tertiaryFixed,
+        error: AppColors.error,
+        onError: AppColors.onError,
+        errorContainer: AppColors.errorContainer,
+        onErrorContainer: AppColors.onErrorContainer,
+        surface: AppColors.surface,
+        onSurface: AppColors.onSurface,
+        onSurfaceVariant: AppColors.onSurfaceVariant,
+        outline: AppColors.outline,
+        outlineVariant: AppColors.outlineVariant,
+      ),
+      textTheme: baseTextTheme(base.textTheme).copyWith(
+        displayLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 32,
+          fontWeight: FontWeight.w700,
           color: AppColors.onSurface,
-        )),
-        displayMedium: _figures(textTheme.displayMedium!.copyWith(
-          fontSize: 44,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -1.6,
-          height: 1.05,
-          color: AppColors.onSurface,
-        )),
-        headlineSmall: textTheme.headlineSmall!.copyWith(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          letterSpacing: -0.3,
-          color: AppColors.onSurface,
+          letterSpacing: isArabic ? 0 : -0.5,
+          height: isArabic ? 1.4 : 1.2,
         ),
-        titleMedium: textTheme.titleMedium!.copyWith(
-          fontSize: 15,
+        headlineLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppColors.onSurface,
+          letterSpacing: isArabic ? 0 : -0.3,
+          height: isArabic ? 1.4 : 1.25,
+        ),
+        headlineMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 20,
           fontWeight: FontWeight.w600,
           color: AppColors.onSurface,
+          height: isArabic ? 1.4 : 1.3,
         ),
-        bodyMedium: textTheme.bodyMedium!.copyWith(
-          fontSize: 13.5,
-          height: 1.45,
+        titleLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.onSurface,
+          height: isArabic ? 1.35 : 1.3,
+        ),
+        titleMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.onSurface,
+          height: isArabic ? 1.35 : 1.3,
+        ),
+        bodyLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: AppColors.onSurface,
+          height: isArabic ? 1.5 : 1.4,
+        ),
+        bodyMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 14,
+          fontWeight: FontWeight.w400,
           color: AppColors.onSurfaceVariant,
+          height: isArabic ? 1.45 : 1.4,
         ),
-        bodySmall: textTheme.bodySmall!.copyWith(
-          fontSize: 11.5,
+        bodySmall: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 12,
+          fontWeight: FontWeight.w400,
           color: AppColors.onSurfaceVariant,
+          height: isArabic ? 1.4 : 1.3,
         ),
-        labelLarge: textTheme.labelLarge!.copyWith(
-          fontSize: 13,
+        labelLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 14,
           fontWeight: FontWeight.w600,
-          letterSpacing: 0,
+          color: AppColors.onSurface,
+          height: isArabic ? 1.3 : 1.2,
+        ),
+        labelMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: AppColors.onSurfaceVariant,
+          letterSpacing: isArabic ? 0 : 0.2,
+        ),
+        labelSmall: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: AppColors.onSurfaceVariant,
+          letterSpacing: isArabic ? 0 : 0.3,
         ),
       ),
-      iconTheme: const IconThemeData(color: AppColors.onSurface, size: 20),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        iconTheme: IconThemeData(color: AppColors.primary),
+      ),
       cardTheme: CardThemeData(
         color: AppColors.surfaceContainerLowest,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusCard),
-          side: const BorderSide(color: AppColors.hairline),
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(
+            color: Color(0x0F17231E),
+            width: 1,
+          ),
         ),
+        shadowColor: AppColors.shadowTint,
       ),
-      // Primary action is white on this dark page; the accent is for marks,
-      // not for large fills.
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.onSurface,
-          foregroundColor: AppColors.onAccent,
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(52),
           elevation: 0,
-          minimumSize: const Size(0, 52),
-          padding: const EdgeInsets.symmetric(horizontal: 22),
-          textStyle: const TextStyle(
-            fontFamily: _family,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
           ),
-          shape: pill,
+          textStyle: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            fontFamily: isArabic ? 'IBM Plex Sans Arabic' : 'IBM Plex Sans',
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.onSurface,
-          side: const BorderSide(color: AppColors.hairline),
-          minimumSize: const Size(0, 52),
-          padding: const EdgeInsets.symmetric(horizontal: 22),
-          textStyle: const TextStyle(
-            fontFamily: _family,
+          foregroundColor: AppColors.primary,
+          minimumSize: const Size.fromHeight(50),
+          side: const BorderSide(color: AppColors.primary, width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
+            fontFamily: isArabic ? 'IBM Plex Sans Arabic' : 'IBM Plex Sans',
           ),
-          shape: pill,
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: AppColors.accent,
-          textStyle: const TextStyle(
-            fontFamily: _family,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.accent,
-        foregroundColor: AppColors.onAccent,
-        elevation: 0,
-      ),
-      chipTheme: base.chipTheme.copyWith(
-        backgroundColor: AppColors.surfaceContainerLowest,
-        selectedColor: AppColors.accent,
-        side: const BorderSide(color: AppColors.hairline),
-        shape: pill,
-        labelStyle: const TextStyle(
-          fontFamily: _family,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: AppColors.surfaceContainerLowest,
-        hintStyle: const TextStyle(
-          fontFamily: _family,
-          fontSize: 13,
-          color: AppColors.onSurfaceVariant,
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusPill),
-          borderSide: const BorderSide(color: AppColors.hairline),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusPill),
-          borderSide: const BorderSide(color: AppColors.hairline),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusPill),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.2),
-        ),
-      ),
-      dividerTheme: const DividerThemeData(
-        color: AppColors.hairline,
-        thickness: 1,
-        space: 1,
-      ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surfaceContainerLowest,
-        modalBackgroundColor: AppColors.surfaceContainerLowest,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(radiusSheet)),
-        ),
-      ),
-      dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surfaceContainerLowest,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusCard),
-          side: const BorderSide(color: AppColors.hairline),
-        ),
-      ),
-      snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.surfaceContainerHigh,
-        contentTextStyle: const TextStyle(
-          fontFamily: _family,
-          color: AppColors.onSurface,
-        ),
-        behavior: SnackBarBehavior.floating,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.hairline),
         ),
       ),
       textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.accent,
-        selectionColor: Color(0x334EE3A5),
-        selectionHandleColor: AppColors.accent,
+        cursorColor: AppColors.primary,
+        selectionColor: Color(0x33004230),
+        selectionHandleColor: AppColors.primary,
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.accent,
-      ),
-      switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? AppColors.onAccent
-              : AppColors.onSurfaceVariant,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        hintStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: Color(0xFF6B7770),
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
         ),
-        trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? AppColors.accent
-              : AppColors.surfaceContainerHigh,
+        labelStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: Color(0xFF17231E),
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        floatingLabelStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: AppColors.primary,
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: Color(0x2817231E),
+            width: 1.2,
+          ),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: Color(0x2817231E),
+            width: 1.2,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.primary,
+            width: 2.0,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.error,
+            width: 1.5,
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.surfaceContainerHigh,
+        thickness: 1,
+        space: 1,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: const Color(0xFF105B45),
+        contentTextStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: Colors.white,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  static ThemeData darkTheme(String languageCode) {
+    final bool isArabic = languageCode == 'ar';
+
+    TextTheme baseTextTheme(TextTheme base) {
+      if (isArabic) {
+        return base.apply(fontFamily: 'IBMPlexSansArabic');
+      }
+      return base.apply(fontFamily: 'IBMPlexSansArabic');
+    }
+
+    final ThemeData base = ThemeData.dark(useMaterial3: true);
+
+    return base.copyWith(
+      scaffoldBackgroundColor: AppColors.darkBackground,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.dark,
+        primary: AppColors.darkPrimary,
+        onPrimary: AppColors.darkOnPrimary,
+        primaryContainer: AppColors.darkPrimaryContainer,
+        onPrimaryContainer: AppColors.darkOnPrimaryContainer,
+        secondary: AppColors.darkSecondary,
+        onSecondary: AppColors.darkOnSecondary,
+        secondaryContainer: AppColors.darkSecondaryContainer,
+        onSecondaryContainer: AppColors.darkOnSecondaryContainer,
+        tertiary: AppColors.tertiaryFixed,
+        onTertiary: AppColors.onTertiaryFixed,
+        tertiaryContainer: AppColors.tertiaryContainer,
+        onTertiaryContainer: AppColors.tertiaryFixed,
+        error: AppColors.error,
+        onError: AppColors.onError,
+        errorContainer: AppColors.errorContainer,
+        onErrorContainer: AppColors.onErrorContainer,
+        surface: AppColors.darkSurface,
+        onSurface: AppColors.darkOnSurface,
+        onSurfaceVariant: AppColors.darkOnSurfaceVariant,
+        outline: AppColors.darkOutline,
+        outlineVariant: AppColors.darkOutlineVariant,
+      ),
+      textTheme: baseTextTheme(base.textTheme).copyWith(
+        displayLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 32,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkOnSurface,
+          letterSpacing: isArabic ? 0 : -0.5,
+          height: isArabic ? 1.4 : 1.2,
+        ),
+        headlineLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 24,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkOnSurface,
+          letterSpacing: isArabic ? 0 : -0.3,
+          height: isArabic ? 1.4 : 1.25,
+        ),
+        headlineMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurface,
+          height: isArabic ? 1.4 : 1.3,
+        ),
+        titleLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurface,
+          height: isArabic ? 1.35 : 1.3,
+        ),
+        titleMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurface,
+          height: isArabic ? 1.35 : 1.3,
+        ),
+        bodyLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: AppColors.darkOnSurface,
+          height: isArabic ? 1.5 : 1.4,
+        ),
+        bodyMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: AppColors.darkOnSurfaceVariant,
+          height: isArabic ? 1.45 : 1.4,
+        ),
+        bodySmall: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 12,
+          fontWeight: FontWeight.w400,
+          color: AppColors.darkOnSurfaceVariant,
+          height: isArabic ? 1.4 : 1.3,
+        ),
+        labelLarge: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurface,
+          height: isArabic ? 1.3 : 1.2,
+        ),
+        labelMedium: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurfaceVariant,
+          letterSpacing: isArabic ? 0 : 0.2,
+        ),
+        labelSmall: TextStyle(
+          fontFamily: 'IBMPlexSansArabic', fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkOnSurfaceVariant,
+          letterSpacing: isArabic ? 0 : 0.3,
+        ),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        iconTheme: IconThemeData(color: AppColors.darkPrimary),
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.darkSurfaceContainerLowest,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(
+            color: Color(0x334EE3A5),
+            width: 1,
+          ),
+        ),
+        shadowColor: Colors.black26,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(52),
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            fontFamily: isArabic ? 'IBM Plex Sans Arabic' : 'IBM Plex Sans',
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.darkPrimary,
+          minimumSize: const Size.fromHeight(50),
+          side: const BorderSide(color: AppColors.darkPrimary, width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            fontFamily: isArabic ? 'IBM Plex Sans Arabic' : 'IBM Plex Sans',
+          ),
+        ),
+      ),
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColors.darkPrimary,
+        selectionColor: Color(0x5560DBAF),
+        selectionHandleColor: AppColors.darkPrimary,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.darkSurfaceContainerLowest,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        hintStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: AppColors.darkOutline,
+          fontSize: 14,
+        ),
+        labelStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: AppColors.darkOnSurface,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.darkOutlineVariant,
+            width: 1.2,
+          ),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.darkOutlineVariant,
+            width: 1.2,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.darkPrimary,
+            width: 2.0,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.error,
+            width: 1.5,
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.darkOutlineVariant,
+        thickness: 1,
+        space: 1,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: const Color(0xFF105B45),
+        contentTextStyle: const TextStyle(
+          fontFamily: 'IBMPlexSansArabic', color: Colors.white,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
     );
   }
 }
+

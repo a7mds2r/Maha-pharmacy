@@ -1,123 +1,115 @@
 import 'package:flutter/material.dart';
 
-/// Dr. Maha Pharmacy — quiet dark system.
-///
-/// One brand colour, no gradients, no glows, no decorative shadows. Depth comes
-/// from hairlines and a single frosted card. The token names are unchanged so
-/// every existing screen keeps compiling; only the values moved.
+/// Clinical Botanics & Modern Wellness Color System
+/// Designed for Dr. Maha Pharmacy (صيدلية د. مها أحمد سليمان)
 class AppColors {
   AppColors._();
 
-  // ---- Brand accent: the pharmacy green, and the only accent in the app ----
-  static const Color accent = Color(0xFF4EE3A5);
-  static const Color onAccent = Color(0xFF04120C);
+  // Primary Botanics & Forest Greens
+  static const Color primary = Color(0xFF004230);
+  static const Color primaryContainer = Color(0xFF105B45);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color primaryFixed = Color(0xFFABF1D4);
+  static const Color primaryFixedDim = Color(0xFF90D4B8);
+  static const Color onPrimaryFixed = Color(0xFF002116);
+  static const Color onPrimaryContainer = Color(0xFF8CD1B4);
 
-  // Kept under their old names because screens reference them.
-  static const Color primary = accent;
-  static const Color onPrimary = onAccent;
-  static const Color primaryContainer = Color(0xFF0E2A20);
-  static const Color onPrimaryContainer = Color(0xFF9FF0CB);
-  static const Color primaryFixed = Color(0xFF4EE3A5);
-  static const Color primaryFixedDim = Color(0xFF2FBF87);
-  static const Color onPrimaryFixed = Color(0xFF04120C);
-  static const Color onPrimaryFixedVariant = Color(0xFF0B5B41);
-
-  // Secondary reads as muted text, never as a second accent.
-  static const Color secondary = Color(0xFF8A8A92);
-  static const Color secondaryContainer = Color(0xFF16171C);
+  // Secondary Clinical Mint & Sage
+  static const Color secondary = Color(0xFF3D6751);
+  static const Color secondaryContainer = Color(0xFFBCEACE);
   static const Color onSecondary = Color(0xFFFFFFFF);
-  static const Color onSecondaryContainer = Color(0xFFB9B9C0);
-  static const Color secondaryFixed = Color(0xFF1B1C22);
-  static const Color secondaryFixedDim = Color(0xFF22242A);
-  static const Color onSecondaryFixed = Color(0xFFE8E8EC);
+  static const Color onSecondaryContainer = Color(0xFF416B55);
+  static const Color secondaryFixed = Color(0xFFBFEDD1);
+  static const Color secondaryFixedDim = Color(0xFFA4D1B6);
+  static const Color onSecondaryFixed = Color(0xFF002113);
 
-  // Tertiary is reserved for the accent's quiet sibling (badges, ticks).
-  static const Color tertiary = accent;
-  static const Color tertiaryContainer = Color(0xFF10241C);
-  static const Color onTertiary = onAccent;
-  static const Color tertiaryFixed = accent;
-  static const Color tertiaryFixedDim = Color(0xFF2FBF87);
-  static const Color onTertiaryFixed = onAccent;
-  static const Color onTertiaryFixedVariant = Color(0xFF0B5B41);
+  // Tertiary Energetic Modern Lime Accents
+  static const Color tertiary = Color(0xFF333E00);
+  static const Color tertiaryContainer = Color(0xFF485600);
+  static const Color onTertiary = Color(0xFFFFFFFF);
+  static const Color tertiaryFixed = Color(0xFFD6ED73);
+  static const Color tertiaryFixedDim = Color(0xFFBBD15A);
+  static const Color onTertiaryFixed = Color(0xFF181E00);
+  static const Color onTertiaryFixedVariant = Color(0xFF3F4C00);
 
-  // ---- Surfaces: near-black page, stepping cards, hairline separators ----
-  static const Color background = Color(0xFF060608);
-  static const Color surface = Color(0xFF060608);
-  static const Color surfaceDim = Color(0xFF0A0A0D);
-  static const Color surfaceBright = Color(0xFF16171C);
+  // Backgrounds & Alabaster Canvas
+  static const Color background = Color(0xFFFFFFFF);
+  static const Color onBackground = Color(0xFF1A1C1A);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceDim = Color(0xFFE6E8EA);
+  static const Color surfaceBright = Color(0xFFFFFFFF);
 
-  static const Color surfaceContainerLowest = Color(0xFF0C0D11);
-  static const Color surfaceContainerLow = Color(0xFF101116);
-  static const Color surfaceContainer = Color(0xFF121319);
-  static const Color surfaceContainerHigh = Color(0xFF16171C);
-  static const Color surfaceContainerHighest = Color(0xFF1B1D24);
+  // Container Elevations
+  static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
+  static const Color surfaceContainerLow = Color(0xFFF7F8F9);
+  static const Color surfaceContainer = Color(0xFFF0F2F4);
+  static const Color surfaceContainerHigh = Color(0xFFE9ECEF);
+  static const Color surfaceContainerHighest = Color(0xFFE2E5E8);
 
-  // ---- Content ----
-  static const Color onBackground = Color(0xFFF5F6F7);
-  static const Color onSurface = Color(0xFFF5F6F7);
-  static const Color onSurfaceVariant = Color(0xFF8A8A92);
-  static const Color outline = Color(0xFF6E7078);
-  static const Color outlineVariant = Color(0xFF22242A);
+  // Typography & Content
+  static const Color onSurface = Color(0xFF17191B);
 
-  // ---- Feedback ----
-  static const Color error = Color(0xFFFF6B6B);
-  static const Color onError = Color(0xFF1A0505);
-  static const Color errorContainer = Color(0xFF2A1214);
-  static const Color onErrorContainer = Color(0xFFFFB4B4);
-  static const Color success = Color(0xFF4EE3A5);
-  static const Color warning = Color(0xFFE0B15C);
+  // Alias used by shared widgets: the brand colour, and the 1px card edge.
+  static const Color accent = primary;
+  static const Color hairline = Color(0xFFE2E5E8);
+  static const Color onSurfaceVariant = Color(0xFF525A63);
+  static const Color outline = Color(0xFF8A9099);
+  static const Color outlineVariant = Color(0xFFDDE1E5);
 
-  // ---- Legacy role aliases kept so older screens still compile ----
-  static const Color onSurfaceFixed = onSurface;
-  static const Color onSurfaceFixedDim = onSurfaceVariant;
-  static const Color onSurfaceContainer = onSurface;
-  static const Color onSurfaceContainerHigh = onSurface;
-  static const Color surfaceContainerFixed = surfaceContainer;
-  static const Color surfaceFixed = surface;
-  static const Color surfaceFixedDim = surfaceDim;
+  // Feedback & Status
+  static const Color error = Color(0xFFBA1A1A);
+  static const Color onError = Color(0xFFFFFFFF);
+  static const Color errorContainer = Color(0xFFFFDAD6);
+  static const Color onErrorContainer = Color(0xFF93000A);
+  static const Color success = Color(0xFF1B8755);
+  static const Color warning = Color(0xFFD97706);
 
-  // ---- Depth: hairlines only, so every existing BoxShadow disappears ----
-  static const Color shadowTint = Color(0x00000000);
-  static const Color shadowAmbient = Color(0x00000000);
-  static const Color hairline = Color(0xFF22242A);
+  // Soft Tinted Shadows
+  static const Color shadowTint = Color(0x12105B45);
+  static const Color shadowAmbient = Color(0x0A004230);
 
-  // Frosted card fill (used with a BackdropFilter).
-  static const Color glass = Color(0xFF101116);
-  static const Color glassEdge = Color(0xFF2A2C33);
+  // Dark Mode Tokens (Deep Botanical Night System)
+  static const Color darkBackground = Color(0xFF0F1A15);
+  static const Color darkOnBackground = Color(0xFFE2E9E4);
+  static const Color darkSurface = Color(0xFF13221B);
+  static const Color darkOnSurface = Color(0xFFE2E9E4);
+  static const Color darkOnSurfaceVariant = Color(0xFFAAB8B0);
+  static const Color darkOutline = Color(0xFF7A8D83);
+  static const Color darkOutlineVariant = Color(0xFF2E4338);
 
-  // ---- Dark aliases: the app is dark only now, so these mirror the above ----
-  static const Color darkBackground = background;
-  static const Color darkOnBackground = onBackground;
-  static const Color darkSurface = surface;
-  static const Color darkOnSurface = onSurface;
-  static const Color darkOnSurfaceVariant = onSurfaceVariant;
-  static const Color darkOutline = outline;
-  static const Color darkOutlineVariant = outlineVariant;
-  static const Color darkSurfaceContainerLowest = surfaceContainerLowest;
-  static const Color darkSurfaceContainerLow = surfaceContainerLow;
-  static const Color darkSurfaceContainer = surfaceContainer;
-  static const Color darkSurfaceContainerHigh = surfaceContainerHigh;
-  static const Color darkSurfaceContainerHighest = surfaceContainerHighest;
-  static const Color darkPrimary = accent;
-  static const Color darkOnPrimary = onAccent;
-  static const Color darkPrimaryContainer = primaryContainer;
-  static const Color darkOnPrimaryContainer = onPrimaryContainer;
-  static const Color darkSecondary = secondary;
-  static const Color darkOnSecondary = onSecondary;
-  static const Color darkSecondaryContainer = secondaryContainer;
-  static const Color darkOnSecondaryContainer = onSecondaryContainer;
+  static const Color darkSurfaceContainerLowest = Color(0xFF172B22);
+  static const Color darkSurfaceContainerLow = Color(0xFF1B3228);
+  static const Color darkSurfaceContainer = Color(0xFF203B2F);
+  static const Color darkSurfaceContainerHigh = Color(0xFF264638);
+  static const Color darkSurfaceContainerHighest = Color(0xFF2E5242);
 
-  // ---- Gradients are gone by rule; these stay as flat fills so old call
-  // sites keep working and render as solid surfaces.
+  static const Color darkPrimary = Color(0xFF4EE3A5);
+  static const Color darkOnPrimary = Color(0xFF003827);
+  static const Color darkPrimaryContainer = Color(0xFF00523C);
+  static const Color darkOnPrimaryContainer = Color(0xFFABF1D4);
+
+  static const Color darkSecondary = Color(0xFFA7D5BD);
+  static const Color darkOnSecondary = Color(0xFF123825);
+  static const Color darkSecondaryContainer = Color(0xFF264F3B);
+  static const Color darkOnSecondaryContainer = Color(0xFFC3F1D8);
+
+  // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [surfaceContainerLowest, surfaceContainerLowest],
+    colors: [Color(0xFF004230), Color(0xFF105B45)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
   );
 
   static const LinearGradient heroMeshGradient = LinearGradient(
-    colors: [surfaceContainerLowest, surfaceContainerLowest],
+    colors: [Color(0xFF004230), Color(0xFF0D4B39), Color(0xFF165E47)],
+    begin: Alignment.topRight,
+    end: Alignment.bottomLeft,
   );
 
   static const LinearGradient limeAccentGradient = LinearGradient(
-    colors: [accent, accent],
+    colors: [Color(0xFFD6ED73), Color(0xFFBBD15A)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
   );
 }
+

@@ -198,7 +198,7 @@ class PharmacyOrder {
             ? 'مع مندوب التوصيل (في الطريق إليك)'
             : 'جاهز للاستلام من الصيدلية',
         'en': isHome ? 'Out for Delivery' : 'Ready for Pickup',
-        'timeAr': isHome ? 'خلال ١٥-٢٥ دقيقة' : 'جاهز بالفرع',
+        'timeAr': isHome ? 'خلال 15-25 دقيقة' : 'جاهز بالفرع',
         'timeEn': isHome ? 'In 15-25 mins' : 'Ready at Branch',
         'noteAr': isHome
             ? 'طلبك مع مندوب التوصيل متجهاً لعنوانك في قرية بساط كريم الدين.'
@@ -267,7 +267,7 @@ class PharmacyOrder {
       fulfillmentType: 'home',
       paymentMethod: 'cash',
       createdAt: DateTime.now().subtract(const Duration(minutes: 15)),
-      estimatedArrivalAr: 'الوصول المتوقع: ٢٠ دقيقة',
+      estimatedArrivalAr: 'الوصول المتوقع: 20 دقيقة',
       estimatedArrivalEn: 'Est. Arrival: 20 mins',
       currentStageIndex: 1,
       requiresAction: false,

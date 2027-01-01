@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       {
         'tagAr': 'تتبع مباشر • توصيل مبرد',
         'tagEn': 'Live Tracking • Cold-Chain Delivery',
-        'titleAr': 'مسار تتبع دوائي تفاعلي من ٨ مراحل',
+        'titleAr': 'مسار تتبع دوائي تفاعلي من 8 مراحل',
         'titleEn': 'Interactive 8-Stage Clinical Order Tracking',
         'descAr':
             'تابع خطوات تجهيز دوائك من الاستلام وفحص الصيدلي وحتى خروج الشحنة في حقائب مبردة مخصصة لحفظ أمان المريض.',
@@ -98,7 +98,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x00000000),
+                          color: Color(0x0A105B45),
                           blurRadius: 8,
                           offset: Offset(0, 2),
                         ),
@@ -170,7 +170,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 borderRadius: BorderRadius.circular(24),
                                 boxShadow: const [
                                   BoxShadow(
-                                    color: Color(0x00000000),
+                                    color: Color(0x1F105B45),
                                     blurRadius: 24,
                                     offset: Offset(0, 10),
                                   ),
@@ -182,12 +182,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   slide['image'] as String,
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => Container(
-                                    color: AppColors.onSurfaceContainer,
+                                    color: AppColors.primaryContainer,
                                     child: Center(
                                       child: Icon(
                                         slide['icon'] as IconData,
                                         size: 72,
-                                        color: AppColors.onSurfaceFixed,
+                                        color: AppColors.primaryFixed,
                                       ),
                                     ),
                                   ),
@@ -205,11 +205,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.onSurface,
+                                  color: AppColors.primary,
                                   borderRadius: BorderRadius.circular(100),
                                   boxShadow: const [
                                     BoxShadow(
-                                      color: Color(0x00000000),
+                                      color: Color(0x33000000),
                                       blurRadius: 8,
                                     ),
                                   ],
@@ -304,8 +304,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Next / Start Button
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.onSurface,
-                      foregroundColor: AppColors.onAccent,
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 26,
                         vertical: 14,
@@ -333,7 +333,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ? (isArabic ? 'ابدأ الآن' : 'Get Started')
                               : (isArabic ? 'المتابعة' : 'Continue'),
                           style: const TextStyle(
-                            color: AppColors.onAccent,
+                            color: Colors.white,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
@@ -343,7 +343,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           isArabic
                               ? Icons.arrow_back_rounded
                               : Icons.arrow_forward_rounded,
-                          color: AppColors.onAccent,
+                          color: Colors.white,
                           size: 18,
                         ),
                       ],
@@ -369,7 +369,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.onSurface : Colors.transparent,
+          color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Text(

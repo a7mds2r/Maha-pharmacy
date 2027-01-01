@@ -60,11 +60,11 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: const BoxDecoration(
-                        color: AppColors.accent,
+                        color: Color(0xFF25D366),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Color(0x00000000),
+                            color: Color(0x3325D366),
                             blurRadius: 10,
                             offset: Offset(0, 3),
                           ),
@@ -86,7 +86,7 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.accent,
+                              color: Color(0xFF105B45),
                             ),
                           ),
                           SizedBox(height: 2),
@@ -97,7 +97,7 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.accent,
+                                  color: Color(0xFF25D366),
                                   letterSpacing: 1.1,
                                 ),
                               ),
@@ -106,7 +106,7 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                                 '• متاح 24/7',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.onSurfaceVariant,
+                                  color: Color(0xFF757575),
                                 ),
                               ),
                             ],
@@ -127,7 +127,7 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                   'تواصل مباشرة مع الصيدلانية د. مها لطلب الأدوية، أو الاستفسار عن الجرعات، أو إرسال صور الروشتات وعلب الأدوية لتجهيزها فوراً لقرية بساط كريم الدين.',
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.onSurfaceVariant,
+                    color: Color(0xFF424242),
                     height: 1.45,
                   ),
                 ),
@@ -136,7 +136,7 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                 // زر محادثة واتساب المباشرة
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
+                    backgroundColor: const Color(0xFF25D366),
                     foregroundColor: Colors.white,
                     minimumSize: const Size.fromHeight(50),
                     shape: RoundedRectangleBorder(
@@ -159,9 +159,9 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                 // زر الاتصال الهاتفي
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.accent,
+                    foregroundColor: const Color(0xFF105B45),
                     minimumSize: const Size.fromHeight(48),
-                    side: const BorderSide(color: AppColors.accent),
+                    side: const BorderSide(color: Color(0xFF105B45)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -248,20 +248,20 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                 height: buttonSize,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [AppColors.accent, AppColors.accent],
+                    colors: [Color(0xFF25D366), Color(0xFF128C7E)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(buttonSize / 2),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0x00000000),
+                      color: const Color(0xFF25D366).withValues(alpha: _isDragging ? 0.6 : 0.4),
                       blurRadius: _isDragging ? 16 : 10,
                       spreadRadius: _isDragging ? 2 : 1,
                       offset: const Offset(0, 4),
                     ),
                     const BoxShadow(
-                      color: Color(0x00000000),
+                      color: Color(0x22000000),
                       blurRadius: 6,
                       offset: Offset(0, 2),
                     ),
@@ -287,12 +287,12 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton>
                           width: 10,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: AppColors.surfaceContainerHigh,
+                            color: const Color(0xFFB9F6CA),
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white, width: 1.5),
                             boxShadow: const [
                               BoxShadow(
-                                color: AppColors.accent,
+                                color: Color(0xFF69F0AE),
                                 blurRadius: 4,
                                 spreadRadius: 1,
                               ),

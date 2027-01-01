@@ -27,25 +27,24 @@ class PharmacyLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 1. Official Dr. Maha Soliman Brand emblem
-    final emblem = ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.22),
+    // 1. Monochrome brand mark. The magenta artwork stays on the app icon and
+    // the splash; inside the app the mark is a single calm tone so it sits on
+    // a white header without reading as a heavy block.
+    final markTone = isDark ? Colors.white : const Color(0xFF23282D);
+    final emblem = ColorFiltered(
+      colorFilter: ColorFilter.mode(markTone, BlendMode.srcIn),
       child: Image.asset(
-        'assets/images/maha_pharmacy_official_logo_rounded.png',
+        'assets/images/maha_pharmacy_mark_white.png',
         width: size,
         height: size,
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => Image.asset(
-          'assets/images/maha_pharmacy_official_logo.png',
+          'assets/images/maha_pharmacy_logo_white.png',
           width: size,
           height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Image.asset(
-            'assets/images/maha_pharmacy_brand_logo.png',
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-          ),
+          fit: BoxFit.contain,
+          errorBuilder: (_, __, ___) => Icon(Icons.local_pharmacy_rounded,
+              size: size * 0.8, color: markTone),
         ),
       ),
     );

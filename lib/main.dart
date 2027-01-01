@@ -30,10 +30,9 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: Color(0xFF060608),
-      systemNavigationBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
+      systemNavigationBarColor: Colors.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
 
@@ -44,9 +43,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => CartState()),
         ChangeNotifierProvider(create: (_) => CatalogState()),
         ChangeNotifierProvider(create: (_) => OrderState()),
-        ChangeNotifierProvider(
-          create: (_) => OccasionState()..load(),
-        ),
+        ChangeNotifierProvider(create: (_) => OccasionState()..load()),
       ],
       child: const MahaPharmacyApp(),
     ),
@@ -65,7 +62,9 @@ class MahaPharmacyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme(appState.locale.languageCode),
       darkTheme: AppTheme.darkTheme(appState.locale.languageCode),
-      themeMode: appState.themeMode, // System-based Dark/Light mode matching phone settings
+      // Always light: the pharmacy asked for a white app, so a phone in dark
+      // mode must not open it dark.
+      themeMode: ThemeMode.light,
       locale: appState.locale,
       supportedLocales: const [
         Locale('ar'),

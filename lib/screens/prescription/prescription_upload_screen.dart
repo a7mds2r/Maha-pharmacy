@@ -85,13 +85,13 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceContainerHigh,
+          backgroundColor: const Color(0xFF105B45),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: Row(
             children: [
               const Icon(Icons.check_circle_rounded,
-                  color: AppColors.accent, size: 20),
+                  color: Color(0xFF4EE1A0), size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -140,7 +140,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceContainerHigh,
+          backgroundColor: const Color(0xFF105B45),
           behavior: SnackBarBehavior.floating,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -148,7 +148,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
             children: [
               const Icon(
                 Icons.check_circle_rounded,
-                color: AppColors.accent,
+                color: Color(0xFF4EE1A0),
                 size: 22,
               ),
               const SizedBox(width: 10),
@@ -371,8 +371,8 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
       paymentMethod: 'cash',
       createdAt: DateTime.now(),
       estimatedArrivalAr: _fulfillmentType == 'home'
-          ? 'الوصول المتوقع: ٢٥ دقيقة'
-          : 'جاهز خلال ١٥ دقيقة',
+          ? 'الوصول المتوقع: 25 دقيقة'
+          : 'جاهز خلال 15 دقيقة',
       estimatedArrivalEn: _fulfillmentType == 'home'
           ? 'Est. Arrival: 25 mins'
           : 'Ready in 15 mins',
@@ -414,14 +414,14 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
     // Show floating confirmation SnackBar
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: const Color(0xFF105B45),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 4),
         content: Row(
           children: [
             const Icon(Icons.check_circle_rounded,
-                color: AppColors.accent, size: 24),
+                color: Color(0xFF4EE1A0), size: 24),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -524,7 +524,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                       width: 38,
                       height: 38,
                       decoration: const BoxDecoration(
-                        color: AppColors.onSurface,
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                       child: const Center(
@@ -546,7 +546,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                  color: AppColors.onSurface,
+                                  color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -556,7 +556,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.onSurface,
+                                  color: AppColors.primary,
                                 ),
                               ),
                             ],
@@ -653,11 +653,11 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                           color: AppColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: AppColors.hairline,
+                            color: const Color(0x1217231E),
                           ),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0x00000000),
+                              color: Color(0x08105B45),
                               blurRadius: 8,
                               offset: Offset(0, 2),
                             ),
@@ -674,7 +674,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               ),
                               child: const Icon(
                                 Icons.photo_camera_rounded,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                                 size: 24,
                               ),
                             ),
@@ -684,7 +684,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -713,11 +713,11 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                           color: AppColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: AppColors.hairline,
+                            color: const Color(0x1217231E),
                           ),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0x00000000),
+                              color: Color(0x08105B45),
                               blurRadius: 8,
                               offset: Offset(0, 2),
                             ),
@@ -734,7 +734,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               ),
                               child: const Icon(
                                 Icons.upload_file_rounded,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                                 size: 24,
                               ),
                             ),
@@ -744,7 +744,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -772,11 +772,11 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                     color: AppColors.surfaceContainerLowest,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: AppColors.onSurface.withValues(alpha: 0.2),
+                      color: AppColors.primary.withValues(alpha: 0.2),
                     ),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x00000000),
+                        color: Color(0x0A105B45),
                         blurRadius: 10,
                         offset: Offset(0, 3),
                       ),
@@ -869,7 +869,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                       const Icon(
                                         Icons.check_circle_rounded,
                                         size: 11,
-                                        color: AppColors.onSurface,
+                                        color: AppColors.primary,
                                       ),
                                       const SizedBox(width: 3),
                                       Text(
@@ -878,7 +878,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                         style: const TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,
-                                          color: AppColors.onSurface,
+                                          color: AppColors.primary,
                                         ),
                                       ),
                                     ],
@@ -908,7 +908,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                         const Icon(
                                           Icons.refresh_rounded,
                                           size: 14,
-                                          color: AppColors.onSurface,
+                                          color: AppColors.primary,
                                         ),
                                         const SizedBox(width: 3),
                                         Text(
@@ -916,7 +916,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.onSurface,
+                                            color: AppColors.primary,
                                           ),
                                         ),
                                       ],
@@ -979,7 +979,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.onSurface,
+                  color: AppColors.primary,
                 ),
               ),
               const SizedBox(height: 12),
@@ -988,7 +988,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
               // 1. Patient Name Block
               Row(
                 children: [
-                  const Icon(Icons.person_rounded, size: 16, color: AppColors.onSurface),
+                  const Icon(Icons.person_rounded, size: 16, color: AppColors.primary),
                   const SizedBox(width: 6),
                   Text(
                     isArabic ? 'اسم المريض بالكامل:' : 'Patient Full Name:',
@@ -1013,7 +1013,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
               TextField(
                 controller: _nameController,
                 style: const TextStyle(
-                  color: AppColors.onSurface,
+                  color: Color(0xFF17231E),
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1023,15 +1023,15 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                       ? 'اكتب اسم المريض ثنائي أو ثلاثي...'
                       : 'Enter full patient name...',
                   hintStyle: const TextStyle(
-                    color: AppColors.onSurfaceVariant,
+                    color: Color(0xFF88968E),
                     fontSize: 13.5,
                     fontWeight: FontWeight.w500,
                   ),
                   filled: true,
-                  fillColor: AppColors.surfaceContainerLowest,
+                  fillColor: Colors.white,
                   prefixIcon: const Icon(
                     Icons.badge_outlined,
-                    color: AppColors.onSurface,
+                    color: AppColors.primary,
                     size: 22,
                   ),
                   contentPadding:
@@ -1039,17 +1039,17 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
+                        const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
+                        const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.onSurface, width: 2),
+                        const BorderSide(color: AppColors.primary, width: 2),
                   ),
                 ),
               ),
@@ -1058,7 +1058,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
               // 2. Contact Phone Block
               Row(
                 children: [
-                  const Icon(Icons.phone_rounded, size: 16, color: AppColors.onSurface),
+                  const Icon(Icons.phone_rounded, size: 16, color: AppColors.primary),
                   const SizedBox(width: 6),
                   Text(
                     isArabic
@@ -1086,7 +1086,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
                 style: const TextStyle(
-                  color: AppColors.onSurface,
+                  color: Color(0xFF17231E),
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
@@ -1097,15 +1097,15 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                       ? 'رقم الهاتف للتواصل (مثال: 01034677545 أو 011...)'
                       : 'Phone number (e.g. 010...)',
                   hintStyle: const TextStyle(
-                    color: AppColors.onSurfaceVariant,
+                    color: Color(0xFF88968E),
                     fontSize: 13.5,
                     fontWeight: FontWeight.w500,
                   ),
                   filled: true,
-                  fillColor: AppColors.surfaceContainerLowest,
+                  fillColor: Colors.white,
                   prefixIcon: const Icon(
                     Icons.phone_iphone_rounded,
-                    color: AppColors.onSurface,
+                    color: AppColors.primary,
                     size: 22,
                   ),
                   contentPadding:
@@ -1113,17 +1113,17 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
+                        const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.surfaceContainerHigh, width: 1.2),
+                        const BorderSide(color: Color(0xFFD1DCD6), width: 1.2),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide:
-                        const BorderSide(color: AppColors.onSurface, width: 2),
+                        const BorderSide(color: AppColors.primary, width: 2),
                   ),
                 ),
               ),
@@ -1155,7 +1155,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                           children: [
                             const Icon(
                               Icons.two_wheeler_rounded,
-                              color: AppColors.onSurface,
+                              color: AppColors.primary,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -1165,7 +1165,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.onSurface,
+                                  color: AppColors.primary,
                                 ),
                               ),
                             ),
@@ -1198,7 +1198,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                           children: [
                             const Icon(
                               Icons.storefront_rounded,
-                              color: AppColors.onSurface,
+                              color: AppColors.primary,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -1208,7 +1208,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.onSurface,
+                                  color: AppColors.primary,
                                 ),
                               ),
                             ),
@@ -1252,7 +1252,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               .withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                              color: AppColors.onSurface.withValues(alpha: 0.3)),
+                              color: AppColors.primary.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -1262,13 +1262,13 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                                 width: 12,
                                 height: 12,
                                 child: CircularProgressIndicator(
-                                    strokeWidth: 2, color: AppColors.onSurface),
+                                    strokeWidth: 2, color: AppColors.primary),
                               )
                             else
                               const Icon(
                                 Icons.share_location_rounded,
                                 size: 14,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                               ),
                             const SizedBox(width: 4),
                             Text(
@@ -1278,7 +1278,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.onSurface,
+                                color: AppColors.primary,
                               ),
                             ),
                           ],
@@ -1291,7 +1291,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 TextField(
                   controller: _addressController,
                   style: const TextStyle(
-                    color: AppColors.onSurface,
+                    color: Color(0xFF17231E),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1299,14 +1299,14 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                   decoration: InputDecoration(
                     labelText: context.tr('delivery_address_hint'),
                     hintStyle: const TextStyle(
-                      color: AppColors.onSurfaceVariant,
+                      color: Color(0xFF6B7770),
                       fontSize: 13,
                     ),
                     filled: true,
-                    fillColor: AppColors.surfaceContainerLowest,
+                    fillColor: Colors.white,
                     prefixIcon: const Icon(
                       Icons.location_on_outlined,
-                      color: AppColors.onSurface,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -1324,7 +1324,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                     child: Row(
                       children: [
                         const Icon(Icons.check_circle_rounded,
-                            color: AppColors.onSurface, size: 14),
+                            color: AppColors.primary, size: 14),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -1332,7 +1332,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                             style: const TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.onSurface,
+                              color: AppColors.primary,
                             ),
                           ),
                         ),
@@ -1402,7 +1402,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                 controller: _notesController,
                 maxLines: 3,
                 style: const TextStyle(
-                  color: AppColors.onSurface,
+                  color: Color(0xFF17231E),
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -1416,14 +1416,14 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                           ? 'اكتب أسماء الأدوية والتركيزات المطلوبة أو النواقص بالتفصيل هنا...'
                           : 'Write required medicine names, dosages, or quantities here...'),
                   hintStyle: const TextStyle(
-                    color: AppColors.onSurfaceVariant,
+                    color: Color(0xFF6B7770),
                     fontSize: 13,
                   ),
                   filled: true,
-                  fillColor: AppColors.surfaceContainerLowest,
+                  fillColor: Colors.white,
                   prefixIcon: const Icon(
                     Icons.edit_note_rounded,
-                    color: AppColors.onSurface,
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -1451,8 +1451,8 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
               // Submit Button
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.onSurface,
-                  foregroundColor: AppColors.onAccent,
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(52),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -1466,13 +1466,13 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                          color: AppColors.onAccent,
+                          color: Colors.white,
                           strokeWidth: 2,
                         ),
                       )
                 : const Icon(
                     Icons.send_rounded,
-                    color: AppColors.onAccent,
+                    color: Colors.white,
                     size: 20,
                   ),
                 label: Text(
@@ -1488,7 +1488,7 @@ class _PrescriptionUploadScreenState extends State<PrescriptionUploadScreen> {
                               ? 'إرسال طلب الدواء إلى صيدلية د. مها'
                               : 'Submit Medication Request')),
                   style: const TextStyle(
-                    color: AppColors.onAccent,
+                    color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
